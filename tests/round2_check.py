@@ -30,7 +30,7 @@ with sync_playwright() as p:
  page.goto(BASE+'profile/',wait_until='networkidle')
  assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
  page.goto(BASE+'for-teams/',wait_until='networkidle')
- assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Publicaciones','Perfil','Contacto']
+ assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Publicaciones','Perfil','Lab','Contacto']
  assert page.locator('.nav [aria-current="page"]').count()==0
  assert page.locator('.fit-grid h3').count()==3 and page.locator('.fit-grid h2').count()==0
  # Stubbing prevents access to the user's real Windows clipboard.

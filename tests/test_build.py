@@ -17,7 +17,7 @@ import unittest
 
 SOURCE = Path(__file__).resolve().parents[1]
 BASE = "https://portfolio.example.org/site"
-SOURCE_FILES = ("build.py", "tools/content_contract.py", "tools/release.py", "tests/check_static.py")
+SOURCE_FILES = ("build.py", "tools/decision_lab.py", "tools/content_contract.py", "tools/release.py", "tests/check_static.py")
 
 
 def tree_bytes(root):

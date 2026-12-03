@@ -1,0 +1,68 @@
+.decision-lab {padding:clamp(24px,4vw,55px) 0;color:#233e34;background:#f4ecdf}
+.decision-lab * {box-sizing:border-box}
+.decision-lab [hidden] {display:none!important}
+.decision-lab .wrap {max-width:1180px;width:calc(100% - 44px);margin:auto}
+.lab-heading,.chart-head,.lab-actions {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lab-heading {align-items:end;margin-bottom:24px}
+.lab-heading h1 {font-size:clamp(2.7rem,5vw,4.6rem);line-height:1;margin:7px 0 10px}
+.lab-heading p {margin:0;max-width:58ch;line-height:1.45}
+.lab-kicker,.lab-jump,.lab-session,.task-no,.chart-head strong,.lab-values,.decision-lab button,#axis-list,.lab-chart>p,.lab-notes {font-family:var(--sans,Arial,sans-serif)}
+.lab-kicker,.lab-session {font-size:.87rem;font-weight:600;color:#755039}
+.lab-jump {font-size:.95rem;font-weight:600}
+.challenge-workbench {display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(16px,2.4vw,36px);align-items:stretch}
+.task-sheet,.lab-chart {padding:clamp(18px,2.5vw,32px);min-width:0}
+.task-sheet {border-top:3px solid #925334;background:#fffbf3}
+.task-sheet h2,.lab-chart h2,.task-library h2 {margin:8px 0 13px;font-weight:500;line-height:1.1;font-size:clamp(1.7rem,2.6vw,2.35rem)}
+.task-sheet #brief,.lab-outcome {font-size:1.08rem;line-height:1.5;max-width:60ch}
+.lab-chart {background:#123e35;color:#fff4db;border-radius:4px 22px 4px 4px}
+.lab-chart h2 {color:inherit;font-size:clamp(1.55rem,2vw,2rem);margin:0}
+.chart-head strong {font-variant-numeric:tabular-nums;white-space:nowrap;color:#f5d2a4}
+.chart-body {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:10px;align-items:center;margin:15px 0}
+#mesh {display:block;width:100%;height:auto;overflow:visible}
+#mesh text {fill:#faf2da;font:15px Arial,sans-serif;text-anchor:middle}
+.grid-ring,.spoke {stroke:#8da79b;stroke-width:1;fill:none}.spoke {stroke-dasharray:3 3}
+.mark-line {stroke:#f5c382;stroke-width:2}.mark {fill:#ffc67d;stroke:#133c32;stroke-width:1.5}.profile-fill {fill:#f4b77a38;stroke:#f0bb80;stroke-width:2}
+#axis-list {padding:0;margin:0;list-style:none;font-size:.81rem}
+#axis-list li {display:grid;grid-template-columns:1rem 1fr auto;gap:5px;align-items:baseline;margin:6px 0;line-height:1.25}
+.axis-id {color:#ebc99a}#axis-list b {font-weight:600;text-align:right}
+.lab-chart>p {font-size:.88rem;line-height:1.4;margin:8px 0;color:#f2e6cf}
+.decision-lab button {font-size:.94rem;line-height:1.25;padding:10px 14px;min-height:44px;background:#204f47;border:1px solid #204f47;border-radius:4px;color:#fff;font-weight:600;cursor:pointer}
+.decision-lab button:disabled {opacity:.55;cursor:default}
+.decision-lab button.quiet {background:transparent;color:inherit;border-color:currentColor}
+.lab-chart button {background:#f8ecd5;color:#19483d}
+.decision-lab :is(button,input,a,summary,[tabindex]):focus-visible {outline:3px solid #ae542c;outline-offset:3px}
+.lab-chart :focus-visible {outline-color:#ffc47a!important}
+.lab-actions {justify-content:start}.lab-values {border:0;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.lab-values legend {font-size:.9rem;margin-bottom:6px}
+.lab-values label {position:relative;cursor:pointer}
+.lab-values input {position:absolute;opacity:0}
+.lab-values span {display:grid;place-items:center;min-height:44px;min-width:42px;padding:4px;border:1px solid #827a66;border-radius:4px}
+.lab-values input:checked+span {background:#204f47;color:white}
+.lab-values input:focus-visible+span {outline:3px solid #ae542c;outline-offset:2px}
+#draft-readout {display:block;margin:11px 0;font:600 .94rem var(--sans,Arial,sans-serif)}
+.pump-stage,.dates {display:flex;gap:18px;align-items:center;margin:20px 0;flex-wrap:wrap}
+#balloon {width:75px;height:93px;background:radial-gradient(ellipse at 32% 28%,#dd966d,#a14e2e 75%);border-radius:49% 49% 47% 47%;position:relative;transform:scale(var(--balloon-scale,.64));transform-origin:bottom center}
+#balloon:after {content:"";position:absolute;bottom:-6px;left:45%;border:5px solid transparent;border-bottom-color:#9c4a2d}
+.dates button {background:#f1e7d5;color:#25483d;min-width:110px;text-align:left}
+.dates b {display:block;font:2.1rem Georgia,serif}
+.task-library {margin-top:32px;scroll-margin-top:90px}
+#picker {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#picker button {display:grid;grid-template-columns:1.1rem 1fr;gap:3px 6px;text-align:left;color:#294a3d;background:#faf5eb;border:1px solid #c5b8a4}
+#picker button[aria-current] {border-color:#255449;box-shadow:inset 3px 0 #255449}
+#picker small {grid-column:2;grid-row:2;font-weight:400;color:#514e43}
+.task-no {color:#83442b;font-size:.82rem}
+.lab-notes {margin-top:20px;font-size:.95rem;max-width:75ch}
+.lab-notes p {margin:10px 0}.lab-session {font-weight:400;margin:12px 0}
+@media(max-width:900px){.challenge-workbench{grid-template-columns:1fr 1fr}.chart-body{grid-template-columns:1fr}#mesh{max-height:180px}.chart-body ol{width:100%}}
+@media(max-width:680px){.decision-lab .wrap{width:calc(100% - 32px)}.challenge-workbench{grid-template-columns:1fr}.chart-body{grid-template-columns:.9fr 1.1fr}.chart-head h2{max-width:75%}#picker{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-heading{align-items:start}.pump-stage{gap:10px}.task-sheet,.lab-chart{padding:16px}.lab-actions{gap:5px}}
+@media(max-width:375px){.chart-body{grid-template-columns:1fr}#mesh{max-height:180px}}
+@media(forced-colors:active){.grid-ring,.spoke,.profile-fill,.mark-line{stroke:CanvasText}.mark{fill:Highlight}#mesh text{fill:CanvasText}.lab-values input:checked+span{outline:2px solid Highlight}}
+
+.wait-controls {border:0;padding:0;min-width:0;margin:16px 0 20px;font-family:var(--sans,Arial,sans-serif)}
+.wait-controls legend {font-weight:600;padding:0}
+#wait-min {display:block;margin:6px 0 12px;color:#23483c;font:2rem Georgia,serif;font-variant-numeric:tabular-nums}
+.wait-controls [data-adjust] {min-width:48px}
+#picker .task-check {grid-column:1;grid-row:2;align-self:start;display:grid;place-items:center;inline-size:1.12rem;block-size:1.12rem;border-radius:50%;background:#255449;color:white;font:700 .83rem/1 Arial,sans-serif}
+@media (forced-colors:active){#picker .task-check{background:Highlight;color:HighlightText;border:1px solid HighlightText}}
+
+.decision-lab .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

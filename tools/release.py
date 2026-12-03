@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 ASSETS = (
-    'app.js', 'favicon.svg', 'hero.webp', 'pbis-product.webp',
+    'app.js', 'decision-lab.js', 'decision-lab.css', 'favicon.svg', 'hero.webp', 'pbis-product.webp',
     'portrait-400.webp', 'portrait-800.webp', 'portrait.webp',
     'thumb-airplanes.webp',
     'thumb-arco.webp',
@@ -34,7 +34,7 @@ ASSETS = (
     'social-en.jpg', 'social-es.jpg', 'style.css',
 )
 TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.json', '.xml', '.txt', '.bib'}
-MAIN_ROUTES = ('', 'for-teams/', 'projects/', 'publications/', 'profile/', 'lab/', 'privacy/')
+MAIN_ROUTES = ('', 'for-teams/', 'projects/', 'publications/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
 MAX_PUBLIC_BYTES = 1_100_000
 MAX_ASSET_BYTES = 550_000
 SECRET = re.compile(r'github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|[A-Za-z]:[\\/]+Users[\\/]+', re.I)
