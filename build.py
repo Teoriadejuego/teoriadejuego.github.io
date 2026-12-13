@@ -4,7 +4,7 @@ import json, os, sys, tempfile, time, subprocess
 from datetime import date
 from tools.decision_lab import challenge
 from tools.content_contract import load_content, validate_site_url, ContentError
-from tools.release import RESOURCE_SLUGS, copy_assets, create_manifest, current_revision, promote, ReleaseError
+from tools.release import DEFAULT_SITE_URL, RESOURCE_SLUGS, copy_assets, create_manifest, current_revision, promote, ReleaseError
 
 ROOT=Path(__file__).resolve().parent
 OUT=None
@@ -389,7 +389,7 @@ def main():
  started=time.perf_counter()
  try:
   content=load_content(ROOT)
-  site_url=validate_site_url(os.environ.get('SITE_URL','https://antonioalfonso.org'))
+  site_url=validate_site_url(os.environ.get('SITE_URL',DEFAULT_SITE_URL))
   revision=current_revision(ROOT)
   # The temporary tree is created beneath this known repository and never replaces inputs.
   with tempfile.TemporaryDirectory(prefix='.portfolio-build-',dir=ROOT) as temporary:

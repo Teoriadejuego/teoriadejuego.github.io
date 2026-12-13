@@ -5,9 +5,9 @@ import json,os,sys
 PROJECT_ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT_ROOT))
 from tools.content_contract import load_content,validate_site_url
-from tools.release import MAIN_ROUTES,expected_paths
+from tools.release import DEFAULT_SITE_URL,MAIN_ROUTES,expected_paths
 CONTENT=load_content(PROJECT_ROOT)
-BASE=validate_site_url(os.environ.get('SITE_URL','https://antonioalfonso.org'))
+BASE=validate_site_url(os.environ.get('SITE_URL',DEFAULT_SITE_URL))
 BASE_URL=urlsplit(BASE);BASE_PATH=BASE_URL.path.rstrip('/')+'/'
 ROOT=Path(os.environ.get('PORTFOLIO_OUTPUT_DIR',str(PROJECT_ROOT/'public'))).resolve()
 EXPECTED=expected_paths(CONTENT)

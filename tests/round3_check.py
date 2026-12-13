@@ -47,7 +47,8 @@ with sync_playwright() as p:
  page.locator('#effect').fill('0');assert float(page.locator('#point').get_attribute('cx'))==250
  assert page.locator('#interval').inner_text().startswith('[')
  # Serve the absolute production asset URLs locally when inspecting the static 404.
- page.route('https://antonioalfonso.org/assets/**',lambda route:route.fulfill(path=str(ROOT/'public/assets'/route.request.url.rsplit('/',1)[-1])))
+ site_url=json.loads((ROOT/'public/release.json').read_text(encoding='utf8'))['site_url']
+ page.route(site_url+'/assets/**',lambda route:route.fulfill(path=str(ROOT/'public/assets'/route.request.url.rsplit('/',1)[-1])))
  page.goto(BASE+'/404.html',wait_until='networkidle')
  assert page.locator('h1').inner_text()=='Esta página no está aquí.'
  assert page.locator('main a').count()==5
