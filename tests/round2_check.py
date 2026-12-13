@@ -27,10 +27,18 @@ with sync_playwright() as p:
   bib=(ROOT/'public/downloads'/(item['id']+'.bib')).read_text(encoding='utf8')
   assert item['doi'] in bib and item['title'] in bib
   assert all(author['family']+', '+author['given'] in bib for author in item['author_parts'])
+ page.goto(BASE+'r/')
+ page.locator('#threshold').fill('6')
+ assert page.locator('[data-mean]').all_text_contents()==['12,5','15','7']
+ page.locator('.lesson-switch a').last.click()
+ assert '/python/?min=6' in page.url
+ assert 'umbral = 6' in page.locator('#script').text_content()
+ page.locator('a.lang').click()
+ assert page.locator('[data-mean]').all_text_contents()==['12.5','15','7']
  page.goto(BASE+'profile/',wait_until='networkidle')
  assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
  page.goto(BASE+'for-teams/',wait_until='networkidle')
- assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Publicaciones','Perfil','Lab','Contacto']
+ assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Publicaciones','Docencia','Perfil','Lab','Contacto']
  assert page.locator('.nav [aria-current="page"]').count()==0
  assert page.locator('.fit-grid h3').count()==3 and page.locator('.fit-grid h2').count()==0
  # Stubbing prevents access to the user's real Windows clipboard.

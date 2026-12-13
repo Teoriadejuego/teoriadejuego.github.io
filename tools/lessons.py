@@ -1,0 +1,199 @@
+"""Two versions of the same classroom exercise, with a working static example."""
+from html import escape
+
+SAMPLE = {'A': (10, 15), 'B': (10, 20), 'C': (5, 7)}
+DEFAULT = 10
+
+
+def example(subject, tr):
+    groups = ', '.join(f'"{g}"' for g, pair in SAMPLE.items() for _ in pair)
+    values = ', '.join(str(v) for pair in SAMPLE.values() for v in pair)
+    first = tr('Conserva solo los valores superiores al umbral.', 'Keep only values above the threshold.')
+    second = tr('Compara las medias de los grupos.', 'Compare the group means.')
+    mean = tr('Media', 'Mean')
+    if subject == 'r':
+        return f'''library(dplyr)
+library(ggplot2)
+
+datos <- tibble(
+  grupo = c({groups}),
+  valor = c({values})
+)
+
+# {first}
+umbral <- {DEFAULT}
+resultado <- datos |>
+  filter(valor > umbral) |>
+  mutate(doble = 2 * valor) |>
+  group_by(grupo) |>
+  summarise(
+    n = n(),
+    suma = sum(doble),
+    promedio = mean(valor),
+    .groups = "drop"
+  ) |>
+  mutate(cociente = suma / promedio)
+print(resultado)
+
+# {second}
+grafico <- ggplot(resultado, aes(grupo, promedio)) +
+  geom_col(fill = "#205d5b", width = 0.6) +
+  scale_x_discrete(limits = c("A", "B", "C")) +
+  coord_cartesian(ylim = c(0, 20)) +
+  labs(x = NULL, y = "{mean}") +
+  theme_minimal()
+print(grafico)
+'''
+    return f'''import pandas as pd
+import matplotlib.pyplot as plt
+
+datos = pd.DataFrame({{
+    "grupo": [{groups}],
+    "valor": [{values}],
+}})
+
+# {first}
+umbral = {DEFAULT}
+filas = datos.loc[datos["valor"] > umbral].copy()
+filas["doble"] = 2 * filas["valor"]
+resultado = filas.groupby("grupo", as_index=False).agg(
+    n=("valor", "size"),
+    suma=("doble", "sum"),
+    promedio=("valor", "mean"),
+)
+resultado["cociente"] = resultado["suma"] / resultado["promedio"]
+print(resultado)
+
+# {second}
+medias = resultado.set_index("grupo")["promedio"]
+medias = medias.reindex(["A", "B", "C"])
+fig, ax = plt.subplots()
+ax.bar(medias.index, medias, color="#205d5b", width=0.6)
+ax.set(ylabel="{mean}", ylim=(0, 20))
+plt.show()
+'''
+
+
+def library(subject, tr):
+    def link(url, label):
+        return f'<a href="{url}">{label}</a>'
+
+    if subject == 'r':
+        setup = tr('Instala R y RStudio', 'Install R and RStudio')
+        install = link('https://posit.co/download/rstudio-desktop/', setup)
+        install += tr('. En la consola de RStudio ejecuta una vez', '. Run this once in the RStudio console')
+        command = 'install.packages("tidyverse")'
+        run = tr('Abre el archivo .R en RStudio y pulsa «Source» para ejecutar el análisis completo.',
+                 'Open the .R file in RStudio and select “Source” to run the full analysis.')
+        reading = [
+            (tr('R para Ciencia de Datos', 'R for Data Science'), tr('https://es.r4ds.hadley.nz/', 'https://r4ds.hadley.nz/'),
+             tr('Empieza por la transformación de datos. Repite el ejercicio cambiando el orden de los pasos.',
+                'Start with data transformation. Repeat the exercise with the steps in a different order.'),
+             [('ModernDive', 'https://moderndive.com/1-getting-started.html'), ('R-Ladies Sydney', 'https://rladiessydney.org/courses/01-basicbasics-1')]),
+            ('R Graphics Cookbook', 'https://r-graphics.org/',
+             tr('Elige un gráfico y dibújalo con los seis datos de clase. Añade después las medias.',
+                'Pick a chart and draw it with the six classroom observations. Then add the means.'),
+             [('ggplot2', 'https://ggplot2-book.org/'), (tr('Guías de Posit', 'Posit cheat sheets'), 'https://opensource.posit.co/resources/cheatsheets/')]),
+            ('Shiny', 'https://shiny.posit.co/',
+             tr('Convierte el umbral en un control para que otra persona pueda explorar tu gráfico.',
+                'Turn the threshold into a slider so someone else can explore your plot.'),
+             [('htmlwidgets', 'https://www.htmlwidgets.org/'), ('flexdashboard', 'https://rstudio.github.io/flexdashboard/'), ('tidymodels', 'https://www.tidymodels.org/start/')]),
+        ]
+    else:
+        install = link('https://www.python.org/downloads/', tr('Instala Python', 'Install Python'))
+        install += tr('. En la terminal de tu entorno ejecuta', '. In your environment’s terminal, run')
+        command = 'python -m pip install pandas matplotlib'
+        run = tr('Guarda el archivo y ejecuta ', 'Save the file and run ') + '<code>python grupos.py</code>'
+        run += tr(' desde su carpeta. También puedes copiar el código en ', ' in its folder. You can also paste the code into ')
+        run += link('https://jupyter.org/install', 'Jupyter Notebook') + '.'
+        reading = [
+            ('Python Data Science Handbook', 'https://jakevdp.github.io/PythonDataScienceHandbook/',
+             tr('Ve al capítulo de pandas. Busca cómo agrupar filas y compara el ejemplo del libro con el de clase.',
+                'Go to the pandas chapter. Find the section on grouping rows and compare its example with ours.'),
+             [('pandas', 'https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html'), ('Jupyter', 'https://jupyter.org/install')]),
+            ('Matplotlib', 'https://matplotlib.org/stable/gallery/index.html',
+             tr('Prueba un diagrama de puntos. ¿Qué diferencias entre observaciones ocultaban las barras?',
+                'Try a dot plot. Which differences between observations did the bars hide?'),
+             [('seaborn', 'https://seaborn.pydata.org/examples/index.html'), ('Bokeh', 'https://bokeh.org/'), ('Dash', 'https://dash.plotly.com/tutorial')]),
+            ('statsmodels', 'https://www.statsmodels.org/stable/gettingstarted.html',
+             tr('Para empezar con econometría, ajusta una regresión con los datos de la guía e interpreta la pendiente.',
+                'For an introduction to econometrics, fit a regression using the guide’s data and interpret the slope.'),
+             [('scikit-learn', 'https://scikit-learn.org/stable/getting_started.html'), ('Voilà', 'https://voila.readthedocs.io/en/stable/')]),
+        ]
+    books = ''.join(f'<article><h3>{link(url, title)}</h3><p>{text}</p>'
+                    f'<div>{"".join(link(u, name) for name, u in related)}</div></article>'
+                    for title, url, text, related in reading)
+    return f'<p>{install}</p><pre>{escape(command)}</pre><p>{run}</p>', books
+
+
+def lesson(lang, subject, route):
+    def tr(es, en):
+        return en if lang == 'en' else es
+
+    name = 'R' if subject == 'r' else 'Python'
+    title = tr('Análisis de datos en ', 'Data analysis in ') + name
+    description = tr(f'Aprende a filtrar, agrupar y representar datos en {name} con un ejercicio interactivo, código descargable y lecturas para clase.',
+                     f'Learn how to filter, group and plot data in {name} with an interactive exercise, downloadable code and suggested reading.')
+    switch = ''
+    for key, label in [('r', 'R'), ('python', 'Python')]:
+        current = ' aria-current="page"' if key == subject else ''
+        switch += f'<a href="{route(key + "/")}"{current}>{label}</a>'
+    rows = ''
+    for group, pair in SAMPLE.items():
+        subset = [v for v in pair if v > DEFAULT]
+        avg = sum(subset) / len(subset) if subset else 0
+        points = ''.join(f'<span data-point="{v}" class="{"out" if v <= DEFAULT else ""}">{v}</span>' for v in pair)
+        rows += f'''<tr><th scope="row">{group}</th><td><div class="points">{points}</div></td>
+          <td data-count>{len(subset)}</td><td><div class="mean-cell">
+          <span class="mean-track" aria-hidden="true"><i style="width:{avg * 5}%"></i></span>
+          <span data-mean>{f"{avg:g}" if subset else "—"}</span></div></td></tr>'''
+    setup, books = library(subject, tr)
+    filename = 'grupos.R' if subject == 'r' else 'grupos.py'
+    return title, description, f'''
+<article class="lesson wrap">
+  <header class="lesson-head">
+    <div><p class="lesson-tag">{tr('Docencia', 'Teaching')}</p><h1>{title}</h1></div>
+    <nav class="lesson-switch" aria-label="{tr('Lenguaje de programación', 'Programming language')}">{switch}</nav>
+  </header>
+  <section class="lesson-demo">
+    <div class="lesson-control">
+      <h2>{tr('¿Qué pasa con la media al filtrar?', 'What happens to the mean when you filter?')}</h2>
+      <p>{tr('Partimos de seis observaciones en tres grupos. Conservamos solo los valores que superan el umbral.',
+             'We start with six observations in three groups. We keep only values above the threshold.')}</p>
+      <label for="threshold">{tr('Valores mayores que', 'Values greater than')} <b id="cut">{DEFAULT}</b></label>
+      <input id="threshold" type="range" min="0" max="19" value="{DEFAULT}" hidden>
+    </div>
+    <div class="lesson-results">
+      <table aria-label="{tr('Resultados por grupo', 'Results by group')}">
+        <thead><tr><th scope="col">{tr('Grupo','Group')}</th><th scope="col">{tr('Datos','Data')}</th>
+        <th scope="col"><abbr title="{tr('Observaciones incluidas', 'Included observations')}">n</abbr></th>
+        <th scope="col">{tr('Media','Mean')}</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table>
+      <p class="lesson-note" role="status">{tr('En C no quedan datos. La media no se puede calcular.', 'No data remain in C, so its mean is undefined.')}</p>
+    </div>
+  </section>
+  <section class="lesson-code">
+    <div>
+      <h2>{tr('Pruébalo en ', 'Try it in ')}{name}</h2>
+      {setup}
+      <a class="button" id="download-script" download="{filename}" hidden>{tr('Descargar', 'Download')} {filename}</a>
+    </div>
+    <div>
+      <details class="lesson-source">
+        <summary>{tr('Ver el código comentado', 'View the annotated code')}</summary>
+        <pre tabindex="0"><code id="script">{escape(example(subject, tr))}</code></pre>
+      </details>
+      <details>
+        <summary>{tr('¿Por qué el cociente da lo mismo en A y B con el umbral en 10?', 'Why is the ratio the same for A and B at a threshold of 10?')}</summary>
+        <p>{tr('En A queda el 15 y en B, el 20. Si duplicas cada valor y divides por la media de su grupo, obtienes 30 / 15 y 40 / 20. Ambos dan 2.',
+               'A keeps 15 and B keeps 20. Double each value and divide by its group mean. You get 30 / 15 and 40 / 20. Both equal 2.')}</p>
+        <p>{tr('El código divide la suma de los valores duplicados entre la media original de los que quedan. El resultado es siempre el doble del número de observaciones del grupo. Baja el umbral a 6 y comprueba en el código por qué C da 2 y los otros grupos dan 4.',
+               'The code divides the sum of the doubled values by the mean of the retained values. This gives twice the group size. Lower the threshold to 6 and run the code to see why C gives 2 and the other groups give 4.')}</p>
+      </details>
+    </div>
+  </section>
+  <section class="lesson-library"><h2>{tr('Lee, lee mucho', 'Keep reading')}</h2>
+    <div>{books}</div>
+  </section>
+</article>'''

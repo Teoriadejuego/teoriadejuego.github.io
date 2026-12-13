@@ -3,6 +3,7 @@ from html import escape as esc
 import json, os, sys, tempfile, time, subprocess
 from datetime import date
 from tools.decision_lab import challenge
+from tools.lessons import lesson
 from tools.content_contract import load_content, validate_site_url, ContentError
 from tools.release import DEFAULT_SITE_URL, RESOURCE_SLUGS, copy_assets, create_manifest, current_revision, promote, ReleaseError
 
@@ -36,11 +37,13 @@ def shell(lang,key,title,description,body,navkey='',extra_schema=None):
  lab_assets = ''
  if key == 'lab/decisiones/':
   lab_assets = f'<link rel="stylesheet" href="{asset('decision-lab.css')}"><script src="{asset('decision-lab.js')}" defer></script>'
+ if key in ('r/', 'python/'):
+  lab_assets += f'<link rel="stylesheet" href="{asset("lessons.css")}"><script src="{asset("lessons.js")}" defer></script>'
  if key in ('','lab/decisiones/'):
   lab_assets = f'<script src="{asset("motion.js")}" defer></script>'+lab_assets
  if key.startswith('projects/') and key!='projects/':
   lab_assets += f'<script src="{asset("project-studio.js")}" defer></script>'
- nav_items=[('projects/',t('Proyectos','Projects',lang)),('publications/',t('Publicaciones','Publications',lang)),('profile/',t('Perfil','Profile',lang)),('lab/decisiones/','Lab'),('#contact',t('Contacto','Contact',lang))]
+ nav_items=[('projects/',t('Proyectos','Projects',lang)),('publications/',t('Publicaciones','Publications',lang)),('r/',t('Docencia','Teaching',lang)),('profile/',t('Perfil','Profile',lang)),('lab/decisiones/','Lab'),('#contact',t('Contacto','Contact',lang))]
  nav=''.join(f'<a href="{rel(current,route(lang,k))}"'+(' aria-current="page"' if k==navkey else '')+f'>{v}</a>' for k,v in nav_items)
  person={'@type':'Person','@id':BASE+'/#antonio-alfonso','name':'Antonio Alfonso','alternateName':['Antonio Alfonso Costillo','Antonio Alfonso-Costillo'],'url':BASE+'/','image':BASE+'/assets/portrait.webp','jobTitle':t('Profesor Ayudante Doctor e investigador','Assistant Professor and researcher',lang),'worksFor':{'@type':'Organization','name':'Universidad de Sevilla'},'sameAs':['https://investigacion.us.es/sisius/sis_showpub.php?idpers=45496','https://loyolabehlab.org/members/antonio-alfonso/','https://orcid.org/0000-0002-5396-3711','https://scholar.google.com/citations?user=tplq8tMAAAAJ','https://github.com/Teoriadejuego','https://www.antonioalfonso.org/'],'knowsAbout':['Experimental economics','Data science','Experiment design','Network analysis','Data visualization']}
  schema={'@context':'https://schema.org','@type':'ProfilePage' if key in ['', 'profile/'] else 'WebPage','url':canon,'name':title,'inLanguage':lang,'dateModified':DATE,'mainEntity':person if key in ['', 'profile/'] else {'@id':BASE+'/#antonio-alfonso'}}
@@ -371,6 +374,11 @@ def render(output, content, site_url):
         challenge(lang), navkey='lab/decisiones/')
   for project in PROJECTS:case_page(project,lang)
   teaching_pages(lang)
+  for subject in ('r', 'python'):
+   key=subject+'/'
+   current=route(lang,key+'index.html')
+   title,description,body=lesson(lang,subject,lambda target: rel(current,route(lang,target)))
+   shell(lang,key,title+' | Antonio Alfonso',description,body+contact(lang,current),navkey='r/')
 
  (OUT/'downloads').mkdir(exist_ok=True)
  entries=bibliography_entries(PUBS)

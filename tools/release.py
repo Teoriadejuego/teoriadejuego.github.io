@@ -22,7 +22,7 @@ ASSETS = (
     'cv-academico-antonio-alfonso.pdf',
     'dm-sans.woff2', 'instrument-serif.woff2', 'dmsans-OFL.txt', 'instrumentserif-OFL.txt',
     'pbis.webp', 'rihm.webp', 'motion.js', 'atlas.js', 'atlas.webp',
-    'app.js', 'project-studio.js', 'decision-lab.js', 'decision-lab.css', 'favicon.svg', 'antonio-alfonso.svg', 'folds.svg', 'pbis-product.webp',
+    'app.js', 'lessons.css', 'lessons.js', 'project-studio.js', 'decision-lab.js', 'decision-lab.css', 'favicon.svg', 'antonio-alfonso.svg', 'folds.svg', 'pbis-product.webp',
     'portrait-400.webp', 'portrait-800.webp', 'portrait.webp',
     'thumb-airplanes.webp',
     'thumb-arco.webp',
@@ -38,7 +38,7 @@ ASSETS = (
     'social-en.jpg', 'social-es.jpg', 'style.css',
 )
 TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.json', '.xml', '.txt', '.bib'}
-MAIN_ROUTES = ('', 'for-teams/', 'projects/', 'publications/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
+MAIN_ROUTES = ('', 'for-teams/', 'projects/', 'publications/', 'r/', 'python/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
 RESOURCE_SLUGS = {
     'aero_risk': 'aero-risk',
     'arquitectura-datos-python-ciencia-abierta': 'open-data',
