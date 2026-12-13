@@ -64,7 +64,8 @@ with sync_playwright() as p:
  page.emulate_media(forced_colors='active',reduced_motion='reduce')
  page.goto(BASE+'/projects/pbis/',wait_until='networkidle')
  assert page.locator('html').evaluate('(e)=>getComputedStyle(e).scrollBehavior')=='auto'
- assert page.locator('.schematic path').evaluate('(e)=>getComputedStyle(e).vectorEffect')=='non-scaling-stroke'
+ assert page.locator('.schematic path').evaluate_all(
+  "paths=>paths.length>0 && paths.every(p=>getComputedStyle(p).vectorEffect==='non-scaling-stroke')")
  page.screenshot(path=str(ROOT/'qa/pbis-forced-colors-r3.png'),full_page=True)
  page.emulate_media(forced_colors='none',reduced_motion='no-preference')
  page.set_viewport_size({'width':1440,'height':1000})
