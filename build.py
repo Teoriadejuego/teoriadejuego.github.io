@@ -93,12 +93,14 @@ def work_card(p,lang,current):
  <span class="try-link" aria-hidden="true">{t(*action,lang)} <span>→</span></span></article>"""
 
 def resource_cards(lang,current):
+ # The simulator must stay network-silent when its controls scroll into view.
+ loading='eager' if current.endswith('lab/index.html') else 'lazy'
  cards=[]
  for item in SOFTWARE:
   slug=RESOURCE_SLUGS[item['repo']]
   name=loc(item['title'],lang)
   motif={'aero-risk':'airplanes','open-data':'teenslab','kiki-bouba':'cooperation','antes-de-contar':'delay'}[slug]
-  cards.append(f"""<article class="resource-entry">{thumbnail(current,motif)}<div>
+  cards.append(f"""<article class="resource-entry">{thumbnail(current,motif,loading=loading)}<div>
    <p class="meta">{esc(loc(item['stage'],lang))}</p>
    <h3>{link(rel(current,route(lang,'projects/'+slug+'/')),name)}</h3>
    <p>{esc(loc(item['description'],lang))}</p>

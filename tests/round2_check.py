@@ -57,7 +57,8 @@ with sync_playwright() as p:
   page.set_viewport_size({'width':width,'height':900})
   for file in (ROOT/'public').rglob('index.html'):
    route=file.relative_to(ROOT/'public').as_posix().removesuffix('index.html')
-   page.goto(BASE+route,wait_until='networkidle')
+   page.goto(BASE+route,wait_until='load')
+   page.evaluate('document.fonts.ready')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,route)
  page.set_viewport_size({'width':1440,'height':1000})
  page.goto(BASE,wait_until='networkidle')
