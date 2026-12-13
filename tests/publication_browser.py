@@ -64,7 +64,7 @@ def main():
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 assert article.get_by_role('link').count() == 2
                 assert article.get_by_role('link', name='DOI', exact=True).count() == 1
-                assert article.locator('.pub-links a').last.get_attribute('href').endswith('/pnas.202504632.pdf')
+                assert article.locator('.pub-links a').last.get_attribute('href') == 'https://real.mtak.hu/236081/1/malthouse-et-al-2026-the-private-solution-trap-in-collective-action-problems-across-34-nations.pdf'
                 term = 'cooperación' if language == 'es' else 'cooperation'
                 page.locator('#pub-search').fill(term)
                 assert article.is_visible()

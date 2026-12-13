@@ -1,16 +1,55 @@
-"""Render code-native sharing cards with the existing supplied portrait; no image synthesis."""
-from pathlib import Path
-from base64 import b64encode
+"""Render the static network fallback and bilingual link previews from the live design."""
+import base64
 import os
+import tempfile
+from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1]
-photo='data:image/webp;base64,'+b64encode((ROOT/'assets/portrait-800.webp').read_bytes()).decode()
-exe=os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE')
-with sync_playwright() as p:
- browser=p.chromium.launch(headless=True,**({'executable_path':exe} if exe else {}))
- page=browser.new_page(viewport={'width':1200,'height':630},device_scale_factor=1)
- for lang,title,sub in [('es','Experimentos, datos y software.','Economista experimental · PhD'),('en','Experiments, data and software.','Experimental economist · PhD')]:
-  html=f"""<!doctype html><html lang="{lang}"><meta charset="utf-8"><style>*{{box-sizing:border-box}}body{{margin:0;background:#ecd9bb;color:#173c34;font-family:Arial,sans-serif}}main{{height:630px;display:grid;grid-template-columns:1fr 310px;gap:60px;padding:65px 70px;align-items:center}}.name{{font-size:29px;margin:0 0 38px}}h1{{font-family:Georgia,serif;font-size:65px;line-height:1.12;font-weight:400;margin:0 0 30px}}.sub{{font-size:22px;color:#703019;margin:0}}.url{{font-size:19px;color:#174c43;margin:36px 0 0}}img{{width:310px;height:390px;object-fit:cover;object-position:50% 35%;border-radius:4px 4px 20px 4px}}</style><main><div><p class="name">Antonio Alfonso</p><h1>{title}</h1><p class="sub">{sub}</p><p class="url">teoriadejuego.github.io</p></div><img src="{photo}" alt="Antonio Alfonso"></main></html>"""
-  page.set_content(html,wait_until='load')
-  page.screenshot(path=str(ROOT/f'assets/social-{lang}.jpg'),type='jpeg',quality=82)
- browser.close()
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'assets'
+domain = os.environ.get('SITE_URL', 'https://antonioalfonso.org').split('://')[-1].rstrip('/')
+exe = os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE')
+
+with sync_playwright() as playwright, tempfile.TemporaryDirectory() as directory:
+    browser = playwright.chromium.launch(headless=True, **({'executable_path': exe} if exe else {}))
+    page = browser.new_page(viewport={'width': 1200, 'height': 630}, reduced_motion='reduce')
+    preview = Path(directory) / 'card.html'
+    # Render the same frame as the reduced-motion homepage. No external image service.
+    preview.write_text(f"""<!doctype html><meta charset="utf-8"><base href="{ASSETS.as_uri()}/">
+      <figure><div class="sculpture"><img alt=""><canvas style="width:840px;height:700px"></canvas></div>
+      <button class="playback"></button><div class="topics"><a></a></div><div class="turns"></div></figure>
+      <script src="motion.js"></script><script src="atlas.js"></script>""", encoding='utf8')
+    page.goto(preview.as_uri(),wait_until='load')
+    page.wait_for_function("document.querySelector('canvas').width===840")
+    data = page.locator('canvas').evaluate("""c => {
+      if(c.width!==840 || c.height!==700) throw Error('Incorrect network canvas dimensions');
+      return c.toDataURL('image/webp',.97)
+    }""")
+    assert data.startswith('data:image/webp;base64,')
+    (ASSETS/'atlas.webp').write_bytes(base64.b64decode(data.split(',')[1]))
+    for lang, title, role in [
+        ('es', 'Estudio cómo<br>tomamos decisiones.', 'Economista experimental · Universidad de Sevilla'),
+        ('en', 'I study how<br>we make decisions.', 'Experimental economist · University of Seville'),
+    ]:
+        html = f"""<!doctype html><html lang="{lang}"><meta charset="utf-8">
+        <base href="{ASSETS.as_uri()}/">
+        <link rel="stylesheet" href="style.css">
+        <style>
+          body {{display:flex;align-items:center;height:630px;padding-left:68px}}
+          main {{width:590px;flex-shrink:0}}
+          header img {{width:300px;margin-left:-6px}}
+          h1 {{font-size:86px;margin:48px 0 30px;letter-spacing:-.04em;color:var(--forest)}}
+          p {{display:flex;align-items:center;gap:14px;font-size:21px}}
+          p img {{width:54px;border-radius:50%}}
+          footer {{font-size:19px;color:var(--petrol);margin-top:42px}}
+          aside img {{max-width:none;width:562px;margin-left:-36px}}
+        </style>
+        <main><header><img src="antonio-alfonso.svg" alt="Antonio Alfonso"></header>
+        <h1>{title}</h1><p><img src="portrait-400.webp" alt="">{role}</p><footer>{domain}</footer></main>
+        <aside><img alt="" src="atlas.webp"></aside></html>"""
+        preview.write_text(html, encoding='utf8')
+        page.goto(preview.as_uri(), wait_until='load')
+        page.evaluate('document.fonts.ready')
+        assert page.locator('img').evaluate_all('(imgs)=>imgs.every(i=>i.complete && i.naturalWidth>0)')
+        page.screenshot(path=str(ASSETS / f'social-{lang}.jpg'), type='jpeg', quality=91)
+    browser.close()

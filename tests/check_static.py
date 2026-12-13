@@ -7,7 +7,7 @@ sys.path.insert(0,str(PROJECT_ROOT))
 from tools.content_contract import load_content,validate_site_url
 from tools.release import MAIN_ROUTES,expected_paths
 CONTENT=load_content(PROJECT_ROOT)
-BASE=validate_site_url(os.environ.get('SITE_URL','https://teoriadejuego.github.io'))
+BASE=validate_site_url(os.environ.get('SITE_URL','https://antonioalfonso.org'))
 BASE_URL=urlsplit(BASE);BASE_PATH=BASE_URL.path.rstrip('/')+'/'
 ROOT=Path(os.environ.get('PORTFOLIO_OUTPUT_DIR',str(PROJECT_ROOT/'public'))).resolve()
 EXPECTED=expected_paths(CONTENT)
@@ -29,6 +29,7 @@ class Page(HTMLParser):
   if a.get('id'):
    assert a['id'] not in self.ids,('Duplicate element ID',a['id'])
    self.ids.add(a['id'])
+  if tag=='video':self.links.extend([a['poster'],a['data-film']])
   if tag=='a' and a.get('href'):self.links.append(a['href'])
   if tag in ['img','script'] and a.get('src'):self.links.append(a['src'])
   if tag=='link' and a.get('href'):

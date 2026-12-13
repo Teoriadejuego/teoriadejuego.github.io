@@ -35,7 +35,7 @@ class ProfileMicroTests(unittest.TestCase):
     def test_profile_identity_periods_and_thesis(self):
         for lang in ('es', 'en'):
             html = self.body(build.profile, lang)
-            self.assertIn('<h1>Antonio Alfonso Costillo</h1>', html)
+            self.assertIn('<h1>Antonio Alfonso</h1>', html)
             for period in ('2024–2025', '2023–2024', '2022–2023', '2020–2022'):
                 self.assertIn('<time>' + period + '</time>', html)
             self.assertIn('https://hdl.handle.net/10433/14568', html)

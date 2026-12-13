@@ -91,7 +91,7 @@ with sync_playwright() as p:
    axe_results.append({'route':route,'violations':results['violations']})
    assert not results['violations'],(route,results['violations'])
  assert not errors,errors
- assert sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())<550000
+ assert sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())<2_550_000
  browser.close()
  (ROOT/'qa/round2-results.json').write_text(json.dumps({'extra_viewports':[320,810],'clipboard':'success and rejection tested with stub','near_zero_intervals':True,'language_state':True,'individual_bibtex':12,'axe':axe_results,'errors':errors},ensure_ascii=False,indent=2),encoding='utf8')
  print('Round 2 checks passed: locale state, 12 citations, clipboard stub, near-zero bounds, print, no-JS, 320/810px, asset budget and optional axe.')

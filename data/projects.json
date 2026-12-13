@@ -14,36 +14,36 @@
       "Python"
     ],
     "status": {
-      "es": "Proyecto de investigación · 2026",
-      "en": "Research project · 2026"
+      "es": "Experimento digital · FIUS–Cotec",
+      "en": "Digital experiment · FIUS–Cotec"
     },
     "role": {
-      "es": "Investigador responsable del proyecto FIUS–Cotec.",
-      "en": "Principal investigator of the FIUS–Cotec project."
+      "es": "Soy el investigador responsable del proyecto FIUS–Fundación Cotec de 2026.",
+      "en": "I am the principal investigator on the 2026 FIUS–Fundación Cotec project."
     },
     "heading": {
-      "es": "Del protocolo al experimento digital.",
-      "en": "From protocol to digital experiment."
+      "es": "¿Cambia lo que declaramos al conocer una norma social?",
+      "en": "Does a social norm change what we report?"
     },
     "summary": {
-      "es": "Infraestructura para estudiar honestidad y normas sociales: experiencia móvil, asignación de tratamientos, registro de decisiones y análisis.",
-      "en": "Infrastructure to study honesty and social norms: a mobile experience, treatment allocation, decision recording and analysis."
+      "es": "Tras una tirada privada, cada persona declara un número. SONAR compara las respuestas de quienes ven una norma social con las de quienes no la ven.",
+      "en": "After a private roll, each participant reports a number. SONAR compares responses from people who see a social norm with those who do not."
     },
     "problem": {
-      "es": "La persona participante decide qué número declarar de su primera tirada privada. SONAR estudia cómo cambia ese reporte cuando se muestra una norma descriptiva fija, frente a un control sin norma visible.",
-      "en": "The participant decides which number to report from their first private roll. SONAR studies how that report changes under a fixed descriptive norm, compared with a control without a visible norm."
+      "es": "Una tirada privada permite estudiar la honestidad sin pedir a la persona que valore su propia conducta.",
+      "en": "A private roll lets us study honesty without asking participants to assess their own behaviour."
     },
     "work": {
-      "es": "El repositorio documenta un frontend React, backend FastAPI y una lógica experimental resuelta en servidor. El recorrido conecta consentimiento, comprensión, tarea, reporte y salida.",
-      "en": "The repository documents a React frontend, a FastAPI backend and server-controlled experimental logic. The flow connects consent, comprehension, the task, reporting and exit."
+      "es": "La interfaz en React guía el consentimiento, la comprobación de instrucciones y la tirada. El servidor FastAPI asigna la condición experimental y registra la respuesta.",
+      "en": "A React interface guides participants through consent, a comprehension check and the roll. A FastAPI server assigns the experimental condition and records the response."
     },
     "evidence": {
-      "es": "Proyecto de transferencia FIUS–Cotec y repositorio público con metodología, arquitectura y lógica experimental documentadas.",
-      "en": "FIUS–Cotec research-transfer project and a public repository documenting methodology, architecture and experimental logic."
+      "es": "El protocolo describe qué información recibe cada grupo y qué se registra en cada paso. La comparación se hace entre grupos.",
+      "en": "The protocol describes the information each group receives and what is recorded at each step. The comparison is made across groups."
     },
     "value": {
-      "es": "Convertir un diseño de evaluación en una herramienta operativa, con coherencia entre producto, datos y análisis.",
-      "en": "Turning an evaluation design into an operational tool, aligning product, data and analysis."
+      "es": "Sirve para diseñar una prueba en la que solo cambie el mensaje que ve cada grupo. Así se puede estudiar el efecto de ese mensaje en una decisión.",
+      "en": "This design can test the effect of a message on a decision by varying only what each group sees."
     },
     "source": "https://investigacion.us.es/sisius/sis_showpub.php?idpers=45496",
     "inspect": {
@@ -64,8 +64,8 @@
     "additional_links": [
       {
         "label": {
-          "es": "Protocolo SONAR · metodología de 2 mayo 2026",
-          "en": "SONAR protocol · methodology dated 2 May 2026"
+          "es": "Protocolo de SONAR",
+          "en": "SONAR protocol"
         },
         "url": "https://github.com/Teoriadejuego/sonar-2026/blob/877f9415e5ce49a889710a671c606b2c90e26a43/docs/METHODOLOGY.md"
       }
@@ -93,12 +93,12 @@
       "en": "Tools under evaluation · simulated data"
     },
     "role": {
-      "es": "Desarrollo de herramientas para explorar datos educativos y redes.",
-      "en": "Development of tools for exploring education data and networks."
+      "es": "Desarrollé herramientas para recoger, preparar y consultar datos educativos.",
+      "en": "I developed tools to collect, prepare and explore educational data."
     },
     "heading": {
-      "es": "Recoger, preparar y consultar datos.",
-      "en": "Collect, prepare and explore data."
+      "es": "¿Cómo se transforma una encuesta en una red?",
+      "en": "How does a survey become a network?"
     },
     "summary": {
       "es": "SALMER, DOVELA y CLAVE organizan el recorrido desde una encuesta de demostración hasta informes y redes consultables.",
@@ -155,36 +155,36 @@
       "HTML / JavaScript"
     ],
     "status": {
-      "es": "Prototipo en evaluación · demo sintética",
-      "en": "Evaluation prototype · synthetic demo"
+      "es": "Redes escolares · Prototipo",
+      "en": "School networks · Prototype"
     },
     "role": {
-      "es": "Desarrollo de un visualizador para apoyar la consulta profesional.",
-      "en": "Development of a visualisation tool supporting professional review."
+      "es": "Desarrollé el visualizador para que los equipos de orientación puedan pasar de los indicadores del centro a las relaciones dentro de cada aula.",
+      "en": "I developed the tool so that school guidance teams can move from school-wide indicators to relationships within a class."
     },
     "heading": {
-      "es": "De una tabla a una vista comprensible.",
-      "en": "From a table to an understandable view."
+      "es": "¿Qué relaciones quedan ocultas en la media del aula?",
+      "en": "What does the class average leave out?"
     },
     "summary": {
-      "es": "Fichas de centro, aula y estudiante, con filtros, redes y contexto para explorar indicadores de convivencia.",
-      "en": "School, classroom and student views with filters, networks and context for exploring school-climate indicators."
+      "es": "Elige un aula y observa quién aparece conectado en la red. La demo de PBIS reúne a 1.512 estudiantes simulados.",
+      "en": "Choose a class and see who is connected in the network. The PBIS demo includes 1,512 simulated pupils."
     },
     "problem": {
-      "es": "Una hoja de datos amplia dificulta pasar de una señal agregada a la información que la explica.",
-      "en": "A wide dataset makes it difficult to move from an aggregate signal to the information behind it."
+      "es": "Dos clases pueden tener el mismo número de relaciones y distribuirlas de forma muy distinta. El total del centro oculta esas diferencias.",
+      "en": "Two classes can have the same number of ties distributed very differently. School totals conceal those differences."
     },
     "work": {
-      "es": "Consulta jerárquica, redes de relaciones, importación local y demostración guiada con 1.512 estudiantes simulados. La información apoya el criterio profesional.",
-      "en": "Hierarchical exploration, relationship networks, local import and a guided demonstration with 1,512 simulated students. The information supports professional judgement."
+      "es": "El visualizador enlaza centro, aula y ficha individual. Los filtros permiten seguir una relación y comprobar cuántos estudiantes respondieron.",
+      "en": "The tool links school, class and pupil views. Filters let users follow a tie and check how many pupils responded."
     },
     "evidence": {
-      "es": "Código y demo pública con estudiantes y respuestas sintéticos. La captura de aula que aparece debajo permite reconocer los filtros y el contexto de los indicadores antes de abrir la demo.",
-      "en": "Public code and a demonstration with synthetic students and responses. The classroom screenshot below helps you identify the filters and indicator context before opening the demo."
+      "es": "La demo usa respuestas ficticias. En una aplicación real, un nodo sin conexiones puede indicar que faltan respuestas. Conviene revisar la cobertura antes de interpretar el gráfico.",
+      "en": "The demo uses fictional responses. In practice, a node without ties may reflect missing responses. Check coverage before interpreting the graph."
     },
     "value": {
-      "es": "Transformar indicadores complejos en recorridos de análisis claros, conservando denominadores y datos pendientes.",
-      "en": "Turning complex indicators into clear analytical journeys while preserving denominators and missing-data distinctions."
+      "es": "Un equipo de orientación puede decidir qué casos requieren más contexto y qué datos necesita contrastar antes de intervenir.",
+      "en": "A guidance team can identify cases that need more context and decide which data to check before intervening."
     },
     "inspect": {
       "es": [
@@ -214,20 +214,20 @@
       "JavaScript"
     ],
     "status": {
-      "es": "Laboratorio de decisiones · herramienta docente",
-      "en": "Decision lab · teaching tool"
+      "es": "Panel docente · R y JavaScript",
+      "en": "Teaching dashboard · R and JavaScript"
     },
     "role": {
-      "es": "Desarrollo del publicador en Shiny y del panel de consulta para el alumnado.",
-      "en": "Development of the Shiny publishing tool and the student dashboard."
+      "es": "Desarrollé la aplicación en Shiny para el profesorado y el panel de resultados que consulta el alumnado.",
+      "en": "I built the Shiny application for teachers and the results dashboard for students."
     },
     "heading": {
-      "es": "De las decisiones individuales al resultado del grupo",
-      "en": "From individual choices to group results"
+      "es": "¿Cómo decidió la clase frente al grupo de referencia?",
+      "en": "How did the class compare with the reference group?"
     },
     "summary": {
-      "es": "El profesorado publica los resultados de un experimento de reparto. El alumnado compara las decisiones de su clase con una referencia internacional.",
-      "en": "Teachers publish the results of an allocation experiment. Students compare their class’s decisions with an international reference group."
+      "es": "Tras un experimento de reparto, el alumnado compara las decisiones de su clase con una referencia internacional. Las respuestas individuales quedan en el entorno de investigación.",
+      "en": "After an allocation experiment, students compare class decisions with an international benchmark. Individual responses stay in the research environment."
     },
     "problem": {
       "es": "Después de un experimento en clase, el alumnado quiere saber cómo ha decidido el grupo. Las respuestas individuales deben quedar en el entorno de investigación.",
@@ -242,8 +242,8 @@
       "en": "The repository documents the classification rules and how small groups are handled. The public dashboard displays the latest published results."
     },
     "value": {
-      "es": "Este diseño permite que un equipo revise y publique cifras y que otros equipos las consulten sin acceder a las respuestas originales.",
-      "en": "This design lets one team review and publish figures that other teams can explore without accessing the original responses."
+      "es": "Separar la publicación de la consulta permite compartir resultados con varios equipos y mantener los registros individuales bajo control.",
+      "en": "Separating publication from access lets teams share findings while keeping individual records under control."
     },
     "inspect": {
       "es": [
@@ -281,36 +281,36 @@
       "PNAS"
     ],
     "status": {
-      "es": "Investigación publicada · 2023",
-      "en": "Published research · 2023"
+      "es": "PNAS · 2023",
+      "en": "PNAS · 2023"
     },
     "role": {
-      "es": "Recogida de datos y coautoría del artículo, según las contribuciones publicadas. El desarrollo de modelos y el análisis corresponden a otros miembros del equipo.",
-      "en": "Data collection and manuscript co-authorship, according to the published contributions. Model development and analysis were undertaken by other team members."
+      "es": "Participé en la recogida de datos y en la redacción del artículo. Otros miembros del equipo desarrollaron los modelos y realizaron el análisis.",
+      "en": "I helped collect the data and write the paper. Other team members developed the models and carried out the analysis."
     },
     "heading": {
-      "es": "Cuando la estructura explica las relaciones.",
-      "en": "When structure explains relationships."
+      "es": "¿Qué nos dicen los contactos en común?",
+      "en": "What can mutual contacts tell us?"
     },
     "summary": {
-      "es": "Un estudio de 13 centros, más de 3.000 estudiantes y 60.000 relaciones declaradas compara señales de red y atributos individuales.",
-      "en": "A study of 13 schools, over 3,000 students and 60,000 reported relationships compares network signals with individual attributes."
+      "es": "En 13 centros, el equipo comparó el poder predictivo de la red y de los atributos individuales a partir de más de 3.000 estudiantes y 60.000 relaciones declaradas.",
+      "en": "Across 13 schools, the team compared the predictive power of network structure and individual attributes using over 3,000 pupils and 60,000 reported ties."
     },
     "problem": {
-      "es": "Identificar qué información ayuda a predecir relaciones positivas y negativas en una red social. Aquí, «compatibilidad» alude a la afinidad social entre dos estudiantes: sus relaciones con terceros sirven como aproximación, no como test individual de selección.",
-      "en": "Identify which information helps predict positive and negative relationships in a social network. Here, “compatibility” refers to social affinity between two students: their relationships with others act as a proxy, not as an individual selection test."
+      "es": "Para predecir si la relación entre dos estudiantes es positiva o negativa, ¿cuánto ayuda conocer la relación de ambos con terceras personas?",
+      "en": "When predicting whether two pupils have a positive or negative relationship, how useful are their ties to other people?"
     },
     "work": {
       "es": "El equipo comparó influencia triádica, atributos personales y representaciones de la red mediante modelos predictivos.",
       "en": "The team compared triadic influence, personal attributes and network representations using predictive models."
     },
     "evidence": {
-      "es": "En este estudio, una medida de influencia triádica alcanzó la mejor precisión y añadir atributos individuales no mejoró el resultado. Artículo en PNAS.",
-      "en": "In this study, a triadic-influence measure achieved the best accuracy, and adding individual attributes did not improve it. Published in PNAS."
+      "es": "La medida de influencia triádica logró la mayor precisión en este estudio. Añadir atributos personales no mejoró la predicción.",
+      "en": "The triadic influence measure achieved the highest accuracy in this study. Adding personal attributes did not improve prediction."
     },
     "value": {
-      "es": "Aplicación potencial: comparar modelos complejos con señales estructurales interpretables antes de decidir qué información adicional merece recogerse.",
-      "en": "Potential application: compare complex models with interpretable structural signals before deciding what additional information is worth collecting."
+      "es": "Antes de recopilar más datos personales, un equipo puede comprobar qué capacidad predictiva aporta la estructura de la red por sí sola.",
+      "en": "Before collecting more personal information, a team can test how much the network structure alone predicts."
     },
     "inspect": {
       "es": [
@@ -348,20 +348,20 @@
       "PNAS"
     ],
     "status": {
-      "es": "Investigación publicada · 2026",
-      "en": "Published research · 2026"
+      "es": "PNAS · 2026",
+      "en": "PNAS · 2026"
     },
     "role": {
-      "es": "Coautor de una colaboración internacional.",
-      "en": "Co-author in an international collaboration."
+      "es": "Soy coautor del artículo que reúne los resultados de esta colaboración internacional.",
+      "en": "I co-authored the paper reporting the results of this international collaboration."
     },
     "heading": {
-      "es": "Entender los incentivos antes de intervenir.",
-      "en": "Understand incentives before intervening."
+      "es": "¿Quién elige una solución privada?",
+      "en": "Who chooses a private solution?"
     },
     "summary": {
-      "es": "Un experimento realizado en 34 países —el alcance geográfico de la comparación— estudia cómo las alternativas privadas interactúan con la cooperación y la desigualdad.",
-      "en": "An experiment conducted in 34 countries—the geographical scope of the comparison—studies how private alternatives interact with cooperation and inequality."
+      "es": "En un experimento en 34 países, quienes disponían de más recursos eligieron con mayor frecuencia la alternativa privada. Esa pauta amplió la desigualdad.",
+      "en": "In an experiment across 34 countries, participants with more resources chose the private option more often. This pattern widened inequality."
     },
     "problem": {
       "es": "Las soluciones individuales pueden competir con una solución colectiva, incluso cuando esta última beneficia al conjunto.",
@@ -372,12 +372,12 @@
       "en": "The study compares decisions in a collective-action game with public and private solutions and unequal endowments, involving teams across 34 countries."
     },
     "evidence": {
-      "es": "Los participantes con mayor dotación recurrieron más a soluciones privadas; el patrón amplificó la desigualdad en los países estudiados. Publicado en PNAS.",
-      "en": "Participants with larger endowments relied more on private solutions; the pattern increased inequality across the countries studied. Published in PNAS."
+      "es": "El artículo documenta las diferencias en las decisiones según los recursos de partida y examina sus efectos sobre el reparto final.",
+      "en": "The paper documents how choices differed by initial resources and examines their effects on the final distribution."
     },
     "value": {
-      "es": "Aplicación potencial: evaluar si el diseño de incentivos de una política, plataforma o servicio favorece el objetivo colectivo perseguido.",
-      "en": "Potential application: evaluate whether the incentive design of a policy, platform or service supports its intended collective objective."
+      "es": "Al diseñar un incentivo, conviene comprobar qué grupos tienen una alternativa individual asequible y cómo cambia su disposición a contribuir.",
+      "en": "When designing an incentive, check which groups can afford an individual alternative and how this affects their willingness to contribute."
     },
     "inspect": {
       "es": [
@@ -412,36 +412,36 @@
       "Scientific Data"
     ],
     "status": {
-      "es": "Datos y artículo publicados",
-      "en": "Published data and article"
+      "es": "Scientific Data · 2025",
+      "en": "Scientific Data · 2025"
     },
     "role": {
-      "es": "Participación en el diseño y la realización del experimento, el análisis de datos y la revisión del artículo, según las contribuciones publicadas.",
-      "en": "Contributed to experiment design and implementation, data analysis and paper review, according to the published contributions."
+      "es": "Participé en el diseño y la realización del experimento, el análisis de los datos y la revisión del artículo.",
+      "en": "I helped design and run the experiment, analyse the data and review the paper."
     },
     "heading": {
-      "es": "Medir bien para poder reutilizar.",
-      "en": "Measure carefully. Make reuse possible."
+      "es": "¿Cuántas respuestas hay detrás de cada medida?",
+      "en": "How many responses underpin each measure?"
     },
     "summary": {
-      "es": "Preferencias económicas, capacidades cognitivas y pensamiento estratégico en adolescentes: datos y documentación para investigación reproducible.",
-      "en": "Economic preferences, cognitive abilities and strategic thinking among adolescents: data and documentation for reproducible research."
+      "es": "El estudio reúne tareas de preferencias económicas, capacidades cognitivas y pensamiento estratégico. La muestra inicial incluye a 5.890 adolescentes de 33 centros.",
+      "en": "The study covers economic preferences, cognitive abilities and strategic thinking. The initial sample includes 5,890 teenagers across 33 schools."
     },
     "problem": {
       "es": "Las comparaciones entre personas y contextos requieren medidas definidas y datos que puedan interpretarse fuera del equipo original.",
       "en": "Comparisons across people and contexts require defined measures and data that can be interpreted outside the original team."
     },
     "work": {
-      "es": "El estudio reúne tareas experimentales y variables complementarias en una fuente documentada. 609 participantes no completaron todo el cuestionario; la muestra disponible varía por medida.",
-      "en": "The study brings experimental tasks and supplementary variables together in a documented resource. 609 participants did not complete the full questionnaire; the available sample varies by measure."
+      "es": "609 participantes no completaron todo el cuestionario. Para comparar medidas, hay que comprobar qué participantes realizaron cada tarea.",
+      "en": "609 participants did not complete the entire questionnaire. Comparing measures requires checking who completed each task."
     },
     "evidence": {
-      "es": "Artículo en Scientific Data, versiones editoriales e institucionales abiertas y dataset con variables, tareas y código de análisis en Zenodo.",
-      "en": "Scientific Data paper, open published and institutional versions, and a dataset with variables, tasks and analysis code on Zenodo."
+      "es": "El artículo explica cómo se midió cada dimensión. Zenodo recoge los datos, las definiciones de las variables y el código de análisis.",
+      "en": "The paper explains how each dimension was measured. Zenodo hosts the data, variable definitions and analysis code."
     },
     "value": {
-      "es": "Conectar diseño de medición, calidad de datos y documentación para que otros equipos puedan analizar y reutilizar la evidencia.",
-      "en": "Connecting measurement design, data quality and documentation so other teams can analyse and reuse the evidence."
+      "es": "Documentar cuántas respuestas hay detrás de cada indicador evita comparar grupos distintos como si incluyeran a las mismas personas.",
+      "en": "Documenting response counts for each indicator helps analysts recognise when they are comparing different groups."
     },
     "inspect": {
       "es": [
@@ -453,7 +453,7 @@
         "Check the available sample for each measure before reusing results."
       ]
     },
-    "related": "arco",
+    "related": "pbis",
     "seo_title": {
       "es": "TeensLab: datos abiertos y medición",
       "en": "TeensLab: open data and measurement"
@@ -461,8 +461,8 @@
     "additional_links": [
       {
         "label": {
-          "es": "Consultar datos y documentación",
-          "en": "Inspect data and documentation"
+          "es": "Datos en Zenodo",
+          "en": "Data on Zenodo"
         },
         "url": "https://zenodo.org/records/13720112"
       }

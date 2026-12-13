@@ -25,7 +25,7 @@ def main():
             page.on('pageerror', lambda error: errors.append(str(error)))
             for lang, prefix in [('es', ''), ('en', '/en')]:
                 page.goto(BASE + prefix + '/profile/')
-                assert page.locator('h1').inner_text() == 'Antonio Alfonso Costillo'
+                assert page.locator('h1').inner_text() == 'Antonio Alfonso'
                 assert page.locator('.thesis-record a').get_attribute('href') == 'https://hdl.handle.net/10433/14568'
                 assert page.locator('.principles').locator('a[href*="projects/teenslab/"]').count() == 1
                 page.emulate_media(media='print')

@@ -161,17 +161,10 @@
     "links": [
       {
         "label": {
-          "es": "Ficha institucional · LSE",
-          "en": "Institutional record · LSE"
+          "es": "Descargar PDF · REAL",
+          "en": "Download PDF · REAL"
         },
-        "url": "https://researchonline.lse.ac.uk/id/eprint/137840/"
-      },
-      {
-        "label": {
-          "es": "Descargar PDF · LSE",
-          "en": "Download PDF · LSE"
-        },
-        "url": "https://researchonline.lse.ac.uk/id/eprint/137840/1/pnas.202504632.pdf"
+        "url": "https://real.mtak.hu/236081/1/malthouse-et-al-2026-the-private-solution-trap-in-collective-action-problems-across-34-nations.pdf"
       }
     ],
     "author_parts": [
@@ -465,9 +458,9 @@
       }
     ],
     "open_access": {
-      "url": "https://researchonline.lse.ac.uk/id/eprint/137840/1/pnas.202504632.pdf",
+      "url": "https://real.mtak.hu/236081/1/malthouse-et-al-2026-the-private-solution-trap-in-collective-action-problems-across-34-nations.pdf",
       "kind": "published",
-      "checked": "2026-11-19"
+      "checked": "2026-12-13"
     },
     "keywords": {
       "es": [
@@ -482,10 +475,10 @@
       ]
     },
     "repository": {
-      "url": "https://researchonline.lse.ac.uk/id/eprint/137840/1/pnas.202504632.pdf",
+      "url": "https://real.mtak.hu/236081/1/malthouse-et-al-2026-the-private-solution-trap-in-collective-action-problems-across-34-nations.pdf",
       "label": {
-        "es": "Repositorio · LSE",
-        "en": "Repository · LSE"
+        "es": "Repositorio · REAL",
+        "en": "Repository · REAL"
       }
     }
   },

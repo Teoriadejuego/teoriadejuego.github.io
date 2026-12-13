@@ -13,7 +13,7 @@ with sync_playwright() as p:
  assert page.locator('.site-header').evaluate('(e)=>getComputedStyle(e).position')=='relative'
  assert page.locator('.case-aside').evaluate('(e)=>getComputedStyle(e).position')=='static'
  assert page.locator('.case-top').get_attribute('data-project')=='arco'
- assert page.locator('.case-top .visual').evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(228, 235, 221)'
+ assert page.locator('.case-top .visual').evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(226, 240, 233)'
  nojs=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844})
  np=nojs.new_page();np.goto(BASE+'/',wait_until='networkidle')
  assert not np.locator('.menu-toggle').is_visible()
@@ -47,7 +47,7 @@ with sync_playwright() as p:
  page.locator('#effect').fill('0');assert float(page.locator('#point').get_attribute('cx'))==250
  assert page.locator('#interval').inner_text().startswith('[')
  # Serve the absolute production asset URLs locally when inspecting the static 404.
- page.route('https://teoriadejuego.github.io/assets/**',lambda route:route.fulfill(path=str(ROOT/'public/assets'/route.request.url.rsplit('/',1)[-1])))
+ page.route('https://antonioalfonso.org/assets/**',lambda route:route.fulfill(path=str(ROOT/'public/assets'/route.request.url.rsplit('/',1)[-1])))
  page.goto(BASE+'/404.html',wait_until='networkidle')
  assert page.locator('h1').inner_text()=='Esta página no está aquí.'
  assert page.locator('main a').count()==5
@@ -80,7 +80,7 @@ with sync_playwright() as p:
   }""", BASE+'/assets/'+thumbnail.name)
   assert dimensions == [224, 224], (thumbnail.name, dimensions)
  asset_bytes=sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())
- assert asset_bytes<550000,asset_bytes
+ assert asset_bytes<2_550_000,asset_bytes
  assert not errors,errors
  (ROOT/'qa/round3-results.json').write_text(json.dumps({'asset_bytes':asset_bytes,'lab_url_sanitization':True,'breakpoint_focus':True,'text_200_percent_320px':True,'no_js_navigation':True,'404_local_asset_render':True,'forced_colors_and_reduced_motion':True,'errors':errors},indent=2),encoding='utf8')
  browser.close()

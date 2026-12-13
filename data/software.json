@@ -1,26 +1,14 @@
 [
   {
-    "title": "ISAT",
-    "repo": "isat-poc",
-    "description": {
-      "es": "Prototipo de consulta de integración social y adaptación académica: grupo, lista y ficha individual.",
-      "en": "Prototype for exploring social integration and academic adjustment through group, list and individual views."
-    },
-    "stage": {
-      "es": "Prototipo funcional para evaluación",
-      "en": "Functional evaluation prototype"
-    }
-  },
-  {
     "title": "AERO-RISK",
     "repo": "aero_risk",
     "description": {
-      "es": "Explorar una tarea de riesgo en Python: cuadernos para ejecutar, datos sintéticos y análisis reproducible con aviones de papel.",
-      "en": "Explore a risk task in Python: runnable notebooks, synthetic data and reproducible analysis with paper airplanes."
+      "es": "Elige desde dónde lanzar un avión de papel. Compara la probabilidad de acertar con las fichas que ganarías.",
+      "en": "Choose where to launch a paper plane. Compare the chance of hitting the target with the tokens you stand to gain."
     },
     "stage": {
-      "es": "Simulación docente · 128 registros sintéticos",
-      "en": "Teaching simulation · 128 synthetic records"
+      "es": "Riesgo · Python",
+      "en": "Risk · Python"
     }
   },
   {
@@ -30,24 +18,24 @@
     },
     "repo": "arquitectura-datos-python-ciencia-abierta",
     "description": {
-      "es": "Materiales, aplicación Streamlit y laboratorio Jupyter para recorrer protocolo, datos, análisis y publicación.",
-      "en": "Materials, a Streamlit app and a Jupyter lab covering protocols, data, analysis and publication."
+      "es": "Sigue una respuesta desde la encuesta hasta el informe y comprueba qué ocurre cuando un registro aparece dos veces.",
+      "en": "Follow a response from survey to report and see what happens when a record appears twice."
     },
     "stage": {
-      "es": "Material docente · datos sintéticos",
-      "en": "Teaching material · synthetic data"
+      "es": "Ciencia abierta · Jupyter y Streamlit",
+      "en": "Open science · Jupyter and Streamlit"
     }
   },
   {
     "title": "Kiki/Bouba",
     "repo": "miniweb-kikibouba",
     "description": {
-      "es": "Demostración local en Python de recogida de texto, clasificación con expresiones regulares y documentación FAIR.",
-      "en": "A local Python demonstration of text collection, regular-expression classification and FAIR documentation."
+      "es": "Asocia una palabra a una figura y descubre cómo convertir una respuesta de texto en una categoría que se pueda contar.",
+      "en": "Match a word to a shape and see how a text response becomes a category you can count."
     },
     "stage": {
-      "es": "Demostración docente",
-      "en": "Teaching demonstration"
+      "es": "Percepción · Python",
+      "en": "Perception · Python"
     }
   },
   {
@@ -58,12 +46,12 @@
     "repo": "escaperoom",
     "demo": "https://teoriadejuego.github.io/escaperoom/",
     "description": {
-      "es": "Escape room de estadística por Sevilla: conceptos, decisiones y un cuaderno descargable de la sesión.",
-      "en": "A statistics escape room through Seville: concepts, decisions and a downloadable session notebook."
+      "es": "Resuelve una pista de estadística en Sevilla. Tendrás que elegir qué medida describe mejor el tiempo de una visita.",
+      "en": "Solve a statistics clue in Seville. Choose the measure that best describes a typical visit length."
     },
     "stage": {
-      "es": "Ejemplo docente abierto",
-      "en": "Open teaching example"
+      "es": "Estadística · Escape room",
+      "en": "Statistics · Escape room"
     }
   }
 ]

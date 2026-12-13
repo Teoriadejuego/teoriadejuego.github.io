@@ -27,7 +27,8 @@ class RemoteReleaseTests(unittest.TestCase):
 
     def verify(self, served, status=200, expected_revision=None):
         raw = served if isinstance(served, bytes) else json.dumps(served).encode('utf8')
-        types = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
+        types = {'.pdf': 'application/pdf', '.mp4': 'video/mp4', '.woff2': 'font/woff2',
+                 '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
                  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml'}
         self.requests = []
 

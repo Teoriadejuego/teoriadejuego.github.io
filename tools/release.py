@@ -18,7 +18,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 ASSETS = (
-    'app.js', 'decision-lab.js', 'decision-lab.css', 'favicon.svg', 'hero.webp', 'pbis-product.webp',
+    'cv-academico-antonio-alfonso.pdf',
+    'dm-sans.woff2', 'instrument-serif.woff2', 'dmsans-OFL.txt', 'instrumentserif-OFL.txt',
+    'pbis.webp', 'rihm.webp', 'motion.js', 'atlas.js', 'atlas.webp',
+    'app.js', 'project-studio.js', 'decision-lab.js', 'decision-lab.css', 'favicon.svg', 'antonio-alfonso.svg', 'folds.svg', 'pbis-product.webp',
     'portrait-400.webp', 'portrait-800.webp', 'portrait.webp',
     'thumb-airplanes.webp',
     'thumb-arco.webp',
@@ -35,8 +38,15 @@ ASSETS = (
 )
 TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.json', '.xml', '.txt', '.bib'}
 MAIN_ROUTES = ('', 'for-teams/', 'projects/', 'publications/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
-MAX_PUBLIC_BYTES = 1_100_000
-MAX_ASSET_BYTES = 550_000
+RESOURCE_SLUGS = {
+    'aero_risk': 'aero-risk',
+    'arquitectura-datos-python-ciencia-abierta': 'open-data',
+    'miniweb-kikibouba': 'kiki-bouba',
+    'escaperoom': 'antes-de-contar',
+}
+MAIN_ROUTES += tuple('projects/' + slug + '/' for slug in (*RESOURCE_SLUGS.values(), 'gala'))
+MAX_PUBLIC_BYTES = 3_100_000
+MAX_ASSET_BYTES = 2_550_000
 SECRET = re.compile(r'github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|[A-Za-z]:[\\/]+Users[\\/]+', re.I)
 
 
@@ -291,6 +301,7 @@ def verify_remote(url, expected, expected_revision=None):
             raise ReleaseError('REMOTE_BYTES: content differs for ' + entry['path'])
         suffix = Path(entry['path']).suffix
         types = {'.html': {'text/html'}, '.css': {'text/css'}, '.js': {'text/javascript', 'application/javascript'},
+                 '.pdf': {'application/pdf'}, '.mp4': {'video/mp4'}, '.woff2': {'font/woff2', 'application/font-woff', 'application/octet-stream'},
                  '.webp': {'image/webp'}, '.jpg': {'image/jpeg'}, '.svg': {'image/svg+xml'}}
         if suffix in types and mime not in types[suffix]:
             raise ReleaseError('REMOTE_MIME: unexpected media type for ' + entry['path'])
@@ -306,7 +317,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['verify', 'verify-remote'])
     parser.add_argument('--directory', type=Path, default=ROOT / 'public')
-    parser.add_argument('--url', default='https://teoriadejuego.github.io')
+    parser.add_argument('--url', default='https://antonioalfonso.org')
     parser.add_argument('--expected-revision')
     args = parser.parse_args()
     try:

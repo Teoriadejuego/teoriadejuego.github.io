@@ -122,7 +122,7 @@ class ArtifactTests(ReleaseFixture):
 
     def test_missing_file_is_detected(self):
         self.manifest()
-        (self.candidate / 'assets/hero.webp').unlink()
+        (self.candidate / 'assets/atlas.webp').unlink()
         with self.assertRaisesRegex(release.ReleaseError, 'MISSING'):
             release.verify_release(self.candidate, self.content)
 
