@@ -82,3 +82,63 @@
  .lesson-results,.lesson-results thead th,.lesson-note,.points .out{color:black;background:white}
  .lesson-demo,.lesson-code{break-inside:avoid}
 }
+
+/* Editable lesson and its output share one work surface. */
+.go-editor{display:inline-block;margin-top:8px;font-size:.94rem;font-weight:650}
+.workbench{margin-top:clamp(36px,5vw,70px)}
+.workbench>p{margin-bottom:24px}
+.bench-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:4px 4px 24px 4px;overflow:hidden}
+.bench-grid>div{min-width:0}
+.edit-panel{background:var(--deep-green);color:white;display:flex;flex-direction:column;--button-focus-ring:var(--gold);--button-focus-gap:var(--deep-green);--focus:var(--gold)}
+.edit-bar,.edit-bar>div,.run-bar{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.edit-bar,.run-bar{padding:10px 22px;flex-wrap:wrap;row-gap:0}
+.edit-bar{border-bottom:1px solid #ffffff36}
+.edit-bar label{font:600 .93rem Consolas,monospace}
+.edit-bar a,.edit-bar button,#stop-script{background:none;color:var(--on-dark);border:0;font:500 .9rem/1.4 "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;padding:12px 0;cursor:pointer}
+.edit-bar a:hover,.edit-bar button:hover,#stop-script:hover{color:var(--lemon)}
+#editor,.static-source{font: .94rem/1.62 Consolas,monospace;color:#f4fff8;background:#102f29;border:0;margin:0;padding:16px 22px;min-width:0;width:100%;overflow:auto;tab-size:4}
+#editor{resize:vertical;min-height:210px;height:370px;flex:1 0 auto;outline-offset:-4px;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#84b1a2 #102f29}
+#editor::selection{background:var(--lemon);color:var(--forest)}
+.run-bar{padding-block:14px;border-top:1px solid #ffffff36;font-size:.85rem;color:var(--on-dark)}
+#run-script{gap:10px;background:var(--gold);border-color:var(--gold);color:var(--forest);border-radius:30px}
+#run-script:hover{background:var(--lemon)}
+.running .run-bar span{display:none}
+.running #run-script,#reset-script:disabled{opacity:.65;cursor:wait}
+.plot-panel{padding:24px;background:var(--paper);display:flex;flex-direction:column}
+.plot-panel h3{margin:0 0 6px;font-size:1.08rem}
+#run-status{font-size:.94rem;margin-bottom:16px}
+.running #run-status:before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid var(--petrol);border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:lesson-spin 1s linear infinite}
+@keyframes lesson-spin{to{transform:rotate(360deg)}}
+.plot-placeholder{margin:auto;width:85%;text-align:center;padding-bottom:24px}
+.plot-placeholder p{font-size:.87rem;margin-bottom:24px}
+.plot-placeholder>div{display:flex;align-items:end;justify-content:center;gap:10%;height:180px;border-bottom:1px solid var(--edge);background:repeating-linear-gradient(to top,transparent 0 35px,var(--rule) 35px 36px)}
+.plot-placeholder i{width:18%;background:var(--petrol);position:relative;font-size:.92rem;font-style:normal}
+.plot-placeholder i:before,.plot-placeholder i:after{position:absolute;left:0;right:0}
+.plot-placeholder i:before{content:attr(data-value);bottom:100%}
+.plot-placeholder i:after{content:attr(data-group);top:100%;padding-top:6px}
+#plot{width:100%;height:auto;background:white}
+#console{color:var(--ink);font:.86rem/1.55 Consolas,monospace;max-height:14rem;overflow:auto;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+#console.code-error{white-space:pre-wrap;overflow-wrap:anywhere;color:#8b2b1d}
+.workbench+.lesson-code{margin-top:28px;gap:4vw;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){
+ .edit-bar,.run-bar,#editor{padding-inline:14px}
+ .plot-panel{padding:18px}
+}
+@media(max-width:760px){
+ .bench-grid,.workbench+.lesson-code{grid-template-columns:minmax(0,1fr)}
+ .workbench+.lesson-code{gap:0}
+ .workbench+.lesson-code>div:first-child details{border-bottom:0}
+ .run-bar span{display:none}
+ #editor{height:295px;font-size:1rem}
+ .plot-placeholder{display:none}
+ .plot-panel{min-height:110px}
+ #run-status{margin-bottom:8px}
+ .edit-bar,.edit-bar>div{gap:10px}
+ .edit-bar a,.edit-bar button,.edit-bar label{font-size:.82rem}
+}
+@media print{
+ .go-editor,.run-bar,.edit-bar>div,#editor,.plot-placeholder{display:none}
+ .bench-grid{display:block}
+ .lesson .static-source[hidden]{display:block;background:white;color:black;white-space:pre-wrap}
+ .edit-panel{background:white;color:black}
+}

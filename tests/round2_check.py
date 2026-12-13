@@ -32,7 +32,14 @@ with sync_playwright() as p:
  assert page.locator('[data-mean]').all_text_contents()==['12,5','15','7']
  page.locator('.lesson-switch a').last.click()
  assert '/python/?min=6' in page.url
- assert 'umbral = 6' in page.locator('#script').text_content()
+ editor=page.locator('#editor')
+ assert 'umbral = 6' in editor.input_value()
+ editor.fill(editor.input_value().replace('#205d5b','#cc5500'))
+ page.locator('#threshold').fill('7')
+ assert '#cc5500' in editor.input_value() and 'umbral = 7' in editor.input_value()
+ page.locator('#reset-script').click()
+ assert 'umbral = 10' in editor.input_value() and '#205d5b' in editor.input_value()
+ page.locator('#threshold').fill('6')
  page.locator('a.lang').click()
  assert page.locator('[data-mean]').all_text_contents()==['12.5','15','7']
  page.goto(BASE+'profile/',wait_until='networkidle')

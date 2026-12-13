@@ -39,9 +39,9 @@ print(resultado)
 grafico <- ggplot(resultado, aes(grupo, promedio)) +
   geom_col(fill = "#205d5b", width = 0.6) +
   scale_x_discrete(limits = c("A", "B", "C")) +
-  coord_cartesian(ylim = c(0, 20)) +
+  expand_limits(y = c(0, 20)) +
   labs(x = NULL, y = "{mean}") +
-  theme_minimal()
+  theme_minimal(base_size = 18)
 print(grafico)
 '''
     return f'''import pandas as pd
@@ -67,9 +67,10 @@ print(resultado)
 # {second}
 medias = resultado.set_index("grupo")["promedio"]
 medias = medias.reindex(["A", "B", "C"])
-fig, ax = plt.subplots()
+fig, ax = plt.subplots(figsize=(5, 3.3), layout="constrained")
 ax.bar(medias.index, medias, color="#205d5b", width=0.6)
-ax.set(ylabel="{mean}", ylim=(0, 20))
+ax.set_ylabel("{mean}")
+ax.set_ylim(top=max(20, ax.get_ylim()[1]))
 plt.show()
 '''
 
@@ -132,8 +133,8 @@ def lesson(lang, subject, route):
 
     name = 'R' if subject == 'r' else 'Python'
     title = tr('Análisis de datos en ', 'Data analysis in ') + name
-    description = tr(f'Aprende a filtrar, agrupar y representar datos en {name} con un ejercicio interactivo, código descargable y lecturas para clase.',
-                     f'Learn how to filter, group and plot data in {name} with an interactive exercise, downloadable code and suggested reading.')
+    description = tr(f'Aprende a filtrar, agrupar y representar datos en {name} con un editor que ejecuta el código en el navegador y muestra el gráfico sin instalar nada.',
+                     f'Learn how to filter, group and plot data in {name} by running code and viewing the plot in your browser, without installing anything.')
     switch = ''
     for key, label in [('r', 'R'), ('python', 'Python')]:
         current = ' aria-current="page"' if key == subject else ''
@@ -162,6 +163,7 @@ def lesson(lang, subject, route):
              'We start with six observations in three groups. We keep only values above the threshold.')}</p>
       <label for="threshold">{tr('Valores mayores que', 'Values greater than')} <b id="cut">{DEFAULT}</b></label>
       <input id="threshold" type="range" min="0" max="19" value="{DEFAULT}" hidden>
+      <a href="#workbench" class="go-editor" hidden>{tr('Editar y ejecutar el código', 'Edit and run the code')} ↓</a>
     </div>
     <div class="lesson-results">
       <table aria-label="{tr('Resultados por grupo', 'Results by group')}">
@@ -173,17 +175,49 @@ def lesson(lang, subject, route):
       <p class="lesson-note" role="status">{tr('En C no quedan datos. La media no se puede calcular.', 'No data remain in C, so its mean is undefined.')}</p>
     </div>
   </section>
+  <section class="workbench" id="workbench" data-runtime="{subject}">
+    <h2>{tr('Pruébalo en ', 'Try it in ')}{name}</h2>
+    <p>{tr('Prueba con 10 y después con 6 en la línea de «umbral». Pulsa «Ejecutar» tras cada cambio. ¿Qué grupo reaparece?', 'Try 10 and then 6 on the “umbral” line. Press “Run” after each change. Which group reappears?')}</p>
+    <div class="bench-grid">
+      <div class="edit-panel">
+        <div class="edit-bar">
+          <label for="editor">{filename}</label>
+          <div>
+            <button type="button" id="reset-script" hidden>{tr('Restaurar', 'Reset')}</button>
+            <a id="download-script" download="{filename}" hidden>{tr('Descargar', 'Download')}</a>
+          </div>
+        </div>
+        <pre class="static-source" tabindex="0"><code id="script">{escape(example(subject, tr))}</code></pre>
+        <textarea id="editor" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="soft" rows="15" hidden></textarea>
+        <div class="run-bar" hidden>
+          <button type="button" id="run-script" class="button" aria-keyshortcuts="Control+Enter Meta+Enter">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M2 1L13 7 2 13Z"/></svg>
+            {tr('Ejecutar', 'Run')}
+          </button>
+          <span>Ctrl / ⌘ + Enter</span>
+          <button id="stop-script" type="button" hidden>{tr('Detener', 'Stop')}</button>
+        </div>
+      </div>
+      <div class="plot-panel" hidden>
+        <h3>{tr('Resultado', 'Output')}</h3>
+        <p id="run-status" role="status"></p>
+        <div class="plot-placeholder" aria-hidden="true">
+          <p>{tr('Vista previa del ejemplo · Media por grupo', 'Example preview · Mean by group')}</p>
+          <div><i data-group="A"></i><i data-group="B"></i><i data-group="C"></i></div>
+        </div>
+        <canvas id="plot" role="img" aria-label="{tr('Último gráfico generado con', 'Latest plot generated with')} {name}" hidden></canvas>
+        <pre id="console" tabindex="0" hidden></pre>
+      </div>
+    </div>
+    <noscript><p>{tr('Activa JavaScript para ejecutar el código en esta página.', 'Enable JavaScript to run the code on this page.')}</p></noscript>
+  </section>
   <section class="lesson-code">
     <div>
-      <h2>{tr('Pruébalo en ', 'Try it in ')}{name}</h2>
-      {setup}
-      <a class="button" id="download-script" download="{filename}" hidden>{tr('Descargar', 'Download')} {filename}</a>
+      <details><summary>{tr('Cómo usar ', 'How to use ')}{name}{tr(' en tu ordenador', ' on your computer')}</summary>
+        {setup}
+      </details>
     </div>
     <div>
-      <details class="lesson-source">
-        <summary>{tr('Ver el código comentado', 'View the annotated code')}</summary>
-        <pre tabindex="0"><code id="script">{escape(example(subject, tr))}</code></pre>
-      </details>
       <details>
         <summary>{tr('¿Por qué el cociente da lo mismo en A y B con el umbral en 10?', 'Why is the ratio the same for A and B at a threshold of 10?')}</summary>
         <p>{tr('En A queda el 15 y en B, el 20. Si duplicas cada valor y divides por la media de su grupo, obtienes 30 / 15 y 40 / 20. Ambos dan 2.',
