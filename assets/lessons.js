@@ -63,9 +63,14 @@
       editor.scrollTop = scroll;
     }
     edited();
+    syncLinks();
+  }
+
+  function syncLinks() {
     for (const link of links) {
       const url = new URL(link.href);
-      url.search = slider.value === slider.defaultValue ? '' : '?min=' + threshold;
+      url.search = active ? '?exercise=' + active.key :
+        slider.value === slider.defaultValue ? '' : '?min=' + slider.value;
       link.href = url.href;
     }
   }
@@ -84,20 +89,28 @@
     source.textContent = editor.value;
     if (download.href) URL.revokeObjectURL(download.href);
     download.href = URL.createObjectURL(new Blob([editor.value], {type:'text/plain;charset=utf-8'}));
-    if (!busy && lastCode !== undefined && lastCode !== editor.value) status.textContent = newEdits;
+    if (!busy && lastCode !== undefined && lastCode !== editor.value) {
+      feedback.hidden = true;
+      status.textContent = newEdits;
+    }
   }
 
   function updateAddress() {
     const url = new URL(location.href);
-    if (slider.value === slider.defaultValue) url.searchParams.delete('min');
+    if (active) url.searchParams.set('exercise', active.key);
+    else url.searchParams.delete('exercise');
+    if (active || slider.value === slider.defaultValue) url.searchParams.delete('min');
     else url.searchParams.set('min', slider.value);
-    history.replaceState(null, '', url);
+    if (url.href !== location.href) history.replaceState(null, '', url);
+    syncLinks();
   }
 
   function setBusy(value) {
     busy = value;
     run.disabled = value;
-    reset.disabled = value;
+    reset.disabled = value || reference;
+    picker.disabled = solution.disabled = value;
+    next.disabled = value || picker.selectedIndex === cases.length;
     stop.hidden = !value;
     bench.classList.toggle('running', value);
     clearTimeout(timer);
@@ -133,6 +146,7 @@
         data.image.close();
         plot.hidden = false;
       }
+      if (active && !data.error && editor.value === lastCode) checkAnswer(data.answer || []);
       output.textContent = data.text || '';
       output.hidden = !data.text;
       output.classList.toggle('code-error', data.error);
@@ -151,7 +165,7 @@
     }
     setBusy(true);
     lastCode = editor.value;
-    plot.hidden = output.hidden = placeholder.hidden = true;
+    plot.hidden = output.hidden = placeholder.hidden = feedback.hidden = guide.hidden = true;
     status.textContent = worker ? t('Ejecutando…', 'Running…') : t('Cargando ', 'Loading ') + name + '…';
     timer = setTimeout(failed, 120000);
     try {
@@ -160,11 +174,109 @@
         worker.onmessage = progress;
         worker.onerror = failed;
       }
-      worker.postMessage({language, code:lastCode});
+      worker.postMessage({language, code:lastCode, filename:download.download});
     } catch {
       failed();
     }
   }
+
+  // Drafts stay in this document. Only the exercise identifier enters shared links.
+  const cases = JSON.parse(document.querySelector('#exercise-data').textContent);
+  const picker = document.querySelector('#exercise');
+  const next = document.querySelector('#next-case');
+  const solution = document.querySelector('#solution');
+  const hint = document.querySelector('#hint');
+  const hintText = document.querySelector('#hint-text');
+  const guide = document.querySelector('#case-guide');
+  const feedback = document.querySelector('#feedback');
+  const drafts = new Map();
+  const introFile = download.download;
+  const introInstruction = bench.querySelector(':scope > p');
+  const introHeading = bench.querySelector(':scope > h2');
+  const introCopy = document.querySelector('.lesson-code > div:last-child');
+  const filename = bench.querySelector('label[for="editor"]');
+  let active = null;
+  let reference = false;
+
+  function setHint(open) {
+    hintText.hidden = !open;
+    hint.setAttribute('aria-expanded', String(open));
+  }
+
+  function showEditor(code) {
+    editor.value = code;
+    editor.scrollTop = editor.scrollLeft = 0;
+    lastCode = undefined;
+    plot.hidden = output.hidden = feedback.hidden = true;
+    placeholder.hidden = !!active;
+    guide.hidden = !active || reference;
+    status.textContent = worker ? t('Listo para ejecutar.', 'Ready to run.') : initial;
+    solution.textContent = reference ? t('Volver a mi código', 'Back to my code') :
+                                       t('Ver solución', 'View solution');
+    reset.disabled = reference;
+    filename.textContent = download.download = active
+      ? active.key + (reference ? '-solution' : '') + (language === 'r' ? '.R' : '.py')
+      : introFile;
+    edited();
+  }
+
+  function chooseCase(key) {
+    if (!reference) drafts.set(active?.key || '', editor.value);
+    reference = false;
+    active = cases.find(item => item.key === key) || null;
+    picker.value = active?.key || '';
+    next.disabled = picker.selectedIndex === cases.length;
+    document.querySelector('.lesson-demo').hidden = introHeading.hidden =
+      introInstruction.hidden = introCopy.hidden = !!active;
+    document.querySelector('.exercise-copy').hidden = !active;
+    bench.classList.toggle('has-case', !!active);
+    setHint(false);
+    if (active) {
+      document.querySelector('.case-level').textContent =
+        t('Nivel ', 'Level ') + picker.selectedIndex + ' / ' + cases.length + ' · ' + active.level;
+      document.querySelector('#case-title').textContent = active.title;
+      document.querySelector('#case-context').textContent = active.context;
+      document.querySelector('#case-task').textContent = active.task;
+      const link = document.querySelector('.case-source a');
+      link.textContent = active.location + ' ↗';
+      link.href = active.url;
+      link.title = active.paper;
+      hintText.textContent = active.hint;
+    }
+    showEditor(drafts.get(picker.value) ?? active?.starter ?? original);
+    if (!active) update();
+    updateAddress();
+  }
+
+  function checkAnswer(values) {
+    const expected = active.expected;
+    const complete = values.length === expected.length && values.every(Number.isFinite);
+    const matches = complete && values.every((value, i) => Math.abs(value - expected[i]) <= .005001);
+    feedback.classList.toggle('correct', matches);
+    feedback.hidden = false;
+    feedback.textContent = matches
+      ? (reference ? t('Solución de referencia. ', 'Reference solution. ') :
+                     t('Resultado numérico correcto. ', 'Correct numerical result. ')) + active.insight
+      : complete
+        ? t('Revisa las unidades y el orden de los valores. Puedes consultar la pista.',
+            'Check your units and the order of the values. You can use the hint.')
+        : expected.length === 1
+          ? t('Guarda un número en respuesta y vuelve a ejecutar.', 'Store one number in respuesta and run again.')
+          : t('Guarda ' + expected.length + ' números en respuesta y vuelve a ejecutar.',
+              'Store ' + expected.length + ' numbers in respuesta and run again.');
+  }
+
+  picker.addEventListener('change', () => chooseCase(picker.value));
+  next.addEventListener('click', () => {
+    chooseCase(cases[picker.selectedIndex].key);
+    picker.focus({preventScroll:true});
+  });
+  hint.addEventListener('click', () => setHint(hintText.hidden));
+  solution.addEventListener('click', () => {
+    if (!reference) drafts.set(active.key, editor.value);
+    reference = !reference;
+    showEditor(reference ? active.starter.replace(active.blank, active.solution) : drafts.get(active.key));
+  });
 
   editor.value = original;
   slider.addEventListener('input', update);
@@ -182,18 +294,15 @@
     run.focus({preventScroll:true});
   });
   reset.addEventListener('click', () => {
-    editor.value = original;
-    editor.scrollTop = editor.scrollLeft = 0;
-    slider.value = slider.defaultValue;
-    lastCode = undefined;
-    update();
-    updateAddress();
-    plot.hidden = output.hidden = true;
-    placeholder.hidden = false;
-    status.textContent = worker ? t('Ejemplo restaurado.', 'Example restored.') : initial;
+    showEditor(active?.starter ?? original);
+    if (!active) {
+      slider.value = slider.defaultValue;
+      update();
+      updateAddress();
+    }
   });
-  update();
-  status.textContent = initial;
+  chooseCase(new URL(location.href).searchParams.get('exercise'));
+  document.querySelector('.exercise-picker').hidden = false;
   source.parentElement.hidden = true;
   for (const element of [slider, editor, reset, download, bench.querySelector('.run-bar'),
                          bench.querySelector('.plot-panel'), document.querySelector('.go-editor')]) {

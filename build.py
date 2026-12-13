@@ -377,7 +377,7 @@ def render(output, content, site_url):
   for subject in ('r', 'python'):
    key=subject+'/'
    current=route(lang,key+'index.html')
-   title,description,body=lesson(lang,subject,lambda target: rel(current,route(lang,target)))
+   title,description,body=lesson(lang,subject,lambda target: rel(current,route(lang,target)),PUB_BY_ID)
    shell(lang,key,title+' | Antonio Alfonso',description,body+contact(lang,current),navkey='r/')
 
  (OUT/'downloads').mkdir(exist_ok=True)

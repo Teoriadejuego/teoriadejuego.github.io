@@ -1,5 +1,7 @@
 """Two versions of the same classroom exercise, with a working static example."""
 from html import escape
+import json
+from tools.exercises import exercises
 
 SAMPLE = {'A': (10, 15), 'B': (10, 20), 'C': (5, 7)}
 DEFAULT = 10
@@ -127,7 +129,7 @@ def library(subject, tr):
     return f'<p>{install}</p><pre>{escape(command)}</pre><p>{run}</p>', books
 
 
-def lesson(lang, subject, route):
+def lesson(lang, subject, route, papers):
     def tr(es, en):
         return en if lang == 'en' else es
 
@@ -149,6 +151,10 @@ def lesson(lang, subject, route):
           <span class="mean-track" aria-hidden="true"><i style="width:{avg * 5}%"></i></span>
           <span data-mean>{f"{avg:g}" if subset else "—"}</span></div></td></tr>'''
     setup, books = library(subject, tr)
+    cases = exercises(subject, tr, papers)
+    options = ''.join(f'<option value="{item["key"]}">{n} · {escape(item["title"])}</option>'
+                      for n, item in enumerate(cases, 1))
+    exercise_data = json.dumps(cases, ensure_ascii=False).replace('<', '\\u003c')
     filename = 'grupos.R' if subject == 'r' else 'grupos.py'
     return title, description, f'''
 <article class="lesson wrap">
@@ -156,6 +162,16 @@ def lesson(lang, subject, route):
     <div><p class="lesson-tag">{tr('Docencia', 'Teaching')}</p><h1>{title}</h1></div>
     <nav class="lesson-switch" aria-label="{tr('Lenguaje de programación', 'Programming language')}">{switch}</nav>
   </header>
+  <div class="exercise-picker" hidden>
+    <div><label for="exercise">{tr('Economía del comportamiento', 'Behavioural economics')}</label>
+      <span>{tr('Cinco ejercicios con datos publicados, de menor a mayor dificultad.', 'Five exercises with published data, in order of increasing difficulty.')}</span>
+    </div>
+    <select id="exercise">
+      <option value="">{tr('Introducción · Filtrar y agrupar', 'Introduction · Filter and group')}</option>{options}
+    </select>
+    <button id="next-case" type="button">{tr('Siguiente', 'Next')} →</button>
+  </div>
+  <script type="application/json" id="exercise-data">{exercise_data}</script>
   <section class="lesson-demo">
     <div class="lesson-control">
       <h2>{tr('¿Qué pasa con la media al filtrar?', 'What happens to the mean when you filter?')}</h2>
@@ -176,6 +192,18 @@ def lesson(lang, subject, route):
     </div>
   </section>
   <section class="workbench" id="workbench" data-runtime="{subject}">
+    <div class="exercise-copy" hidden>
+      <p class="case-level"></p>
+      <h2 id="case-title"></h2>
+      <p id="case-context"></p>
+      <p id="case-task"></p>
+      <p class="case-source"><span>{tr('Datos agregados', 'Aggregate data')}</span> · <a target="_blank" rel="noopener"></a></p>
+      <div class="case-tools">
+        <button id="hint" type="button" aria-controls="hint-text" aria-expanded="false">{tr('Pista', 'Hint')}</button>
+        <button id="solution" type="button"></button>
+      </div>
+      <p id="hint-text" hidden></p>
+    </div>
     <h2>{tr('Pruébalo en ', 'Try it in ')}{name}</h2>
     <p>{tr('Prueba con 10 y después con 6 en la línea de «umbral». Pulsa «Ejecutar» tras cada cambio. ¿Qué grupo reaparece?', 'Try 10 and then 6 on the “umbral” line. Press “Run” after each change. Which group reappears?')}</p>
     <div class="bench-grid">
@@ -201,6 +229,11 @@ def lesson(lang, subject, route):
       <div class="plot-panel" hidden>
         <h3>{tr('Resultado', 'Output')}</h3>
         <p id="run-status" role="status"></p>
+        <div id="feedback" role="status" hidden></div>
+        <div id="case-guide" hidden>
+          <strong>{tr('Tu turno', 'Your turn')}</strong>
+          <p>{tr('Sustituye', 'Replace')} <code>{'NULL' if subject == 'r' else 'None'}</code> {tr('por tu cálculo en la línea de', 'with your calculation on the line for')} <code>respuesta</code>. {tr('Ejecuta el código para comprobar el resultado numérico. Puedes redondear a dos decimales.', 'Run your code to check the numerical result. You can round to two decimal places.')}</p>
+        </div>
         <div class="plot-placeholder" aria-hidden="true">
           <p>{tr('Vista previa del ejemplo · Media por grupo', 'Example preview · Mean by group')}</p>
           <div><i data-group="A"></i><i data-group="B"></i><i data-group="C"></i></div>

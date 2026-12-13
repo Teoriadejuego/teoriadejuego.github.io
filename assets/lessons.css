@@ -142,3 +142,47 @@
  .lesson .static-source[hidden]{display:block;background:white;color:black;white-space:pre-wrap}
  .edit-panel{background:white;color:black}
 }
+
+/* The introduction and the five studies use the same editor. */
+.exercise-picker{display:flex;align-items:center;gap:18px;border-block:1px solid var(--rule);padding:18px 0;margin-bottom:32px}
+.exercise-picker>div{flex:1}
+.exercise-picker label,.exercise-picker span{display:block}
+.exercise-picker label{font-weight:650}
+.exercise-picker span,.case-source{font-size:.88rem;color:var(--muted)}
+.exercise-picker select{border:1px solid var(--edge);background:#fff;font:inherit;font-size:.98rem;color:var(--forest);border-radius:5px;max-width:100%;min-width:0;min-height:48px;padding:8px;cursor:pointer}
+.exercise-picker button,.case-tools button{border:1px solid var(--edge);background:transparent;color:var(--deep-green);min-height:44px;font-size:.92rem;font-weight:600;cursor:pointer;padding:8px 18px;border-radius:26px}
+.exercise-picker button:disabled,.case-tools button:disabled{opacity:.55;cursor:default}
+.exercise-picker button:hover:enabled,.case-tools button:hover:enabled,#hint[aria-expanded=true]{background:var(--lemon)}
+.has-case{margin-top:0}
+.exercise-copy{display:grid;grid-template-columns:1fr 1.1fr;column-gap:5%;margin-bottom:26px;align-items:start}
+.exercise-copy p{margin-bottom:12px}
+.case-level{font-size:.9rem;font-weight:650}
+.exercise-copy h2{margin-bottom:10px;grid-column:1}
+#case-context,.case-source{grid-column:1}
+#case-task{grid-column:2;grid-row:2/4;font-size:1.13rem}
+.case-tools{display:flex;flex-wrap:wrap;gap:12px;grid-column:2}
+#hint-text{grid-column:2;margin:14px 0 0;padding-left:16px;border-left:3px solid var(--gold)}
+#case-guide{margin:auto 0;padding:24px;border-left:3px solid var(--gold);background:var(--ivory)}
+#case-guide p{margin:8px 0 0}
+#feedback{font-size:.95rem;line-height:1.5;border-left:3px solid #ac6500;padding:10px 14px;background:white;margin-bottom:14px}
+#feedback.correct{border-color:var(--petrol)}
+.has-case+.lesson-code{grid-template-columns:1fr}
+.has-case .edit-bar label{overflow-wrap:anywhere}
+@media(max-width:930px){
+ .exercise-picker{flex-wrap:wrap;gap:12px}
+ .exercise-picker>div{flex:0 0 100%}
+ .exercise-picker select{flex:1}
+}
+@media(max-width:760px){
+ .exercise-copy{display:block}
+ .exercise-picker{margin-bottom:22px}
+ #case-task{font-size:1rem;margin:20px 0}
+ .has-case .edit-bar{padding-block:12px}
+ .has-case .edit-bar>div{margin-left:auto}
+ #case-guide{padding:12px 16px}
+}
+@media(max-width:560px){
+ .exercise-picker select{flex:0 0 100%;font-size:1rem}
+ .exercise-picker button{margin-left:auto;padding-inline:14px}
+}
+@media print{.exercise-picker,.case-tools{display:none}}

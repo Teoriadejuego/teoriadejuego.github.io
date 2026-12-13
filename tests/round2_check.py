@@ -42,6 +42,24 @@ with sync_playwright() as p:
  page.locator('#threshold').fill('6')
  page.locator('a.lang').click()
  assert page.locator('[data-mean]').all_text_contents()==['12.5','15','7']
+ # Switching studies and inspecting a reference solution must preserve a learner's draft.
+ picker=page.locator('#exercise')
+ assert picker.locator('option').count()==6
+ picker.select_option('honesty')
+ draft=editor.input_value().replace('respuesta = None','respuesta = 1')
+ editor.fill(draft)
+ page.locator('#solution').click()
+ assert 'mean(premios)' in editor.input_value() and editor.input_value()!=draft
+ page.locator('#solution').click()
+ assert editor.input_value()==draft
+ page.locator('#next-case').click()
+ assert picker.input_value()=='teenslab'
+ picker.select_option('honesty')
+ assert editor.input_value()==draft and '?exercise=honesty' in page.url
+ page.locator('.lesson-switch a').first.click()
+ assert picker.input_value()=='honesty' and 'respuesta <- NULL' in editor.input_value()
+ page.locator('a.lang').click()
+ assert picker.input_value()=='honesty' and page.locator('#case-title').inner_text()=='Honestidad y pagos'
  page.goto(BASE+'profile/',wait_until='networkidle')
  assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
  page.goto(BASE+'for-teams/',wait_until='networkidle')

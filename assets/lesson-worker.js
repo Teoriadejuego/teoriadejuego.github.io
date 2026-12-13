@@ -27,9 +27,16 @@ async function startR() {
           lines.push(await r.evalRString('conditionMessage(x)', {env:{x:item.data}}));
         }
       }
+      let answer = [];
+      if (!error) {
+        const numbers = await r.evalRString(
+          'if (exists("respuesta", inherits=FALSE) && is.numeric(respuesta) && length(respuesta) <= 8) paste(respuesta, collapse=",") else ""',
+          {env});
+        if (numbers) answer = numbers.split(',').map(Number);
+      }
       const image = result.images.pop();
       for (const older of result.images) older.close();
-      self.postMessage({stage:'result', text:lines.join('\n').slice(-limit), image, error}, image ? [image] : []);
+      self.postMessage({stage:'result', text:lines.join('\n').slice(-limit), image, error, answer}, image ? [image] : []);
     } finally {
       await shelter.purge();
     }
@@ -50,11 +57,12 @@ import matplotlib.pyplot as plt
 import pandas
 plt.rcParams.update({"figure.figsize": (6, 3.8), "figure.dpi": 120})
 
-def _lesson(code):
+def _lesson(code, filename):
     plt.close("all")
     output = io.StringIO()
     png = io.BytesIO()
     error = False
+    scope = {"__name__": "__main__"}
     def capture(*args, **kwargs):
         if plt.get_fignums():
             png.seek(0)
@@ -67,7 +75,7 @@ def _lesson(code):
     plt.show = capture
     with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
         try:
-            exec(compile(code, "grupos.py", "exec"), {"__name__": "__main__"})
+            exec(compile(code, filename, "exec"), scope)
             if not png.tell() or (plt.get_fignums() and plt.gcf().stale):
                 capture()
         except BaseException as exc:
@@ -75,26 +83,35 @@ def _lesson(code):
             traceback.print_exception(type(exc), exc, exc.__traceback__.tb_next, file=output)
         finally:
             plt.close("all")
-    return output.getvalue()[-16000:], png.getvalue(), error
+    answer = []
+    if not error and scope.get("respuesta") is not None:
+        try:
+            import numpy as np
+            values = np.asarray(scope["respuesta"])
+            if values.size <= 8 and values.dtype.kind in "iuf":
+                answer = [float(x) for x in values.flat]
+        except Exception:
+            pass
+    return output.getvalue()[-16000:], png.getvalue(), error, answer
 `);
   const run = py.globals.get('_lesson');
-  return async code => {
-    const result = run(code);
+  return async (code, filename) => {
+    const result = run(code, filename);
     try {
-      const [text, bytes, error] = result.toJs();
+      const [text, bytes, error, answer] = result.toJs();
       const image = bytes.length ? await createImageBitmap(new Blob([bytes], {type:'image/png'})) : null;
-      self.postMessage({stage:'result', text, image, error}, image ? [image] : []);
+      self.postMessage({stage:'result', text, image, error, answer}, image ? [image] : []);
     } finally {
       result.destroy();
     }
   };
 }
 
-self.onmessage = async ({data:{language, code}}) => {
+self.onmessage = async ({data:{language, code, filename}}) => {
   try {
     evaluate ??= await (language === 'r' ? startR() : startPython());
     progress('running');
-    await evaluate(code);
+    await evaluate(code, filename);
   } catch (e) {
     self.postMessage({stage:evaluate ? 'result' : 'failed', error:true, text:String(e.message || e).slice(-limit)});
   }
