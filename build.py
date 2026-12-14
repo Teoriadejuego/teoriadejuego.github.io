@@ -111,22 +111,52 @@ def resource_cards(lang,current):
    </div></article>""")
  return '<div class="software-list resource-entries">'+''.join(cards)+'</div>'
 
-def featured_work(p,lang,current):
- contribution = loc(p['role'],lang)
- action = {'pbis':t('Explorar el caso PBIS','Explore the PBIS case',lang),
-           'rihm':t('Ver cómo funciona RIHM','See how RIHM works',lang)}.get(p['id'],loc(p['title'],lang))
- media=''
- if p['id'] in ('pbis','rihm'):
-  name=p['id']
-  still=rel(current,'assets/'+name+'.webp')
-  media=f'''<div class="film"><canvas width="1040" height="600" hidden aria-hidden="true" data-scene="{name}" data-still="{still}"></canvas><noscript><img width="1040" height="600" alt="" src="{still}" loading="lazy"></noscript><button type="button" class="playback" hidden aria-label="{t('Reproducir animación','Play animation',lang)} · {name}"></button></div>'''
- return f'''<article class="featured-work">{media}<div class="featured-heading"><h3>{esc(loc(p['title'],lang))}</h3><p class="meta">{esc(loc(p['status'],lang))}</p></div><p>{esc(loc(p['summary'],lang))}</p><p class="contribution">{esc(contribution)}</p>{link(rel(current,route(lang,'projects/'+p['id']+'/')),action,'link')}</article>'''
+def home_film(current,lang,scene,label):
+ still=rel(current,'assets/'+scene+'.webp')
+ action=t('Reproducir animación','Play animation',lang)
+ return f'''<div class="film"><canvas width="1040" height="600" hidden aria-hidden="true" data-scene="{scene}" data-label="{esc(label)}" data-still="{still}"></canvas><noscript><img width="1040" height="600" alt="" src="{still}" loading="lazy"></noscript><button type="button" class="playback" hidden aria-label="{action} · {esc(label)}"></button></div>'''
+
+def featured_paper(p,lang,current):
+ titles={
+  'private-solutions':t('Cooperación en 34 países','Cooperation across 34 countries',lang),
+  'teenslab':t('Cómo deciden los adolescentes','How teenagers make decisions',lang),
+  'triadic':t('La influencia de un amigo en común','The influence of a mutual friend',lang),
+  'honesty':t('Un dado para medir la honestidad','Measuring honesty with a die',lang),
+ }
+ summaries={
+  'private-solutions':t('Cuando quienes tienen más recursos pueden protegerse por su cuenta, ¿qué ocurre con la inversión en una solución común?',
+                        'When people with more resources can protect themselves, what happens to investment in a shared solution?',lang),
+  'teenslab':t('TeensLab reúne datos abiertos de estudiantes en España para estudiar la paciencia, el riesgo y el pensamiento estratégico.',
+               'TeensLab brings together open data from pupils in Spain to study patience, risk and strategic thinking.',lang),
+  'triadic':t('Analizamos más de 60.000 relaciones declaradas por estudiantes para estudiar cómo los vínculos en común ayudan a predecir la afinidad.',
+              'We analysed over 60,000 relationships reported by students to study how shared connections help predict affinity.',lang),
+  'honesty':t('En un experimento con 774 participantes, invertir el orden de los premios del dado cambió cuánto dinero pedían los jugadores.',
+              'In an experiment with 774 participants, reversing the order of the die’s rewards changed how much money players claimed.',lang),
+ }
+ key=p['id']
+ title=titles.get(key,p['title'])
+ venue='PNAS' if p['journal']=='Proceedings of the National Academy of Sciences' else p['journal']
+ url=rel(current,route(lang,'publications/'))+'#'+key
+ media=home_film(current,lang,key,title) if key in titles else thumbnail(current,key)
+ return f'''<article class="featured-paper">{media}<p class="journal">{esc(venue)} · {p['year']}</p><h3>{link(url,title)}</h3><p>{esc(summaries.get(key,p['summary'][lang]))}</p></article>'''
+
+def compact_project(p,lang,current):
+ key=p['id']
+ title=loc(p['title'],lang)
+ media=home_film(current,lang,key,title) if key in ('pbis','rihm') else thumbnail(current,key)
+ summary={
+  'pbis':t('Explora las relaciones de un aula con datos simulados de 1.512 estudiantes.',
+           'Explore classroom relationships with simulated data for 1,512 pupils.',lang),
+  'rihm':t('Compara las decisiones de reparto de una clase con una referencia internacional.',
+           'Compare a class’s allocation decisions with an international benchmark.',lang),
+ }.get(key,loc(p['summary'],lang))
+ url=rel(current,route(lang,'projects/'+key+'/'))
+ return f'''<article class="compact-project">{media}<div><p class="meta">{esc(loc(p['status'],lang))}</p><h3>{link(url,title)}</h3><p>{esc(summary)}</p></div></article>'''
 
 def home(lang):
  c=route(lang,'index.html')
- headings={'private-solutions':t('Cooperación en 34 países','Cooperation across 34 countries',lang),'teenslab':t('Datos abiertos sobre decisiones adolescentes','Open data on adolescent decisions',lang)}
- selected=[PUB_BY_ID[id] for id in HOME_RESEARCH]
- research=''.join(f'''<article class="research-row"><div class="research-heading">{thumbnail(c,p["id"],loading="eager")}<div><span class="journal">{esc(p['journal'])} · {p['year']}</span><h3>{link(rel(c,route(lang,'publications/'))+'#'+p['id'],headings.get(p['id'],p['title']))}</h3></div></div><p>{esc(p['summary'][lang])}</p></article>''' for p in selected)
+ research=''.join(featured_paper(PUB_BY_ID[key],lang,c) for key in HOME_RESEARCH)
+ projects=''.join(compact_project(PROJECT_BY_ID[key],lang,c) for key in HOME_PROJECTS)
  topics=[('networks',t('Análisis de redes','Network analysis',lang)),('collective-action',t('Cooperación','Cooperation',lang)),('teenslab',t('Preferencias','Preferences',lang))]
  captions=''.join(f'<a href="{rel(c,route(lang,"projects/"+slug+"/"))}"'+(' hidden' if index else '')+f'>{caption}</a>' for index,(slug,caption) in enumerate(topics))
  body=f'''<section class="opening"><div class="wrap opening-inner">
@@ -141,9 +171,10 @@ def home(lang):
  <div class="topics" aria-live="polite">{captions}</div>
  <div class="turns" hidden><button type="button" data-step="-1" aria-label="{t('Tema anterior','Previous topic',lang)}"></button><button type="button" data-step="1" aria-label="{t('Tema siguiente','Next topic',lang)}"></button></div>
  </figcaption></figure></div></section>
- <section class="section home-projects"><div class="wrap"><div class="section-head"><h2>{t('Proyectos seleccionados','Selected projects',lang)}</h2>{link(rel(c,route(lang,'projects/')),t('Todos los proyectos','All projects',lang),'text-action')}</div>
- <div class="featured-work-grid">{''.join(featured_work(PROJECT_BY_ID[id],lang,c) for id in HOME_PROJECTS)}</div></div></section>
- <section class="section tint home-research"><div class="wrap"><div class="section-head"><h2>{t('Investigación publicada','Published research',lang)}</h2>{link(rel(c,route(lang,'publications/')),t('Todas las publicaciones','All publications',lang),'text-action')}</div><div class="research-list">{research}</div></div></section>
+ <section class="section home-research"><div class="wrap"><div class="section-head"><h2>{t('Investigación publicada','Published research',lang)}</h2>{link(rel(c,route(lang,'publications/')),t('Todas las publicaciones','All publications',lang),'text-action')}</div>
+ <div class="paper-grid">{research}</div></div></section>
+ <section class="section tint home-projects"><div class="wrap"><div class="section-head"><h2>{t('Proyectos seleccionados','Selected projects',lang)}</h2>{link(rel(c,route(lang,'projects/')),t('Todos los proyectos','All projects',lang),'text-action')}</div>
+ <div class="compact-projects">{projects}</div></div></section>
  <section class="section invitation"><div class="wrap"><div><h2>{t('¿Y tú cómo decides?','How do you decide?',lang)}</h2><p>{t('Lanza un avión de papel, negocia un reparto y elige cuánto esperar. Siete retos breves dibujan tu perfil de decisiones.','Launch a paper plane, negotiate a split and choose how long to wait. Seven short challenges reveal your decision profile.',lang)}</p></div>{button(c,lang,'lab/decisiones/',t('Jugar en el Lab','Play in the Lab',lang))}</div></section>
  <script src="{rel(c,'assets/atlas.js')}" defer></script>'''+contact(lang,c)
  shell(lang,'',t('Antonio Alfonso | Ciencia de datos, experimentación y consultoría tecnológica','Antonio Alfonso | Data science, experimentation and technology consulting',lang),t('Economista experimental y profesor de la Universidad de Sevilla. Proyectos en Python, R y JavaScript, visualización de datos, investigación y evaluación de impacto.','Experimental economist and University of Seville researcher. Python, R and JavaScript projects, data visualisation, research and impact evaluation.',lang),body)

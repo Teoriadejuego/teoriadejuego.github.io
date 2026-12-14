@@ -38,20 +38,38 @@ def exercise(browser,width,prefix):
         page.wait_for_timeout(300)
         b=frames()
         assert [i for i in range(len(a)) if b[i]>a[i]]==list(indices),(width,a,b,indices)
+    # On a narrow screen more than one adjacent animation can fit in the viewport.
+    # Measure visible height independently of the observer used by the site.
+    def visible_indices():
+        return page.locator('canvas').evaluate_all("""els=>{
+          const header=document.querySelector('.site-header');
+          const top=getComputedStyle(header).position==='sticky'?Math.ceil(header.getBoundingClientRect().height):0;
+          return els.flatMap((el,i)=>{
+             const r=el.getBoundingClientRect();
+             const height=Math.min(innerHeight,r.bottom)-Math.max(top,r.top);
+             return height >= r.height*.25 ? [i] : [];
+          })
+        }""")
     scroll('.sculpture canvas')
     expect_running(0)
-    assert frames()[1:]==[0,0],frames()
+    assert frames()[1:]==[0]*6,frames()
     page.click('.atlas .playback')
     expect_running()
-    scroll('[data-scene=pbis]')
-    expect_running(*([1,2] if width>760 else [1]))
+    scenes=['private-solutions','teenslab','triadic','honesty','pbis','rihm']
+    assert page.locator('.film canvas').evaluate_all('els=>els.map(e=>e.dataset.scene)')==scenes
+    for i,scene in enumerate(scenes,1):
+        scroll('[data-scene='+scene+']')
+        visible=[n for n in visible_indices() if n]
+        assert i in visible,(scene,visible)
+        expect_running(*visible)
     page.evaluate('simulateHidden(true)')
     expect_running()
     page.evaluate('simulateHidden(false)')
-    expect_running(*([1,2] if width>760 else [1]))
-    page.locator('.film .playback').first.click()
+    expect_running(*visible)
+    scroll('[data-scene=pbis]')
+    page.locator('.home-projects .playback').first.click()
     scroll('[data-scene=rihm]')
-    expect_running(2)
+    expect_running(*(i for i in visible_indices() if i!=5))
     scroll('footer')
     expect_running()
     scroll('.sculpture canvas')
@@ -63,14 +81,14 @@ def exercise(browser,width,prefix):
     page.evaluate('simulateHidden(false)')
     expect_running(0)
     scroll('[data-scene=pbis]')
-    expect_running(*([2] if width>760 else []))
+    expect_running(*(i for i in visible_indices() if i!=5))
     page.emulate_media(reduced_motion='reduce')
     scroll('[data-scene=rihm]')
     expect_running()
     page.emulate_media(reduced_motion='no-preference')
     scroll('[data-scene=pbis]')
-    expect_running(*([2] if width>760 else []))
-    assert not page.evaluate("performance.getEntriesByType('resource').filter(e=>/\\/(atlas|pbis|rihm)\\.(webp|mp4)$/.test(e.name)).length")
+    expect_running(*(i for i in visible_indices() if i!=5))
+    assert not page.evaluate("performance.getEntriesByType('resource').filter(e=>/\\/(atlas|private-solutions|teenslab|triadic|honesty|pbis|rihm)\\.(webp|mp4)$/.test(e.name)).length")
     page.goto(base+prefix+'/lab/decisiones/')
     page.locator('.lab-notes').evaluate('el=>el.open=true')
     scroll('#illustration')
@@ -95,10 +113,11 @@ with sync_playwright() as pw:
     exercise(browser,390,'/en')
     page=browser.new_page(java_script_enabled=False)
     page.goto(base+'/')
-    page.locator('.featured-work-grid').scroll_into_view_if_needed()
+    page.locator('.compact-projects').scroll_into_view_if_needed()
     stills=page.locator('.sculpture img,.film img')
-    assert stills.count()==3
+    assert stills.count()==7
+    for image in stills.all(): image.scroll_into_view_if_needed(timeout=5000)
     assert stills.evaluate_all('images=>images.every(i=>i.complete && i.naturalWidth>0)')
     assert all(im.is_visible() for im in stills.all())
-    print(engine,'all three no-JS images loaded')
+    print(engine,'all seven no-JS images loaded')
     browser.close()

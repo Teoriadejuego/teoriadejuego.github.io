@@ -1,12 +1,14 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "home_projects": [
     "pbis",
     "rihm"
   ],
   "home_publications": [
     "private-solutions",
-    "teenslab"
+    "teenslab",
+    "triadic",
+    "honesty"
   ]
 }

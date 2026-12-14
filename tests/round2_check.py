@@ -95,9 +95,12 @@ with sync_playwright() as p:
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,route)
  page.set_viewport_size({'width':1440,'height':1000})
  page.goto(BASE,wait_until='networkidle')
- assert page.locator('.featured-work').count()==2
- assert page.locator('.featured-work .contribution').count()==2
- assert page.locator('.research-row').count()==2
+ assert page.locator('.home-research + .home-projects').count()==1
+ assert page.locator('.featured-paper .film').count()==4
+ assert page.locator('.featured-paper h3 a').evaluate_all("els=>els.map(el=>el.hash.slice(1))")==['private-solutions','teenslab','triadic','honesty']
+ assert page.locator('.compact-project .film').count()==2
+ assert page.locator('.compact-project h3 a').all_text_contents()==['PBIS','RIHM']
+ assert page.locator('.compact-project .film').first.bounding_box()['width'] < page.locator('.featured-paper .film').first.bounding_box()['width']/2
  assert page.locator('.proof,.capabilities,.work .visual').count()==0
  for route,name in [('', 'home'),('for-teams/','for-teams'),('projects/pbis/','pbis'),('publications/','publications')]:
   page.goto(BASE+route,wait_until='networkidle')
