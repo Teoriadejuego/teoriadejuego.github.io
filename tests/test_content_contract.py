@@ -134,6 +134,14 @@ class EditorialValidationTests(unittest.TestCase):
                 self.content["site"]["updated"] = value
                 self.reject(self.content, "site.json.updated")
 
+    def test_profile_timestamp_has_time_zone(self):
+        for stamp in ("2024-02-29", "2024-02-29T13:00:00", "2024-02-30T12:00:00Z", None):
+            with self.subTest(stamp=stamp):
+                self.content["site"]["profile_modified"] = stamp
+                self.reject(self.content, "site.json.profile_modified")
+        self.content["site"]["profile_modified"] = "2024-02-29T13:00:00+01:00"
+        validate_content(self.content)
+
     def test_year_types_and_historical_future_years(self):
         for name in ["publications", "working-papers"]:
             for value in [True, False, 2024.0, "2024", -1, 10000, None, float("nan"), float("inf")]:

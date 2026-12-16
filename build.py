@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parent
 OUT=None
 BASE=None
 DATE=None
+PROFILE_MODIFIED=None
 PUBS=[]; PROJECTS=[]; SOFTWARE=[]; WORKING=[]; RESOURCES=[]
 PUB_BY_ID={}; PROJECT_BY_ID={}; HOME_RESEARCH=[]; HOME_PROJECTS=[]; pages=[]
 
@@ -58,7 +59,10 @@ def shell(lang,key,title,description,body,navkey='',extra_schema=None):
  nav=''.join(f'<a href="{rel(current,route(lang,k))}"'+(' aria-current="page"' if k==navkey else '')+f'>{v}</a>' for k,v in nav_items)
  person={'@type':'Person','@id':BASE+'/#antonio-alfonso','name':'Antonio Alfonso','alternateName':['Antonio Alfonso Costillo','Antonio Alfonso-Costillo'],'url':BASE+'/','image':BASE+'/assets/portrait.webp','jobTitle':t('Profesor Ayudante Doctor e investigador','Assistant Professor and researcher',lang),'worksFor':{'@type':'Organization','name':'Universidad de Sevilla'},'sameAs':[*RESEARCH_PROFILES.values(),'https://loyolabehlab.org/members/antonio-alfonso/','https://github.com/Teoriadejuego'],'knowsAbout':['Experimental economics','Data science','Experiment design','Network analysis','Data visualization']}
  schema={'@context':'https://schema.org','@type':'ProfilePage' if key in ['', 'profile/'] else 'WebPage','url':canon,'name':title,'inLanguage':lang,'dateModified':DATE,'mainEntity':person if key in ['', 'profile/'] else {'@id':BASE+'/#antonio-alfonso'}}
- if key not in ['', 'profile/']:
+ if schema['@type']=='ProfilePage':
+  if PROFILE_MODIFIED:schema['dateModified']=PROFILE_MODIFIED
+  else:schema.pop('dateModified')
+ else:
   schema.pop('mainEntity',None);schema['about']={'@type':'Person','@id':BASE+'/#antonio-alfonso','name':'Antonio Alfonso'}
  if key=='publications/':
   schema['@type']='CollectionPage';schema['mainEntity']={'@type':'ItemList','name':t('Artículos publicados','Published papers',lang),'numberOfItems':len(PUBS),'itemListElement':[{'@type':'ListItem','position':i+1,'item':{'@id':'https://doi.org/'+p['doi']}} for i,p in enumerate(PUBS)]}
@@ -457,7 +461,8 @@ def legacy_redirects():
   (OUT/current).write_text(html,encoding='utf8',newline='\n')
 
 def render(output, content, site_url):
- global OUT,BASE,DATE,PUBS,PROJECTS,SOFTWARE,WORKING,RESOURCES,PUB_BY_ID,PROJECT_BY_ID,HOME_RESEARCH,HOME_PROJECTS,pages
+ global OUT,BASE,DATE,PROFILE_MODIFIED,PUBS,PROJECTS,SOFTWARE,WORKING,RESOURCES,PUB_BY_ID,PROJECT_BY_ID,HOME_RESEARCH,HOME_PROJECTS,pages
+ PROFILE_MODIFIED=content['site'].get('profile_modified')
  OUT=output; BASE=site_url; DATE=content['site']['updated']
  PUBS=content['publications']; PROJECTS=content['projects']; SOFTWARE=content['software']
  WORKING=content['working-papers']; RESOURCES=content['resources']

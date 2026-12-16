@@ -62,6 +62,9 @@ for f,p in pages.items():
   assert '../'+dest in p.links and dest not in LEGACY_ROUTES,route
  elif f.name!='404.html':
   assert p.jsons and not p.refresh,f
+  if route in ('','en/','profile/','en/profile/'):
+   assert p.jsons[0]['@type']=='ProfilePage'
+   assert p.jsons[0].get('dateModified')==CONTENT['site'].get('profile_modified')
   if route in ('','en/'):
    site=next(s for s in p.jsons if s.get('@type')=='WebSite')
    assert site['url']==BASE+'/' and site['name']=='Antonio Alfonso'

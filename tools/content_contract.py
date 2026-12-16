@@ -3,7 +3,7 @@
 Validation never normalizes or reorders editorial data. Diagnostics use trusted
 catalogue/field names and numeric record positions, never rejected values.
 """
-from datetime import date
+from datetime import date, datetime
 import ipaddress
 import json
 from pathlib import Path
@@ -178,7 +178,7 @@ def validate_content(content: dict) -> None:
     """Validate all six catalogues, preserving their values and editorial order."""
     _object(content, "content", CATALOGUES)
     site = content["site"]
-    _object(site, "data/site.json", {"schema_version", "updated", "home_projects", "home_publications"})
+    _object(site, "data/site.json", {"schema_version", "updated", "home_projects", "home_publications"}, {"profile_modified"})
     if type(site["schema_version"]) is not int or site["schema_version"] != 1:
         _fail("data/site.json.schema_version", "expected integer schema version 1")
     _text(site["updated"], "data/site.json.updated")
@@ -188,6 +188,15 @@ def validate_content(content: dict) -> None:
         date.fromisoformat(site["updated"])
     except ValueError:
         _fail("data/site.json.updated", "expected a valid ISO calendar date")
+    if "profile_modified" in site:
+        stamp = site["profile_modified"]
+        _text(stamp, "data/site.json.profile_modified")
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})", stamp, re.ASCII):
+                raise ValueError
+            datetime.fromisoformat(stamp)
+        except ValueError:
+            _fail("data/site.json.profile_modified", "expected an ISO date and time with a time zone")
     for key in ("home_projects", "home_publications"):
         path = f"data/site.json.{key}"
         _array(site[key], path, nonempty=True)
