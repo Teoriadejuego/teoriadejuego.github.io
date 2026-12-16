@@ -4,6 +4,21 @@
 def exercises(subject, tr, papers):
     r = subject == 'r'
     items = []
+    # Each table uses the published aggregates shown in the starter code, before any calculation.
+    tables = {
+        'airplanes': ([tr('Distancia', 'Distance'), tr('Estudiantes', 'Students')],
+                      [['< 4 m', 13], ['4 m', 33], [tr('> 4,12 m', '> 4.12 m'), 54]]),
+        'honesty': ([tr('Cara', 'Face'), tr('Directo (€)', 'Standard (€)'), tr('Inverso (€)', 'Reversed (€)')],
+                    [[i, i * 5, (7 - i) * 5] for i in range(1, 7)]),
+        'teenslab': ([tr('Decisión', 'Decision'), tr('Tiempo (%)', 'Time (%)'), tr('Riesgo (%)', 'Risk (%)')],
+                     [[j+1, a, b] for j,(a,b) in enumerate(zip(
+                         [16.37, 42.20, 53.07, 60.66, 63.34, 70.81], [10.57, 19.12, 54.59, 81.81, 89.97, 94.76]))]),
+        'volunteering': (['CV', 'Control', tr('Voluntariado', 'Volunteering')],
+                         [[tr('Enviados', 'Sent'), 1000, 1000], [tr('Abiertos', 'Opened'), 445, 437],
+                          [tr('Llamadas', 'Callbacks'), 45, 63]]),
+        'generosity': ([tr('Medida', 'Measure'), tr('Cambio', 'Change'), tr('Error estándar', 'Standard error')],
+                       [[tr('Donación', 'Donation'), -0.060, 0.022], [tr('Expectativa', 'Expectation'), -0.034, 0.016]]),
+    }
 
     def add(key, title, level, context, task, hint, insight, location, expected, starter, solution):
         paper = papers[key]
@@ -14,7 +29,7 @@ def exercises(subject, tr, papers):
             code = code.replace('print(respuesta)\n\n', 'print(respuesta)\n\npar(mar=c(3.8, 4.3, 1, 1), cex=1.45, mgp=c(2.4, .75, 0))\n')
         blank = 'respuesta <- NULL' if r else 'respuesta = None'
         assert code.count(blank) == 1
-        items.append(dict(key=key, title=title, level=level, context=context, task=task,
+        items.append(dict(table=tables[key], key=key, title=title, level=level, context=context, task=task,
                           hint=hint, insight=insight, location=location, expected=expected,
                           paper=paper['title'], url=url, starter=code, blank=blank, solution=solution))
 
@@ -22,8 +37,8 @@ def exercises(subject, tr, papers):
     count = tr('Participantes', 'Participants')
     add('airplanes', tr('Riesgo en el primer lanzamiento', 'Risk on the first throw'),
         tr('Porcentajes', 'Percentages'),
-        tr('Cada estudiante eligió desde dónde lanzar un avión de papel. El modelo sitúa la máxima ganancia esperada a 4,12 m. El gráfico agrupa las distancias del primer intento.',
-           'Students chose where to throw a paper plane from. The model puts the highest expected payoff at 4.12 m. The chart groups distances on the first attempt.'),
+        tr('Lanzar desde más lejos aumenta el premio si aciertas, pero reduce la probabilidad de acertar. En este estudio, el modelo sitúa la máxima ganancia esperada a 4,12 m. La tabla resume el primer intento.',
+           'Longer throws pay more but are less likely to hit. In this study the model puts the highest expected payoff at 4.12 m. The table shows first throws.'),
         tr('¿Qué porcentaje de estudiantes lanzó desde más de 4,12 m? Guarda en respuesta el porcentaje de la tercera categoría sobre el total.',
            'What percentage threw from beyond 4.12 m? Store the third category’s percentage of the total in respuesta.'),
         tr('Divide el tercer recuento por la suma y multiplica por 100. En R el tercer elemento es n[3] y en Python es n[2].',
@@ -56,9 +71,9 @@ plt.show()''',
     observed = tr('Observado', 'Observed')
     add('honesty', tr('Honestidad y pagos', 'Honesty and payoffs'),
         tr('Valor esperado', 'Expected value'),
-        tr('En el experimento del dado, 774 personas comunicaron un resultado en privado. Un tratamiento invertía el orden de los premios. El pago medio conjunto fue de 21,45 €.',
-           'In a die experiment, 774 people privately reported an outcome. One treatment reversed the order of the prizes. The pooled mean payoff was €21.45.'),
-        tr('Si las seis caras son equiprobables y se informa con sinceridad, ¿cuántos euros supera la media observada al valor esperado? Guarda la diferencia en respuesta.',
+        tr('En este estudio, 774 personas declararon una tirada privada. En un grupo, declarar un 6 valía 30 €. En el otro, el mismo 6 valía 5 €. El pago medio conjunto fue de 21,45 €.',
+           'In this study, 774 people reported a private die roll. Reporting 6 was worth €30 in one group and €5 in the other. The pooled mean payoff was €21.45.'),
+        tr('Si el dado es justo y todos declaran lo que sale, ¿cuánto cobrarían de media? Resta esa cantidad a los 21,45 € observados y guarda la diferencia en respuesta.',
            'Assuming a fair die and truthful reporting, by how many euros does the observed mean exceed the expected payoff? Store the difference in respuesta.'),
         tr('Calcula la media de los seis premios. Invertir su orden no cambia esa media. Resta la referencia al pago observado.',
            'Average the six prizes. Reversing their order leaves this mean unchanged. Subtract the benchmark from the observed payment.'),
@@ -95,8 +110,8 @@ plt.show()''',
     decision = tr('Decisión', 'Decision')
     add('teenslab', tr('Paciencia y riesgo en adolescentes', 'Patience and risk in adolescence'),
         tr('Comparación de series', 'Comparing series'),
-        tr('En TeensLab, la tarea del camión mide preferencias temporales y la de la máquina de chicles mide riesgo. Las dos series recogen el porcentaje que eligió B en cada decisión.',
-           'In TeensLab, the truck task measures time preferences and the gumball task measures risk preferences. Each series gives the percentage choosing B at each decision.'),
+        tr('En TeensLab, la tarea del camión mide preferencias temporales y la de la máquina de chicles mide riesgo. La tabla muestra el porcentaje que eligió la opción B en cada tarea. Compara los porcentajes de la misma fila.',
+           'In TeensLab, the truck task measures time preferences and the gumball task measures risk preferences. The table gives the percentage choosing option B in each task. Compare the two percentages in each row.'),
         tr('Calcula riesgo menos tiempo en cada decisión. Guarda en respuesta dos números, la decisión del 1 al 6 con mayor diferencia absoluta y la diferencia con su signo en puntos porcentuales.',
            'Compute risk minus time for each decision. Store two numbers in respuesta, the decision from 1 to 6 with the largest absolute gap and its signed gap in percentage points.'),
         tr('Busca el máximo de los valores absolutos. Para el segundo número recupera la diferencia original. En Python la primera posición es 0.',
@@ -139,8 +154,8 @@ plt.show()''',
     calls = tr('Llamadas', 'Callbacks')
     add('volunteering', tr('Voluntariado y selección de personal', 'Volunteering and recruitment'),
         tr('Tasas condicionadas', 'Conditional rates'),
-        tr('Se enviaron 2.000 currículos, la mitad con voluntariado. El primer valor de cada serie es del grupo de control y el segundo del grupo con voluntariado. Las empresas solo abrieron parte de los currículos.',
-           'Of 2,000 CVs sent, half mentioned volunteering. The first value in each series is for the control group and the second for volunteering. Employers only opened some of the CVs.'),
+        tr('Se enviaron 2.000 currículos, la mitad con voluntariado. El grupo de control no mencionaba voluntariado. ¿Cambia la comparación si solo cuentas los currículos que llegaron a abrirse?',
+           'Of 2,000 CVs sent, half mentioned volunteering. The control group did not mention volunteering. Does the comparison change if you only count opened CVs?'),
         tr('Calcula la diferencia en tasas de llamada, voluntariado menos control. Guarda en respuesta dos brechas en puntos porcentuales, primero sobre todos los envíos y después sobre los currículos abiertos.',
            'Compute the callback rate difference, volunteering minus control. Store two gaps in percentage points in respuesta, first for all CVs sent and then for opened CVs only.'),
         tr('Divide las llamadas de cada grupo entre su propio denominador antes de restar. Multiplica las diferencias por 100. Evita redondear las tasas intermedias.',

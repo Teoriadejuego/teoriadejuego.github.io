@@ -45,7 +45,12 @@ with sync_playwright() as p:
  # Switching studies and inspecting a reference solution must preserve a learner's draft.
  picker=page.locator('#exercise')
  assert picker.locator('option').count()==6
+ for key,rows in [('airplanes',3),('honesty',6),('teenslab',6),('volunteering',3),('generosity',2)]:
+  picker.select_option(key)
+  assert page.locator('.case-data tbody tr').count()==rows
  picker.select_option('honesty')
+ for face in range(1,7):
+  assert page.locator('.case-data tbody tr').nth(face-1).locator('td').all_text_contents()==[str(face*5),str((7-face)*5)]
  draft=editor.input_value().replace('respuesta = None','respuesta = 1')
  editor.fill(draft)
  page.locator('#solution').click()

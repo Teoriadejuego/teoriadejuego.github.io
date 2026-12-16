@@ -220,6 +220,30 @@
     edited();
   }
 
+  function showTable([headings, rows]) {
+    const table=document.querySelector('.case-data');
+    table.replaceChildren();
+    const header=table.createTHead().insertRow();
+    const cell=(row,value,scope)=>{
+      const el=document.createElement(scope?'th':'td');
+      if(scope) el.scope=scope;
+      el.textContent=value;
+      row.append(el);
+    };
+    headings.forEach(label=>cell(header,label,'col'));
+    const body=table.createTBody();
+    for(const values of rows){
+      const row=body.insertRow();
+      values.forEach((value,i)=>{
+        const decimals=active.key==='teenslab'?2:active.key==='generosity'?3:0;
+        const display=typeof value==='number' && i>0
+          ? value.toLocaleString(document.documentElement.lang,{minimumFractionDigits:decimals,maximumFractionDigits:decimals})
+          : value;
+        cell(row,display,i===0?'row':null);
+      });
+    }
+  }
+
   function chooseCase(key) {
     if (!reference) drafts.set(active?.key || '', editor.value);
     reference = false;
@@ -236,6 +260,7 @@
         t('Nivel ', 'Level ') + picker.selectedIndex + ' / ' + cases.length + ' · ' + active.level;
       document.querySelector('#case-title').textContent = active.title;
       document.querySelector('#case-context').textContent = active.context;
+      showTable(active.table);
       document.querySelector('#case-task').textContent = active.task;
       const link = document.querySelector('.case-source a');
       link.textContent = active.location + ' ↗';

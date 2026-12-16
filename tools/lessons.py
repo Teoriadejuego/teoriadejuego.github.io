@@ -195,14 +195,19 @@ def lesson(lang, subject, route, papers):
     <div class="exercise-copy" hidden>
       <p class="case-level"></p>
       <h2 id="case-title"></h2>
-      <p id="case-context"></p>
+      <div class="case-givens">
+        <p id="case-context"></p>
+        <table class="case-data" aria-labelledby="case-title"></table>
+        <p class="case-source"><span>{tr('Datos agregados', 'Aggregate data')}</span> · <a target="_blank" rel="noopener"></a></p>
+      </div>
+      <div class="case-guidance">
       <p id="case-task"></p>
-      <p class="case-source"><span>{tr('Datos agregados', 'Aggregate data')}</span> · <a target="_blank" rel="noopener"></a></p>
       <div class="case-tools">
         <button id="hint" type="button" aria-controls="hint-text" aria-expanded="false">{tr('Pista', 'Hint')}</button>
         <button id="solution" type="button"></button>
       </div>
       <p id="hint-text" hidden></p>
+      </div>
     </div>
     <h2>{tr('Pruébalo en ', 'Try it in ')}{name}</h2>
     <p>{tr('Prueba con 10 y después con 6 en la línea de «umbral». Pulsa «Ejecutar» tras cada cambio. ¿Qué grupo reaparece?', 'Try 10 and then 6 on the “umbral” line. Press “Run” after each change. Which group reappears?')}</p>
