@@ -39,6 +39,8 @@ ASSETS = (
     'social-en.jpg', 'social-es.jpg', 'style.css',
 )
 TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.json', '.xml', '.txt', '.bib'}
+# Former Google Sites links with search traffic. Keep these out of the bilingual sitemap.
+LEGACY_ROUTES = {'english/': 'en/', 'papers/': 'publications/'}
 MAIN_ROUTES = ('', 'for-teams/', 'projects/', 'publications/', 'r/', 'python/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
 RESOURCE_SLUGS = {
     'aero_risk': 'aero-risk',
@@ -87,6 +89,7 @@ def linklike(path):
 def expected_paths(content):
     routes = MAIN_ROUTES + tuple('projects/' + p['id'] + '/' for p in content['projects'])
     paths = {prefix + route + 'index.html' for prefix in ('', 'en/') for route in routes}
+    paths.update(route + 'index.html' for route in LEGACY_ROUTES)
     paths.update('assets/' + name for name in ASSETS)
     paths.update('downloads/' + p['id'] + '.bib' for p in content['publications'])
     paths.update({'downloads/publications.bib', '404.html', 'sitemap.xml', 'robots.txt', '.nojekyll', 'release.json'})

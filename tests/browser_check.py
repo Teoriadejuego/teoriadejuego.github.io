@@ -12,6 +12,7 @@ with sync_playwright() as p:
  for file in (ROOT/'public').rglob('index.html'):
   route=file.relative_to(ROOT/'public').as_posix().removesuffix('index.html')
   response=page.goto(BASE+route,wait_until='load')
+  if route in ('english/','papers/'):page.wait_for_url(BASE+('en/' if route=='english/' else 'publications/'),wait_until='load')
   page.evaluate("""async()=>{await document.fonts.ready;await Promise.all(Array.from(document.images,img=>{img.loading='eager';return img.decode()}))}""")
   assert response.status==200,route
   assert page.locator('h1').count()==1,route
@@ -42,6 +43,7 @@ with sync_playwright() as p:
   page.set_viewport_size({'width':width,'height':844})
   for file in (ROOT/'public').rglob('index.html'):
    route=file.relative_to(ROOT/'public').as_posix().removesuffix('index.html');page.goto(BASE+route,wait_until='load')
+   if route in ('english/','papers/'):page.wait_for_url(BASE+('en/' if route=='english/' else 'publications/'),wait_until='load')
    page.evaluate('document.fonts.ready')
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,route)
   for route,name in [('', 'home'),('publications/','publications'),('lab/','lab'),('projects/arco/','arco')]:

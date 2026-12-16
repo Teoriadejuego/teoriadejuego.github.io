@@ -5,7 +5,7 @@ import json,os,sys
 PROJECT_ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT_ROOT))
 from tools.content_contract import load_content,validate_site_url
-from tools.release import DEFAULT_SITE_URL,MAIN_ROUTES,expected_paths
+from tools.release import DEFAULT_SITE_URL,MAIN_ROUTES,LEGACY_ROUTES,expected_paths
 CONTENT=load_content(PROJECT_ROOT)
 BASE=validate_site_url(os.environ.get('SITE_URL',DEFAULT_SITE_URL))
 BASE_URL=urlsplit(BASE);BASE_PATH=BASE_URL.path.rstrip('/')+'/'
@@ -19,9 +19,10 @@ def all_urls(value):
  return set()
 APPROVED_EXTERNAL={urlunsplit((*urlsplit(u)[:4],'')) for u in all_urls(CONTENT)}
 class Page(HTMLParser):
- def __init__(self):super().__init__();self.links=[];self.ids=set();self.h1=0;self.canonical=[];self.jsons=[];self.injson=False;self.buf='';self.lang=None;self.images=[];self.title="";self.intitle=False;self.alternates={}
+ def __init__(self):super().__init__();self.links=[];self.ids=set();self.h1=0;self.canonical=[];self.jsons=[];self.injson=False;self.buf='';self.lang=None;self.images=[];self.title="";self.intitle=False;self.alternates={};self.refresh=[]
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
+  if tag=='meta' and a.get('http-equiv')=='refresh':self.refresh.append(a['content'])
   if tag=='title':self.intitle=True
   if a.get('srcset'):self.links.extend(v.strip().split()[0] for v in a['srcset'].split(','))
   if tag=='html':self.lang=a.get('lang')
@@ -49,13 +50,22 @@ for f in ROOT.rglob('*.html'):
  p=Page();p.feed(f.read_text(encoding='utf8'));pages[f.resolve()]=p
  assert p.h1==1,(f,'h1',p.h1)
  assert p.lang in ['es','en'],f
- if f.name!='404.html':assert len(p.canonical)==1 and p.jsons,f
+ if f.name!='404.html':assert len(p.canonical)==1,f
  for a in p.images:assert 'alt' in a and a.get('width') and a.get('height'),(f,a)
 assert len({p.title for p in pages.values()})==len(pages),'Duplicate page titles'
-assert len(pages)==PAGE_COUNT+1, 'Unexpected HTML page inventory'
+assert len(pages)==PAGE_COUNT+1+len(LEGACY_ROUTES), 'Unexpected HTML page inventory'
 for f,p in pages.items():
  route=f.relative_to(ROOT).as_posix().removesuffix('index.html')
- if f.name!='404.html':
+ if route in LEGACY_ROUTES:
+  dest=LEGACY_ROUTES[route]
+  assert p.canonical==[BASE+'/'+dest] and p.refresh==['0;url=../'+dest],route
+  assert '../'+dest in p.links and dest not in LEGACY_ROUTES,route
+ elif f.name!='404.html':
+  assert p.jsons and not p.refresh,f
+  if route in ('','en/'):
+   site=next(s for s in p.jsons if s.get('@type')=='WebSite')
+   assert site['url']==BASE+'/' and site['name']=='Antonio Alfonso'
+   assert site['author']['@id']==p.jsons[0]['mainEntity']['@id']
   assert p.canonical==[BASE+'/'+route],('Canonical mismatch',route)
   key=route[3:] if route.startswith('en/') else route
   assert p.lang==('en' if route.startswith('en/') else 'es'),('Language mismatch',route)
@@ -104,6 +114,7 @@ import xml.etree.ElementTree as ET
 site=ET.parse(ROOT/'sitemap.xml');ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
 entries=site.findall('s:url',ns);listed={e.find('s:loc',ns).text for e in entries}
 assert len(entries)==PAGE_COUNT and len(listed)==PAGE_COUNT
+assert all(BASE+'/'+src not in listed and BASE+'/'+dest in listed for src,dest in LEGACY_ROUTES.items())
 pairs={e.find('s:loc',ns).text:{a.attrib['hreflang']:a.attrib['href'] for a in e.findall('x:link',ns)} for e in entries}
 for url,pair in pairs.items():
  assert set(pair)=={'es','en'} and url in pair.values()

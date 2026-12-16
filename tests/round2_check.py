@@ -91,6 +91,7 @@ with sync_playwright() as p:
   for file in (ROOT/'public').rglob('index.html'):
    route=file.relative_to(ROOT/'public').as_posix().removesuffix('index.html')
    page.goto(BASE+route,wait_until='load')
+   if route in ('english/','papers/'):page.wait_for_url(BASE+('en/' if route=='english/' else 'publications/'),wait_until='load')
    page.evaluate('document.fonts.ready')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,route)
  page.set_viewport_size({'width':1440,'height':1000})
