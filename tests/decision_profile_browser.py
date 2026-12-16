@@ -32,6 +32,9 @@ def check(browser, prefix, width, height):
         i = (start+n) % 7
         if i == 0:
             page.locator('#distance').press('ArrowRight')
+            # Exercise launching when the controls are visible but the scene is above the viewport.
+            if prefix:
+                page.locator('#commit').evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
             page.locator('#commit').click()
         elif i == 1:
             page.locator('[data-adjust="0.1"]').click()

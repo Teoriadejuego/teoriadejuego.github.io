@@ -103,7 +103,10 @@
     flightAnimation=null;
     current=i;
     render();
-    $('#task-title').focus();
+    const title=$('#task-title');
+    title.focus({preventScroll:true});
+    // Finish positioning the new task before a quick keyboard or pointer choice.
+    title.scrollIntoView({block:'nearest',behavior:'instant'});
   }
   const odds = [0,100,80,65,50,40,30];
   const quietMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -241,7 +244,7 @@
       render();
       $('#result-title').focus({preventScroll:true});
       const area=$('.task-sheet').getBoundingClientRect();
-      if(area.top<0||area.bottom>innerHeight)$('#task-title').scrollIntoView({block:'start'});
+      if(area.top<0||area.bottom>innerHeight)$('#task-title').scrollIntoView({block:'start',behavior:'instant'});
     };
     if(current===0&&!quietMotion()){
       radar();
@@ -252,7 +255,10 @@
       $('#illustration').innerHTML=flight(v,hit);
       // A short viewport can show the launch button while the plane is off screen.
       const scene=$('#illustration');
-      if(scene.classList.contains('motion-paused') && !document.hidden)
+      const bounds=scene.getBoundingClientRect();
+      const header=document.querySelector('.site-header');
+      const top=header && getComputedStyle(header).position==='sticky' ? header.offsetHeight : 0;
+      if(!document.hidden && (bounds.top<top || bounds.bottom>innerHeight))
         scene.scrollIntoView({block:'center',behavior:'instant'});
       const animation=fly(hit,v);
       if(animation){
