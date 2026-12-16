@@ -27,10 +27,6 @@
         "url": "https://www.sciencedirect.com/science/article/pii/S221480432600159X"
       }
     ],
-    "version": {
-      "es": "Disponible online; asignado al número de diciembre de 2026 (125, 102668).",
-      "en": "Available online; assigned to the December 2026 issue (125, 102668)."
-    },
     "author_parts": [
       {
         "given": "A.",
@@ -63,11 +59,15 @@
       ]
     },
     "repository": {
-      "url": "https://zenodo.org/records/13720112",
+      "url": "https://www.sciencedirect.com/science/article/pii/S221480432600159X",
       "label": {
-        "es": "Datos · Zenodo",
-        "en": "Data · Zenodo"
+        "es": "Texto abierto",
+        "en": "Open article"
       }
+    },
+    "dataset": {
+      "source": "Zenodo",
+      "url": "https://zenodo.org/records/13720112"
     }
   },
   {
@@ -480,6 +480,10 @@
         "es": "Repositorio · REAL",
         "en": "Repository · REAL"
       }
+    },
+    "dataset": {
+      "source": "OSF",
+      "url": "https://osf.io/zg8nj/"
     }
   },
   {
@@ -496,7 +500,7 @@
     "journal": "Democratization",
     "volume": "33",
     "issue": "2",
-    "pages": "392-421",
+    "pages": "392–421",
     "summary": {
       "es": "Comportamiento electoral y desafección en las elecciones parlamentarias tunecinas de 2019.",
       "en": "Electoral behaviour and dissatisfaction in Tunisia’s 2019 parliamentary election."
@@ -634,6 +638,10 @@
         "es": "Repositorio · Loyola",
         "en": "Repository · Loyola"
       }
+    },
+    "dataset": {
+      "source": "GitHub",
+      "url": "https://github.com/teenslab/datateenslab"
     }
   },
   {
@@ -699,13 +707,6 @@
           "en": "Open publisher article"
         },
         "url": "https://www.nature.com/articles/s41597-024-04298-6"
-      },
-      {
-        "label": {
-          "es": "Datos y documentación · Zenodo",
-          "en": "Data and documentation · Zenodo"
-        },
-        "url": "https://zenodo.org/records/13720112"
       }
     ],
     "version": {
@@ -813,6 +814,10 @@
         "es": "Repositorio · ZČU",
         "en": "Repository · ZČU"
       }
+    },
+    "dataset": {
+      "source": "Zenodo",
+      "url": "https://zenodo.org/records/13720112"
     }
   },
   {
@@ -877,6 +882,10 @@
         "es": "Preprint · MPRA",
         "en": "Preprint · MPRA"
       }
+    },
+    "dataset": {
+      "source": "Mendeley Data",
+      "url": "https://data.mendeley.com/datasets/yb9k42yxn6/1"
     }
   },
   {
@@ -896,8 +905,8 @@
     "issue": "1",
     "pages": "015007",
     "summary": {
-      "es": "Cooperación ante un umbral colectivo: experimentos con 1.785 participantes y grupos de más de 100 personas.",
-      "en": "Cooperation around a collective threshold: experiments with 1,785 participants and groups larger than 100."
+      "es": "Un experimento con 1.785 participantes estudia cómo cooperan grupos de más de 100 personas ante un riesgo colectivo.",
+      "en": "An experiment with 1,785 participants examines how groups of over 100 people cooperate when facing a shared risk."
     },
     "links": [
       {
@@ -944,6 +953,10 @@
         "es": "Repositorio · UC3M",
         "en": "Repository · UC3M"
       }
+    },
+    "dataset": {
+      "source": "Mendeley Data",
+      "url": "https://data.mendeley.com/datasets/ts9xtrfyc4/1"
     }
   },
   {
@@ -1147,6 +1160,10 @@
         "es": "Repositorio · Zaragoza",
         "en": "Repository · Zaragoza"
       }
+    },
+    "dataset": {
+      "source": "Zenodo",
+      "url": "https://zenodo.org/records/7647000"
     }
   },
   {
@@ -1225,6 +1242,10 @@
         "es": "Repositorio · Loyola",
         "en": "Repository · Loyola"
       }
+    },
+    "dataset": {
+      "source": "Mendeley Data",
+      "url": "https://data.mendeley.com/datasets/mtxcrx5j52/1"
     }
   },
   {
@@ -1318,6 +1339,10 @@
         "es": "Repositorio · Loyola",
         "en": "Repository · Loyola"
       }
+    },
+    "dataset": {
+      "source": "Dryad",
+      "url": "https://doi.org/10.5061/dryad.cnp5hqc4x"
     }
   },
   {
@@ -1396,6 +1421,10 @@
         "es": "Documento de trabajo · Loyola",
         "en": "Working paper · Loyola"
       }
+    },
+    "dataset": {
+      "source": "Mendeley Data",
+      "url": "https://data.mendeley.com/datasets/tdv7n6kvc7/1"
     }
   }
 ]

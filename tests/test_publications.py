@@ -87,16 +87,34 @@ class PublicationTests(unittest.TestCase):
             self.assertNotIn('Citar', text)
             self.assertNotIn('Ficha institucional', text)
 
-    def test_each_article_has_exactly_the_doi_and_selected_repository(self):
+    def test_each_article_has_doi_reading_link_and_verified_data_when_available(self):
         for language in ('es', 'en'):
-            body, _, page = self.page(language)
+            body, schemas, page = self.page(language)
             for paper in self.content['publications']:
                 article = page.articles[paper['id']]
-                self.assertEqual([a['href'] for a in article['links']],
-                                 ['https://doi.org/' + paper['doi'], paper['repository']['url']])
+                links = ['https://doi.org/' + paper['doi'], paper['repository']['url']]
+                schema = next(x for x in schemas if x['url'] == links[0])
+                self.assertEqual('data-open' in article['attributes'], 'dataset' in paper)
+                if 'dataset' in paper:
+                    data = paper['dataset']
+                    links.append(data['url'])
+                    self.assertEqual(schema['isBasedOn']['url'], data['url'])
+                    self.assertIn(data['source'], article['links'][-1]['aria-label'])
+                else:
+                    self.assertNotIn('isBasedOn', schema)
+                self.assertEqual([a['href'] for a in article['links']], links)
                 for term in paper['keywords'][language]:
                     self.assertIn(term, article['attributes']['data-search'])
             self.assertNotIn('The development of rationality in games with hidden information', body)
+
+    def test_dataset_links_are_safe_and_distinct_from_the_paper(self):
+        for catalogue in ['publications', 'working-papers']:
+            paper = self.content[catalogue][0]
+            for url in ['javascript:invalid', paper['repository']['url']]:
+                with self.subTest(catalogue=catalogue, url=url):
+                    paper['dataset'] = {'url': url, 'source': 'Zenodo'}
+                    with self.assertRaisesRegex(ContentError, 'dataset'):
+                        validate_content(self.content)
 
     def test_venue_precedes_authors_and_actions_have_stable_dom_order(self):
         body, _, page = self.page()

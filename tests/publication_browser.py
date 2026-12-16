@@ -62,9 +62,17 @@ def main():
                 article.locator('summary').click()
                 assert article.locator('.authors-list li').count() == 72
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-                assert article.get_by_role('link').count() == 2
+                assert article.get_by_role('link').count() == 3
                 assert article.get_by_role('link', name='DOI', exact=True).count() == 1
-                assert article.locator('.pub-links a').last.get_attribute('href') == 'https://real.mtak.hu/236081/1/malthouse-et-al-2026-the-private-solution-trap-in-collective-action-problems-across-34-nations.pdf'
+                assert article.locator('.pub-links a').nth(1).get_attribute('href') == 'https://real.mtak.hu/236081/1/malthouse-et-al-2026-the-private-solution-trap-in-collective-action-problems-across-34-nations.pdf'
+                assert article.locator('.dataset-link').get_attribute('href') == 'https://osf.io/zg8nj/'
+                assert page.locator('#working-papers .dataset-link').get_attribute('href') == 'https://zenodo.org/records/23400168'
+                page.locator('#pub-topic').select_option('data')
+                assert page.locator('.publication:visible').count() == page.locator('.publication .dataset-link').count() == 10
+                assert not page.locator('#voting').is_visible()
+                page.locator('#pub-year').select_option('2026')
+                assert page.locator('.publication:visible').count() == 2
+                page.locator('#pub-reset').click()
                 term = 'cooperación' if language == 'es' else 'cooperation'
                 page.locator('#pub-search').fill(term)
                 assert article.is_visible()
@@ -73,7 +81,7 @@ def main():
             nojs.route('**/*', guard)
             plain = nojs.new_page()
             plain.goto(BASE + '/publications/#triadic', wait_until='networkidle')
-            assert plain.locator('#triadic').get_by_role('link').count() == 2
+            assert plain.locator('#triadic .dataset-link').get_attribute('href') == 'https://zenodo.org/records/7647000'
             assert plain.locator('#triadic .paper-keywords').is_visible()
             assert not errors, errors
             assert not violations, violations

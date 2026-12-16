@@ -1,5 +1,38 @@
 [
   {
+    "title": "The Risk of Numbers: Probability Precision and Sequential Risk Taking",
+    "year": 2026,
+    "authors": "Antonio Alfonso; Dunia López-Pintado",
+    "url": "https://doi.org/10.2139/ssrn.7748800",
+    "status": {
+      "es": "Preprint · SSRN",
+      "en": "Preprint · SSRN"
+    },
+    "keywords": {
+      "es": [
+        "Riesgo",
+        "Probabilidades",
+        "Decisiones secuenciales"
+      ],
+      "en": [
+        "Risk",
+        "Probability",
+        "Sequential decisions"
+      ]
+    },
+    "repository": {
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7748800",
+      "label": {
+        "es": "Repositorio · SSRN",
+        "en": "Repository · SSRN"
+      }
+    },
+    "dataset": {
+      "source": "Zenodo",
+      "url": "https://zenodo.org/records/23400168"
+    }
+  },
+  {
     "title": "Four Directed Balance Rules In 215 Classroom Networks from Spain and El Salvador",
     "year": 2026,
     "authors": "Antonio Alfonso; Juan Ignacio Gadola Rodriguez",

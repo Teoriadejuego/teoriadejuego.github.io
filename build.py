@@ -29,6 +29,17 @@ def rel(current,target):
 def link(url,label,cls=''):
  return f'<a href="{esc(url,quote=True)}"'+(f' class="{cls}"' if cls else '')+f'>{esc(label)}</a>'
 def button(current,lang,key,label,style=''):return link(rel(current,route(lang,key)),label,'button '+style)
+RESEARCH_PROFILES = {
+ 'ORCID':'https://orcid.org/0000-0002-5396-3711',
+ 'Google Scholar':'https://scholar.google.com/citations?user=tplq8tMAAAAJ',
+ 'Scopus':'https://www.scopus.com/authid/detail.uri?authorId=57386609100',
+ 'Web of Science':'https://www.webofscience.com/wos/author/record/AAZ-5341-2021',
+ 'OpenAlex':'https://openalex.org/authors/A5101769608',
+ 'PRISMA':'https://prisma.us.es/investigador/10249',
+ 'SISIUS':'https://investigacion.us.es/sisius/sis_showpub.php?idpers=45496',
+ 'Dialnet':'https://dialnet.unirioja.es/servlet/autor?codigo=5269877',
+}
+
 def shell(lang,key,title,description,body,navkey='',extra_schema=None):
  current=route(lang,key+'index.html' if not key.endswith('.html') else key)
  counterpart=route('es' if lang=='en' else 'en',key)
@@ -45,7 +56,7 @@ def shell(lang,key,title,description,body,navkey='',extra_schema=None):
   lab_assets += f'<script src="{asset("project-studio.js")}" defer></script>'
  nav_items=[('projects/',t('Proyectos','Projects',lang)),('publications/',t('Publicaciones','Publications',lang)),('r/',t('Docencia','Teaching',lang)),('profile/',t('Perfil','Profile',lang)),('lab/decisiones/','Lab'),('#contact',t('Contacto','Contact',lang))]
  nav=''.join(f'<a href="{rel(current,route(lang,k))}"'+(' aria-current="page"' if k==navkey else '')+f'>{v}</a>' for k,v in nav_items)
- person={'@type':'Person','@id':BASE+'/#antonio-alfonso','name':'Antonio Alfonso','alternateName':['Antonio Alfonso Costillo','Antonio Alfonso-Costillo'],'url':BASE+'/','image':BASE+'/assets/portrait.webp','jobTitle':t('Profesor Ayudante Doctor e investigador','Assistant Professor and researcher',lang),'worksFor':{'@type':'Organization','name':'Universidad de Sevilla'},'sameAs':['https://investigacion.us.es/sisius/sis_showpub.php?idpers=45496','https://loyolabehlab.org/members/antonio-alfonso/','https://orcid.org/0000-0002-5396-3711','https://scholar.google.com/citations?user=tplq8tMAAAAJ','https://github.com/Teoriadejuego','https://www.antonioalfonso.org/'],'knowsAbout':['Experimental economics','Data science','Experiment design','Network analysis','Data visualization']}
+ person={'@type':'Person','@id':BASE+'/#antonio-alfonso','name':'Antonio Alfonso','alternateName':['Antonio Alfonso Costillo','Antonio Alfonso-Costillo'],'url':BASE+'/','image':BASE+'/assets/portrait.webp','jobTitle':t('Profesor Ayudante Doctor e investigador','Assistant Professor and researcher',lang),'worksFor':{'@type':'Organization','name':'Universidad de Sevilla'},'sameAs':[*RESEARCH_PROFILES.values(),'https://loyolabehlab.org/members/antonio-alfonso/','https://github.com/Teoriadejuego','https://www.antonioalfonso.org/'],'knowsAbout':['Experimental economics','Data science','Experiment design','Network analysis','Data visualization']}
  schema={'@context':'https://schema.org','@type':'ProfilePage' if key in ['', 'profile/'] else 'WebPage','url':canon,'name':title,'inLanguage':lang,'dateModified':DATE,'mainEntity':person if key in ['', 'profile/'] else {'@id':BASE+'/#antonio-alfonso'}}
  if key not in ['', 'profile/']:
   schema.pop('mainEntity',None);schema['about']={'@type':'Person','@id':BASE+'/#antonio-alfonso','name':'Antonio Alfonso'}
@@ -116,6 +127,14 @@ def home_film(current,lang,scene,label):
  action=t('Reproducir animación','Play animation',lang)
  return f'''<div class="film"><canvas width="1040" height="600" hidden aria-hidden="true" data-scene="{scene}" data-label="{esc(label)}" data-still="{still}"></canvas><noscript><img width="1040" height="600" alt="" src="{still}" loading="lazy"></noscript><button type="button" class="playback" hidden aria-label="{action} · {esc(label)}"></button></div>'''
 
+def dataset_link(paper,lang):
+ data=paper.get('dataset')
+ if not data:return ''
+ label=t('Datos','Data',lang)
+ source=esc(data['source'])
+ description=esc(f"{label} · {data['source']} · {paper['title']}")
+ return f'<a class="dataset-link" href="{esc(data["url"])}" aria-label="{description}" title="{source}">{label}<span> · {source}</span></a>'
+
 def featured_paper(p,lang,current):
  titles={
   'private-solutions':t('Cooperación en 34 países','Cooperation across 34 countries',lang),
@@ -138,7 +157,7 @@ def featured_paper(p,lang,current):
  venue='PNAS' if p['journal']=='Proceedings of the National Academy of Sciences' else p['journal']
  url=rel(current,route(lang,'publications/'))+'#'+key
  media=home_film(current,lang,key,title) if key in titles else thumbnail(current,key)
- return f'''<article class="featured-paper">{media}<p class="journal">{esc(venue)} · {p['year']}</p><h3>{link(url,title)}</h3><p>{esc(summaries.get(key,p['summary'][lang]))}</p></article>'''
+ return f'''<article class="featured-paper">{media}<div class="journal"><span>{esc(venue)} · {p['year']}</span>{dataset_link(p,lang)}</div><h3>{link(url,title)}</h3><p>{esc(summaries.get(key,p['summary'][lang]))}</p></article>'''
 
 def compact_project(p,lang,current):
  key=p['id']
@@ -171,7 +190,7 @@ def home(lang):
  <div class="topics" aria-live="polite">{captions}</div>
  <div class="turns" hidden><button type="button" data-step="-1" aria-label="{t('Tema anterior','Previous topic',lang)}"></button><button type="button" data-step="1" aria-label="{t('Tema siguiente','Next topic',lang)}"></button></div>
  </figcaption></figure></div></section>
- <section class="section home-research"><div class="wrap"><div class="section-head"><h2>{t('Investigación publicada','Published research',lang)}</h2>{link(rel(c,route(lang,'publications/')),t('Todas las publicaciones','All publications',lang),'text-action')}</div>
+ <section class="section home-research"><div class="wrap"><div class="section-head"><h2>{t('Investigación publicada','Published research',lang)}</h2>{link(rel(c,route(lang,'publications/')),t('Publicaciones y datos','Publications and data',lang),'text-action')}</div>
  <div class="paper-grid">{research}</div></div></section>
  <section class="section tint home-projects"><div class="wrap"><div class="section-head"><h2>{t('Proyectos seleccionados','Selected projects',lang)}</h2>{link(rel(c,route(lang,'projects/')),t('Todos los proyectos','All projects',lang),'text-action')}</div>
  <div class="compact-projects">{projects}</div></div></section>
@@ -193,13 +212,19 @@ def paper_details(paper, lang, doi_url=None):
  keywords = ' · '.join(esc(word) for word in paper['keywords'][lang])
  repository = paper['repository']
  links = [link(doi_url, 'DOI')] if doi_url else []
- links.append(link(repository['url'], loc(repository['label'], lang)))
- return (f'<p class="paper-keywords"><strong>{t("Palabras clave","Keywords",lang)}</strong> · {keywords}</p>'
+ # SSRN landing pages and their DOIs point to the same manuscript.
+ if not (doi_url and doi_url.startswith('https://doi.org/10.2139/ssrn.')):
+  label=loc(repository['label'],lang)
+  short_label=label.split(' · ')[0]
+  if short_label in ('Documento de trabajo','Working paper'):short_label=t('Versión previa','Preprint',lang)
+  links.append(f'<a href="{esc(repository["url"])}" title="{esc(label)}">{esc(short_label)}</a>')
+ links.append(dataset_link(paper,lang))
+ return (f'<p class="paper-keywords">{keywords}</p>'
          f'<div class="pub-links">{"".join(links)}</div>')
 
 def publication_page(lang):
  c=route(lang,'publications/index.html');entries=[];schemas=[]
- opts=[('experiments',t('Experimentos','Experiments',lang)),('networks',t('Redes','Networks',lang)),('data',t('Datos abiertos','Open data',lang)),('behavior',t('Comportamiento','Behaviour',lang))]
+ opts=[('experiments',t('Experimentos','Experiments',lang)),('networks',t('Redes','Networks',lang)),('data',t('Con datos','With open data',lang)),('behavior',t('Comportamiento','Behaviour',lang))]
  topic_words={'experiments':'Experimentos Experiments','networks':'Redes Networks','data':'Datos abiertos Open data','behavior':'Comportamiento Behaviour Behavior'}
  years=sorted({p['year'] for p in PUBS},reverse=True)
  for p in PUBS:
@@ -207,20 +232,38 @@ def publication_page(lang):
   authorhtml=esc(short)
   for name in ['Antonio Alfonso-Costillo','Antonio Alfonso','A. Alfonso']:
    if name in short:authorhtml=authorhtml.replace(esc(name),'<strong>'+esc(name)+'</strong>',1);break
-  venue=f"{p['journal']} · {p['year']}"+(f" · {p['volume']}" if p['volume'] else '')+(f"({p['issue']})" if p['issue'] else '')+(f", {p['pages']}" if p['pages'] else '')
+  venue=p["journal"]+(f" · {p['volume']}" if p['volume'] else '')+(f"({p['issue']})" if p['issue'] else '')+(f", {p['pages']}" if p['pages'] else '')
   fullauthors=('<details class="author-details"><summary>'+t('Ver autoría completa','View all authors',lang)+f' ({len(authors)})</summary><ol class="authors-list">'+''.join('<li>'+esc(a)+'</li>' for a in authors)+'</ol></details>') if len(authors)>=10 else ''
   position=next((i for i,a in enumerate(authors,1) if a in ['Antonio Alfonso-Costillo','Antonio Alfonso','A. Alfonso']),None)
   if len(authors)>=10 and position and position>6:authorhtml+=' <span class="author-position">'+t(f'Antonio Alfonso: autor {position} de {len(authors)}.',f'Antonio Alfonso: author {position} of {len(authors)}.',lang)+'</span>'
   doi_url='https://doi.org/'+p['doi']
   access=p.get('open_access')
   searchable=' '.join([p['title'],p['journal'],str(p['year']),p['doi'],' '.join(authors),loc(p['summary'],lang),*p['keywords'][lang],topic_words[p['topic']]])
-  entries.append(f'''<article class="publication" id="{p['id']}" data-search="{esc(searchable,quote=True)}" data-topic="{p['topic']}" data-year="{p['year']}"><div class="year">{p['year']}{thumbnail(c,p["id"],loading="eager")}</div><div class="publication-content"><h2 lang="en">{esc(p['title'])}</h2><p class="venue">{esc(venue)}</p><p class="authors">{authorhtml}</p>{fullauthors}{paper_details(p,lang,doi_url)}</div></article>''')
+  dataset=p.get('dataset')
+  searchable+=' '+loc(p['repository']['label'],lang).split(' · ')[-1]
+  if dataset:
+   searchable+=' '+topic_words['data']+' '+dataset['source']+' '+dataset['url']
+  entries.append(f'''<article class="publication"{' data-open' if dataset else ''} id="{p['id']}" data-search="{esc(searchable,quote=True)}" data-topic="{p['topic']}" data-year="{p['year']}"><div class="year">{p['year']}{thumbnail(c,p["id"],loading="eager")}</div><div class="publication-content"><h2 lang="en">{esc(p['title'])}</h2><p class="venue">{esc(venue)}</p><p class="authors">{authorhtml}</p>{fullauthors}{paper_details(p,lang,doi_url)}</div></article>''')
   schemas.append({'@context':'https://schema.org','@type':'ScholarlyArticle','@id':'https://doi.org/'+p['doi'],'name':p['title'],'datePublished':str(p['year']),'keywords':p['keywords'][lang],'description':loc(p['summary'],lang),'identifier':{'@type':'PropertyValue','propertyID':'DOI','value':p['doi']},'url':'https://doi.org/'+p['doi'],'author':[dict({'@type':'Person','name':a,'givenName':parts['given'],'familyName':parts['family']},**({'@id':BASE+'/#antonio-alfonso'} if a in ['Antonio Alfonso','Antonio Alfonso-Costillo','A. Alfonso'] else {})) for a,parts in zip(authors,p['author_parts'])],'isPartOf':{'@type':'Periodical','name':p['journal']}})
+  if dataset:
+   schemas[-1]['isBasedOn']={'@type':'Dataset','@id':dataset['url'],'url':dataset['url']}
   if access and access['kind']=='published':
    schemas[-1]['encoding']={'@type':'MediaObject','contentUrl':access['url'],'name':p['title'],'isAccessibleForFree':True}
  working=''.join(f'''<article class="research-row"><p class="status-label">{esc(loc(w['status'],lang))} · {w['year']}</p><h3 lang="en">{esc(w['title'])}</h3><p class="small">{esc(w['authors'])}</p>{paper_details(w,lang,w['url'] if w['url'].startswith('https://doi.org/') else None)}</article>''' for w in WORKING)
- body=f'''<section class="page-heading"><div class="wrap"><h1>{t('Publicaciones y acceso abierto.','Publications and open access.',lang)}</h1><p class="lead">{t('Artículos y documentos de trabajo sobre economía experimental y comportamiento.','Articles and working papers on experimental economics and behaviour.',lang)}</p><p class="small">{t(f'{len(PUBS)} artículos publicados. Los documentos de trabajo se listan por separado.',f'{len(PUBS)} published articles. Working papers are listed separately.',lang)}</p><div class="actions">{link(rel(c,'downloads/publications.bib'),t('Descargar bibliografía · BibTeX','Download bibliography · BibTeX',lang),'button outline')}{link('https://scholar.google.com/citations?user=tplq8tMAAAAJ','Google Scholar')}</div></div></section><nav class="wrap subnav" aria-label="{t('En esta página','On this page',lang)}"><a href="#articles">{t('Artículos','Articles',lang)}</a><a href="#working-papers">{t('Documentos de trabajo','Working papers',lang)}</a></nav><section class="section" id="articles"><div class="wrap"><h2 class="catalogue-heading">{t('Artículos publicados','Published articles',lang)}</h2><fieldset class="filters"><legend>{t('Filtrar artículos','Filter articles',lang)}</legend><div><label for="pub-search">{t('Buscar por título, autor o tema','Search by title, author or topic',lang)}</label><input id="pub-search" aria-controls="article-results" name="q" type="search" autocomplete="off" placeholder="{t('Por ejemplo: redes, honesty, PNAS','For example: networks, honesty, PNAS',lang)}"></div><div><label for="pub-topic">{t('Tema','Topic',lang)}</label><select id="pub-topic" aria-controls="article-results" name="topic"><option value="">{t('Todos los temas','All topics',lang)}</option>{''.join('<option value="'+k+'">'+v+'</option>' for k,v in opts)}</select></div><div><label for="pub-year">{t('Año','Year',lang)}</label><select id="pub-year" aria-controls="article-results" name="year"><option value="">{t('Todos los años','All years',lang)}</option>{''.join(f'<option value="{y}">{y}</option>' for y in years)}</select></div></fieldset><div class="filter-summary"><p class="count" id="pub-count" role="status" aria-live="polite"></p><button type="button" id="pub-reset" class="button outline" hidden>{t('Limpiar filtros','Clear filters',lang)}</button></div><noscript><p class="no-js">{t('La lista completa está disponible. Los filtros requieren JavaScript.','The complete list is available. Filters require JavaScript.',lang)}</p></noscript><div id="article-results">{''.join(entries)}</div><p class="empty" id="pub-empty" hidden>{t('No hay resultados. Prueba otro término o elimina los filtros.','No matches. Try another term or clear the filters.',lang)}</p></div></section><section class="section tint" id="working-papers"><div class="wrap"><h2>{t('Documentos de trabajo.','Working papers.',lang)}</h2><p>{t('Trabajos en desarrollo; se distinguen de las publicaciones evaluadas por pares.','Work in progress, distinguished from peer-reviewed publications.',lang)}</p><div class="research-list">{working}</div></div></section>'''
- shell(lang,'publications/',t('Publicaciones de Antonio Alfonso | Artículos y descargas abiertas','Antonio Alfonso publications | Articles and open downloads',lang),t('Todos los artículos de Antonio Alfonso en PNAS, Scientific Data, Economics Letters y otras revistas, con DOI, repositorios y acceso abierto.','Antonio Alfonso’s articles in PNAS, Scientific Data, Economics Letters and other journals, with DOI links, repositories and open access.',lang),body,'publications/',schemas)
+ profile_links=''.join(link(url,label) for label,url in RESEARCH_PROFILES.items())
+ body=f'''<section class="page-heading catalogue-heading research-heading"><div class="wrap">
+ <h1>{t('Investigación','Research',lang)}</h1>
+ <p class="lead">{t('Estudio cómo influyen el riesgo, el tiempo y las relaciones sociales en nuestras decisiones.','I study how risk, time and social ties shape our decisions.',lang)}</p>
+ <nav class="subnav" aria-label="{t('En esta página','On this page',lang)}">
+ <a href="#articles">{len(PUBS)} {t('artículos','articles',lang)}</a>
+ <a href="#working-papers">{len(WORKING)} {t('documentos de trabajo','working papers',lang)}</a>
+ <a href="#research-profiles">{t('Perfiles académicos','Research profiles',lang)}</a>
+ {link(rel(c,'downloads/publications.bib'),t('Bibliografía · BibTeX','Bibliography · BibTeX',lang),'bib-download')}
+ </nav></div></section>
+ <section class="section" id="articles" aria-label="{t('Artículos publicados','Published articles',lang)}"><div class="wrap"><fieldset class="filters"><legend>{t('Filtrar artículos','Filter articles',lang)}</legend><div><label for="pub-search">{t('Buscar por título, autor, tema o repositorio','Search by title, author, topic or repository',lang)}</label><input id="pub-search" aria-controls="article-results" name="q" type="search" autocomplete="off" placeholder="{t('Riesgo, PNAS, Zenodo…','Risk, PNAS, Zenodo…',lang)}"></div><div><label for="pub-topic">{t('Filtrar por','Filter by',lang)}</label><select id="pub-topic" aria-controls="article-results" name="topic"><option value="">{t('Ver todos','View all',lang)}</option>{''.join('<option value="'+k+'">'+v+'</option>' for k,v in opts)}</select></div><div><label for="pub-year">{t('Año','Year',lang)}</label><select id="pub-year" aria-controls="article-results" name="year"><option value="">{t('Todos','All',lang)}</option>{''.join(f'<option value="{y}">{y}</option>' for y in years)}</select></div></fieldset><div class="filter-summary"><p class="count" id="pub-count" role="status" aria-live="polite"></p><button type="button" id="pub-reset" class="button outline" hidden>{t('Limpiar filtros','Clear filters',lang)}</button></div><noscript><p class="no-js">{t('La lista completa está disponible. Los filtros requieren JavaScript.','The complete list is available. Filters require JavaScript.',lang)}</p></noscript><div id="article-results">{''.join(entries)}</div><p class="empty" id="pub-empty" hidden>{t('No hay resultados. Prueba otro término o elimina los filtros.','No matches. Try another term or clear the filters.',lang)}</p></div></section><section class="section tint" id="working-papers"><div class="wrap"><h2>{t('Documentos de trabajo','Working papers',lang)}</h2><div class="research-list">{working}</div></div></section>
+ <section id="research-profiles" class="section"><div class="wrap"><h2>{t('Perfiles académicos','Research profiles',lang)}</h2>
+ <div class="research-links">{profile_links}</div></div></section>'''
+ shell(lang,'publications/',t('Investigación de Antonio Alfonso | Publicaciones y datos','Antonio Alfonso | Research publications and data',lang),t('Artículos y documentos de trabajo de Antonio Alfonso sobre economía experimental, con enlaces a textos y datos abiertos.','Experimental economics papers by Antonio Alfonso, with links to publications, working papers and open datasets.',lang),body,'publications/',schemas)
 
 def projects_page(lang):
  c=route(lang,'projects/index.html')
