@@ -45,13 +45,44 @@ with sync_playwright() as pw:
             assert page.locator('.case-actions').bounding_box()['y']>page.locator('.try-result').bounding_box()['y']
             buttons=page.locator('.try-choices button')
             assert buttons.count()>=2,url
+            assert page.locator('.try-rule').inner_text().strip()
+            assert page.locator('.try-result strong').inner_text().strip()
+            if url.endswith('/sonar/'):
+                assert buttons.count()==6
+                assert '100' in page.locator('.try-rule').inner_text()
+                assert buttons.locator('span').all_text_contents()==[
+                    f'€{v}' if lang else f'{v} €' for v in range(10,61,10)]
+                assert not page.locator('.try-notice').is_visible()
             answers=set()
             for i in range(buttons.count()):
                 buttons.nth(i).click()
                 assert buttons.nth(i).get_attribute('aria-pressed')=='true'
-                answers.add(page.locator('.try-result').inner_text())
+                answer=page.locator('.try-result').inner_text()
+                answers.add(answer)
+                headline=page.locator('.try-result strong').inner_text()
+                assert headline and len(answer)>len(headline)+10
+                if url.endswith('/sonar/'):
+                    prize=buttons.nth(i).locator('span').inner_text()
+                    assert prize in headline and prize in page.locator('.schematic').text_content()
+                    assert (('matches' if lang else 'coincide') in answer)==(i==2)
+                if url.endswith('/aero-risk/'):
+                    assert str(2*(i+1)) in headline and str([100,80,65,50,40,30][i]) in headline
+                if url.endswith('/rihm/'):
+                    assert str([80,40,60][i]) in headline
+                if url.endswith('/teenslab/'):
+                    assert str([5,4,3][i]) in headline
+                if url.endswith('/open-data/'):
+                    assert ('4' if i else ('4.5' if lang else '4,5')) in headline
                 fit()
             assert len(answers)==buttons.count(),(url,answers)
+            if url.endswith('/sonar/'):
+                cue=page.locator('.try-context input')
+                cue.check()
+                assert '24' in page.locator('.try-notice').inner_text()
+                assert page.locator('.try-result strong').inner_text()==headline
+                assert buttons.last.get_attribute('aria-pressed')=='true'
+                cue.uncheck()
+                assert not page.locator('.try-notice').is_visible()
             assert page.evaluate('sessionStorage.length+localStorage.length')==0
             page.locator('.sheet-notes summary').click()
             assert page.locator('.sheet-details').is_visible()

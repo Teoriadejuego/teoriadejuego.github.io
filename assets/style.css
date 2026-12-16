@@ -451,7 +451,26 @@ h2 {font-size:clamp(2.4rem,4vw,3.8rem)}
 .sheet-exercise .schematic .big{font-size:22px}
 .sheet-exercise .schematic .inverse{fill:white}
 .sheet-exercise .schematic .left{text-anchor:start}
+.try-rule,.try-notice{margin:12px 0 0;font-size:.97rem;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.try-context{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;font-size:.92rem;font-weight:600;line-height:1.35;margin-top:6px}
+.try-context input{accent-color:var(--deep-green);width:19px;height:19px;margin:0;flex:none}
+.try-notice{background:var(--ivory);border-left:3px solid var(--gold);padding:9px 13px;margin:0;line-height:1.4}
 .try-choices{display:flex;flex-wrap:wrap;gap:8px}
+.try-result strong{display:block;color:var(--forest);font:650 1.08rem/1.35 "DM Sans",Arial,sans-serif;letter-spacing:-.02em;margin-bottom:5px;text-wrap:pretty}
+.sheet-exercise [data-studio=sonar] .schematic{max-height:155px;margin-block:0 10px}
+.sheet-exercise .schematic circle.dashed{fill:none;stroke-dasharray:5 5}
+.sheet-exercise .try-choices:has(button span){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sheet-exercise .try-choices button:has(span){padding:8px 2px;border-radius:10px;font-size:1.08rem;font-variant-numeric:tabular-nums}
+.try-choices button span{display:block;font-size:.86rem;font-weight:550;margin-top:3px}
+.try-choices button[aria-pressed=true] span{color:var(--lemon)}
+.sheet-exercise [data-studio=aero-risk] .try-choices:has(button span){grid-template-columns:repeat(3,minmax(0,1fr))}
+.sheet-exercise [data-studio=aero-risk] button span{margin-top:0}
+.sheet-exercise [data-studio=aero-risk] button span:last-child{font-weight:700}
+@media(max-width:480px),(min-width:761px) and (max-width:950px){
+ .sheet-exercise .try-choices:has(button span){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sheet-exercise .try-choices button:has(span){padding:5px 2px}
+ .try-choices button span{margin:0}
+}
 .try-choices button{flex:1 1 auto;min-height:44px;background:var(--ivory);border:1px solid #79978a;color:var(--deep-green);padding:9px 13px;cursor:pointer;font:600 .94rem/1.35 "DM Sans",Arial,sans-serif;border-radius:24px;overflow-wrap:anywhere;max-width:100%}
 .try-choices button:hover{border-color:var(--forest);background:var(--lemon)}
 .try-choices button[aria-pressed=true]{background:var(--deep-green);color:#fff;border-color:var(--deep-green)}

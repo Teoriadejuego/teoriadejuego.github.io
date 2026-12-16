@@ -9,9 +9,9 @@
     [t('Riesgo asumido','Risk taking'), t('Lanzar a la diana','Aim for the target'), 6, 1, t('Elige desde dónde lanzar el avión de papel. A mayor distancia, más fichas si aciertas y menos probabilidades de lograrlo. Si fallas, recibes cero.','Choose how far to throw the paper plane. A longer flight pays more but is less likely to hit the target. A miss earns nothing.')],
     [t('Horizonte temporal','Time preference'), t('Aplazar un cobro','Defer a payment'), Infinity, 0.1, t('Puedes recibir 10 fichas hoy. Si ambos pagos son seguros, ¿cuál es la cantidad mínima que aceptarías para esperar un mes?', 'You can receive 10 tokens today. If both payments are certain, what is the smallest amount you would accept to wait one month?')],
     [t('Apoyo al equipo','Team support'), t('Compartir recursos','Share resources'), 10, 2, t('Tienes 10 fichas. La otra persona empieza con cero y no puede devolverte nada. ¿Cuántas le regalas?','You have 10 tokens. The other person starts with none and cannot give anything back. How many will you give?')],
-    [t('Delegación','Delegation'), t('Confiar un presupuesto','Entrust a budget'), 10, 2, t('Tienes 10 fichas. Lo que envíes se triplica. La otra persona simulada devolverá nada, un tercio o dos tercios de lo que reciba, con igual probabilidad. ¿Cuántas fichas envías?','You have 10 tokens. Any tokens you send are tripled. The simulated recipient will return nothing, one third or two thirds of what they receive, with equal probability. How many will you send?')],
+    [t('Delegación','Delegation'), t('Confiar un presupuesto','Entrust a budget'), 10, 2, t('Tienes 10 fichas. Lo que envíes se triplica. La otra persona puede devolverte cero, un tercio o dos tercios de lo que reciba. Los tres resultados son igual de probables. ¿Cuántas fichas envías?','You have 10 tokens. Any tokens you send are tripled. The simulated recipient will return nothing, one third or two thirds of what they receive, with equal probability. How many will you send?')],
     [t('Reciprocidad','Reciprocity'), t('Devolver el apoyo','Return a favour'), 12, 2, t('La otra persona te ha enviado 4 de sus 10 fichas. Se han triplicado: tienes 12 y ella conserva 6. ¿Cuántas de tus 12 fichas le devuelves?','The other person sent you 4 of their 10 tokens. Those tokens tripled: you hold 12 and they kept 6. How many of your 12 will you return?')],
-    [t('Firmeza al negociar','Bargaining stance'), t('Fijar un mínimo','Set a minimum'), 5, 1, t('Os repartís 10 fichas. Antes de ver la oferta, elige el mínimo que aceptarías para ti. Se sorteará una oferta entre 0 y 5, todas igual de probables. Si queda por debajo de tu mínimo, ambos recibís cero.','There are 10 tokens to share. Before seeing the offer, choose the least you would accept. An offer from 0 to 5 will be drawn, each equally likely. Below your minimum, both of you receive zero.')],
+    [t('Firmeza al negociar','Bargaining stance'), t('Fijar un mínimo','Set a minimum'), 5, 1, t('Os repartís 10 fichas. Antes de ver la oferta, elige el mínimo que aceptarías para ti. Se sorteará una oferta entre 0 y 5, todas igual de probables. Si alcanza tu mínimo, cobras lo ofrecido y la otra persona se queda el resto. Si no, ambos recibís cero.','There are 10 tokens to share. Before seeing the offer, choose the least you would accept. An offer from 0 to 5 will be drawn, each equally likely. If the offer meets your minimum, you get that amount and the other player keeps the rest. Otherwise you both get zero.')],
     [t('Inversión colectiva','Joint investment'), t('Financiar un proyecto','Fund a project'), 10, 2, t('Sois cuatro y tenéis 10 fichas cada uno. Los otros tres aportan 4 cada uno. El fondo se duplica y se reparte por igual. Conservas lo que no aportas. ¿Cuánto pones en el fondo?','Four players start with 10 tokens each. The other three contribute 4 each. The fund doubles and is shared equally. You keep any tokens you do not contribute. How many will you put in?')]
   ];
   const entries = tasks.map(() => null);
@@ -224,7 +224,7 @@
       message=t('Tu mínimo fue '+v+'. La oferta fue '+offer+'. ','Your minimum was '+v+'. The offer was '+offer+'. ')+(offer>=v?t('Aceptada: recibes '+offer+' y la otra persona '+(10-offer)+'.','Accepted: you receive '+offer+' and the other person '+(10-offer)+'.'):t('Rechazada: ambos recibís cero.','Rejected: both receive zero.'));
     }else{
       const share=(12+v)/2;
-      message=t('Aportaste '+v+'. Tras duplicar el fondo, cada persona recibe '+number(share)+'. Tu saldo es '+number(10-v+share)+' y el de cada compañero '+number(6+share)+'.','You contributed '+v+'. After doubling the fund, each player receives '+number(share)+'. Your balance is '+number(10-v+share)+' and each other player has '+number(6+share)+'.');
+      message=t('Con tu aportación de '+v+', el fondo suma '+(12+v)+' fichas. Se duplica a '+(24+2*v)+' y cada persona recibe '+number(share)+'. Tú conservaste '+(10-v)+', así que terminas con '+number(10-v+share)+' y cada compañero con '+number(6+share)+'.','Your contribution of '+v+' brings the fund to '+(12+v)+' tokens. It doubles to '+(24+2*v)+', giving each player '+number(share)+'. You kept '+(10-v)+', so you finish with '+number(10-v+share)+' and each teammate with '+number(6+share)+'.');
     }
     return {value:v,message,hit,draw};
   }
@@ -250,6 +250,10 @@
       button.disabled=true;
       button.textContent=t('En vuelo…','In flight…');
       $('#illustration').innerHTML=flight(v,hit);
+      // A short viewport can show the launch button while the plane is off screen.
+      const scene=$('#illustration');
+      if(scene.classList.contains('motion-paused') && !document.hidden)
+        scene.scrollIntoView({block:'center',behavior:'instant'});
       const animation=fly(hit,v);
       if(animation){
         flightAnimation=animation;
@@ -263,6 +267,13 @@
     }
     finish();
   }
+  const tokenPrompts={
+    2:t('Fichas que regalas de tus 10','Tokens you give away out of 10'),
+    3:t('Fichas que envías de tus 10','Tokens you send out of 10'),
+    4:t('Fichas que devuelves de las 12','Tokens you return out of 12'),
+    5:t('Mínimo que aceptarías recibir','Smallest offer you would accept'),
+    6:t('Fichas que aportas de tus 10','Tokens you contribute out of 10')
+  };
   function render(){
     const i=current, task=tasks[i], editing=!entries[i];
     $('#task-kicker').textContent=t('Reto ','Challenge ')+(i+1)+' · '+task[0];
@@ -290,7 +301,7 @@
     }else{
       let choices='';
       for(let j=0;j<=task[2];j+=task[3]) choices+='<button type="button" data-tokens="'+j+'">'+j+'</button>';
-      zone.innerHTML='<fieldset class="lab-values"><legend>'+t('Elige una cantidad de fichas','Choose a number of tokens')+'</legend>'+choices+'</fieldset>';
+      zone.innerHTML='<fieldset class="lab-values"><legend>'+tokenPrompts[i]+'</legend>'+choices+'</fieldset>';
     }
     radar();
   }
