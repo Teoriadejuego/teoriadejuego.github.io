@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-DEFAULT_SITE_URL = 'https://teoriadejuego.github.io'
+DEFAULT_SITE_URL = 'https://antonioalfonso.org'
 ASSETS = (
     'cv-academico-antonio-alfonso.pdf',
     'dm-sans.woff2', 'instrument-serif.woff2', 'dmsans-OFL.txt', 'instrumentserif-OFL.txt',
