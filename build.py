@@ -4,7 +4,7 @@ import json, os, sys, tempfile, time, subprocess
 from datetime import date
 from tools.decision_lab import challenge
 from tools.lessons import lesson
-from tools.content_contract import load_content, validate_site_url, ContentError
+from tools.content_contract import load_content, validate_site_url, ContentError, DATA_LICENSES
 from tools.release import DEFAULT_SITE_URL, LEGACY_ROUTES, RESOURCE_SLUGS, copy_assets, create_manifest, current_revision, promote, ReleaseError
 
 ROOT=Path(__file__).resolve().parent
@@ -12,6 +12,7 @@ OUT=None
 BASE=None
 DATE=None
 PROFILE_MODIFIED=None
+DATASETS={}
 PUBS=[]; PROJECTS=[]; SOFTWARE=[]; WORKING=[]; RESOURCES=[]
 PUB_BY_ID={}; PROJECT_BY_ID={}; HOME_RESEARCH=[]; HOME_PROJECTS=[]; pages=[]
 
@@ -218,6 +219,23 @@ def bibliography_entries(publications):
   entries.append('@article{alfonso_'+p['id'].replace('-','_')+',\n'+',\n'.join('  '+key+'={'+value+'}' for key,value in fields)+'\n}')
  return entries
 
+def dataset_schema(record, lang):
+ doi_url='https://doi.org/'+record['doi']
+ return {'@context':'https://schema.org','@type':'Dataset','@id':record['url'],
+         'url':record['url'],'identifier':record['doi'],'sameAs':doi_url,
+         'name':record['name'],'description':loc(record['description'],lang),
+         'creator':[{'@type':'Person','name':name} for name in record['creators']],
+         'license':DATA_LICENSES[record['license']][1]}
+
+def dataset_details(paper, lang):
+ record=DATASETS.get(paper.get('dataset',{}).get('url'))
+ if not record:return ''
+ label=DATA_LICENSES[record['license']][0]
+ return (f'<details class="author-details dataset-details"><summary>{t("Ficha de datos","Dataset details",lang)}</summary>'
+         f'<p><strong lang="en">{esc(record["name"])}</strong><br>{esc(loc(record["description"],lang))}</p>'
+         f'<p>{t("Autoría de los datos","Data creators",lang)} · {esc("; ".join(record["creators"]))}</p>'
+         f'<p>{label} · DOI {esc(record["doi"])}</p></details>')
+
 def paper_details(paper, lang, doi_url=None):
  keywords = ' · '.join(esc(word) for word in paper['keywords'][lang])
  repository = paper['repository']
@@ -230,7 +248,7 @@ def paper_details(paper, lang, doi_url=None):
   links.append(f'<a href="{esc(repository["url"])}" title="{esc(label)}">{esc(short_label)}</a>')
  links.append(dataset_link(paper,lang))
  return (f'<p class="paper-keywords">{keywords}</p>'
-         f'<div class="pub-links">{"".join(links)}</div>')
+         f'<div class="pub-links">{"".join(links)}</div>'+dataset_details(paper,lang))
 
 def publication_page(lang):
  c=route(lang,'publications/index.html');entries=[];schemas=[]
@@ -256,9 +274,13 @@ def publication_page(lang):
   entries.append(f'''<article class="publication"{' data-open' if dataset else ''} id="{p['id']}" data-search="{esc(searchable,quote=True)}" data-topic="{p['topic']}" data-year="{p['year']}"><div class="year">{p['year']}{thumbnail(c,p["id"],loading="eager")}</div><div class="publication-content"><h2 lang="en">{esc(p['title'])}</h2><p class="venue">{esc(venue)}</p><p class="authors">{authorhtml}</p>{fullauthors}{paper_details(p,lang,doi_url)}</div></article>''')
   schemas.append({'@context':'https://schema.org','@type':'ScholarlyArticle','@id':'https://doi.org/'+p['doi'],'name':p['title'],'datePublished':str(p['year']),'keywords':p['keywords'][lang],'description':loc(p['summary'],lang),'identifier':{'@type':'PropertyValue','propertyID':'DOI','value':p['doi']},'url':'https://doi.org/'+p['doi'],'author':[dict({'@type':'Person','name':a,'givenName':parts['given'],'familyName':parts['family']},**({'@id':BASE+'/#antonio-alfonso'} if a in ['Antonio Alfonso','Antonio Alfonso-Costillo','A. Alfonso'] else {})) for a,parts in zip(authors,p['author_parts'])],'isPartOf':{'@type':'Periodical','name':p['journal']}})
   if dataset:
-   schemas[-1]['isBasedOn']={'@type':'Dataset','@id':dataset['url'],'url':dataset['url']}
+   # Reference the shared record by URL. A project link alone does not establish a Dataset.
+   schemas[-1]['isBasedOn']={'@id':dataset['url'],'url':dataset['url']}
   if access and access['kind']=='published':
    schemas[-1]['encoding']={'@type':'MediaObject','contentUrl':access['url'],'name':p['title'],'isAccessibleForFree':True}
+ # A deposit may underpin several papers. Describe it just once per language.
+ linked={p['dataset']['url'] for p in PUBS+WORKING if p.get('dataset')}
+ schemas.extend(dataset_schema(record,lang) for url,record in DATASETS.items() if url in linked)
  working=''.join(f'''<article class="research-row"><p class="status-label">{esc(loc(w['status'],lang))} · {w['year']}</p><h3 lang="en">{esc(w['title'])}</h3><p class="small">{esc(w['authors'])}</p>{paper_details(w,lang,w['url'] if w['url'].startswith('https://doi.org/') else None)}</article>''' for w in WORKING)
  profile_links=''.join(link(url,label) for label,url in RESEARCH_PROFILES.items())
  body=f'''<section class="page-heading catalogue-heading research-heading"><div class="wrap">
@@ -462,7 +484,8 @@ def legacy_redirects():
   (OUT/current).write_text(html,encoding='utf8',newline='\n')
 
 def render(output, content, site_url):
- global OUT,BASE,DATE,PROFILE_MODIFIED,PUBS,PROJECTS,SOFTWARE,WORKING,RESOURCES,PUB_BY_ID,PROJECT_BY_ID,HOME_RESEARCH,HOME_PROJECTS,pages
+ global OUT,BASE,DATE,PROFILE_MODIFIED,DATASETS,PUBS,PROJECTS,SOFTWARE,WORKING,RESOURCES,PUB_BY_ID,PROJECT_BY_ID,HOME_RESEARCH,HOME_PROJECTS,pages
+ DATASETS={d['url']:d for d in content['datasets']}
  PROFILE_MODIFIED=content['site'].get('profile_modified')
  OUT=output; BASE=site_url; DATE=content['site']['updated']
  PUBS=content['publications']; PROJECTS=content['projects']; SOFTWARE=content['software']

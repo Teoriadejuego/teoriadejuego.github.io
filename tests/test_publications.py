@@ -62,7 +62,7 @@ class PublicationTests(unittest.TestCase):
 
     def page(self, language='es', publications=None):
         pubs = self.content['publications'] if publications is None else publications
-        with patch.multiple(build, PUBS=pubs, WORKING=self.content['working-papers'], BASE='https://example.org', OUT=Path('/render-fixture')), patch.object(build, 'shell') as shell:
+        with patch.multiple(build, PUBS=pubs, DATASETS={d['url']: d for d in self.content['datasets']}, WORKING=self.content['working-papers'], BASE='https://example.org', OUT=Path('/render-fixture')), patch.object(build, 'shell') as shell:
             build.publication_page(language)
         body, schemas = shell.call_args.args[4], shell.call_args.args[6]
         parser = ArticleParser()
@@ -106,6 +106,30 @@ class PublicationTests(unittest.TestCase):
                 for term in paper['keywords'][language]:
                     self.assertIn(term, article['attributes']['data-search'])
             self.assertNotIn('The development of rationality in games with hidden information', body)
+
+    def test_verified_deposits_are_visible_and_described_once(self):
+        for lang in ('es', 'en'):
+            body, schemas, _ = self.page(lang)
+            records = [s for s in schemas if s['@type'] == 'Dataset']
+            self.assertCountEqual([s['@id'] for s in records], [d['url'] for d in self.content['datasets']])
+            for s in records:
+                self.assertIn(s['description'], body)
+                self.assertIn(s['identifier'], body)
+                self.assertTrue(s['name'] and s['creator'])
+                self.assertTrue(all(c['name'] for c in s['creator']))
+                self.assertTrue(s['license'].startswith('https://creativecommons.org/'))
+            for s in schemas:
+                if 'isBasedOn' in s:
+                    self.assertNotIn('@type', s['isBasedOn'])
+
+    def test_reject_incomplete_deposits(self):
+        for key, value in [('name', ''), ('description', {'es': 'Un texto breve', 'en': 'Short'}),
+                           ('creators', []), ('license', 'unknown')]:
+            with self.subTest(field=key):
+                content = deepcopy(self.content)
+                content['datasets'][0][key] = value
+                with self.assertRaisesRegex(ContentError, 'datasets'):
+                    validate_content(content)
 
     def test_dataset_links_are_safe_and_distinct_from_the_paper(self):
         for catalogue in ['publications', 'working-papers']:

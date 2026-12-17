@@ -12,7 +12,11 @@ import unicodedata
 from urllib.parse import unquote, urlsplit, urlunsplit
 
 
-CATALOGUES = ("site", "projects", "publications", "software", "working-papers", "resources")
+CATALOGUES = ("site", "projects", "publications", "software", "working-papers", "resources", "datasets")
+DATA_LICENSES = {
+    "cc-by-4.0": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+    "cc0-1.0": ("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"),
+}
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 _DOI = re.compile(r"10\.\d{4,9}/[A-Za-z0-9._;()/:\-]+\Z", re.ASCII)
@@ -335,6 +339,24 @@ def validate_content(content: dict) -> None:
             if item["published_as"] not in publication_ids:
                 _fail(path + ".published_as", "must reference a catalogued publication")
     _unique([p["url"] for p in content["working-papers"]], "data/working-papers.json.url")
+    for i, item in enumerate(content["datasets"]):
+        path = f"data/datasets.json[{i}]"
+        _object(item, path, {"url", "doi", "name", "description", "creators", "license"})
+        _url(item["url"], path + ".url")
+        _doi(item["doi"], path + ".doi")
+        _text(item["name"], path + ".name")
+        _localized(item["description"], path + ".description")
+        for lang, value in item["description"].items():
+            if not 50 <= len(value.strip()) <= 5000:
+                _fail(path + ".description." + lang, "expected 50 to 5000 characters")
+        _array(item["creators"], path + ".creators", nonempty=True)
+        for j, creator in enumerate(item["creators"]):
+            _text(creator, f"{path}.creators[{j}]")
+        _text(item["license"], path + ".license")
+        if item["license"] not in DATA_LICENSES:
+            _fail(path + ".license", "unknown dataset licence")
+    for key in ("url", "doi"):
+        _unique([d[key] for d in content["datasets"]], "data/datasets.json." + key)
     for i, item in enumerate(content["resources"]):
         path = f"data/resources.json[{i}]"
         _object(item, path, {"title", "url"}, {"pdf", "language"})
@@ -348,7 +370,7 @@ def validate_content(content: dict) -> None:
 
 
 def load_content(root: Path) -> dict:
-    """Load the six known JSON files below root/data, then validate them."""
+    """Load the known JSON files below root/data, then validate them."""
     try:
         root = Path(root).resolve(strict=True)
         data_dir = root / "data"

@@ -1,0 +1,139 @@
+[
+  {
+    "url": "https://zenodo.org/records/13720112",
+    "doi": "10.5281/zenodo.13720112",
+    "name": "TeensLab dataset",
+    "creators": [
+      "Mónica Vasco",
+      "Antonio Alfonso Costillo",
+      "Andreu Arenas",
+      "Antonio Cabrales",
+      "José A. Cuesta",
+      "Antonio M. Espín",
+      "Maria Paz Espinosa",
+      "Teresa García-Muñoz",
+      "Àlex Izquierdo Nofuentes",
+      "Diego Andrés Jorrat",
+      "Jaromir Kovarik",
+      "Pablo Montero-Lomas",
+      "Alfonso Carlos Martinez-Estudillo",
+      "Daniel Montolio",
+      "Maria del Pino Ramos-Sosa",
+      "Patricia Román",
+      "Ángel Sánchez",
+      "María José Vázquez-De Francisco",
+      "Pablo Brañas-Garza"
+    ],
+    "license": "cc-by-4.0",
+    "description": {
+      "es": "Medidas de preferencias económicas y capacidades cognitivas de adolescentes en España recogidas por el proyecto TeensLab.",
+      "en": "Measures of economic preferences and cognitive abilities collected from teenagers in Spain by the TeensLab project."
+    }
+  },
+  {
+    "url": "https://data.mendeley.com/datasets/yb9k42yxn6/1",
+    "doi": "10.17632/yb9k42yxn6.1",
+    "name": "Taking risks by flying paper airplanes Dataset",
+    "creators": [
+      "Antonio Alfonso Costillo"
+    ],
+    "license": "cc-by-4.0",
+    "description": {
+      "es": "Distancias elegidas y resultados de tres lanzamientos de aviones de papel para estudiar cómo se asume el riesgo.",
+      "en": "Distances chosen and outcomes of three paper plane throws in an experiment on risk-taking."
+    }
+  },
+  {
+    "url": "https://data.mendeley.com/datasets/ts9xtrfyc4/1",
+    "doi": "10.17632/ts9xtrfyc4.1",
+    "name": "The complexity of climate change mitigation dataset",
+    "creators": [
+      "Antonio Alfonso",
+      "Pablo Brañas-Garza",
+      "Antonio Cabrales",
+      "Angel Sánchez"
+    ],
+    "license": "cc-by-4.0",
+    "description": {
+      "es": "Datos de un experimento sobre cómo cooperan grupos grandes para mitigar el riesgo colectivo asociado al cambio climático.",
+      "en": "Experimental data on how large groups cooperate to mitigate collective risk linked to climate change."
+    }
+  },
+  {
+    "url": "https://zenodo.org/records/7647000",
+    "doi": "10.5281/zenodo.7647000",
+    "name": "Triadic influence as a proxy for compatibility in social relationships",
+    "creators": [
+      "Miguel Ruíz-García",
+      "Juan Ozaita-Corral",
+      "María Pereda",
+      "Antonio Alfonso",
+      "Pablo Brañas-Garza",
+      "José A. Cuesta",
+      "Anxo Sánchez"
+    ],
+    "license": "cc-by-4.0",
+    "description": {
+      "es": "Redes sociales de 13 centros de secundaria para estudiar cómo las relaciones con terceros permiten predecir los vínculos entre dos estudiantes.",
+      "en": "Social networks from 13 secondary schools used to study how relationships with other pupils help predict ties between two students."
+    }
+  },
+  {
+    "url": "https://data.mendeley.com/datasets/mtxcrx5j52/1",
+    "doi": "10.17632/mtxcrx5j52.1",
+    "name": "Dataset: Reversing payoffs in the die-under-the-cup paradigm increases honesty",
+    "creators": [
+      "Antonio Alfonso Costillo"
+    ],
+    "license": "cc-by-4.0",
+    "description": {
+      "es": "Resultados declarados de tiradas privadas de un dado para comparar la honestidad cuando se invierte el orden de los premios.",
+      "en": "Self-reported outcomes of private die rolls used to compare honesty when the order of the rewards is reversed."
+    }
+  },
+  {
+    "url": "https://doi.org/10.5061/dryad.cnp5hqc4x",
+    "doi": "10.5061/dryad.cnp5hqc4x",
+    "name": "Exposure to the Covid-19 pandemic and generosity in Spain",
+    "creators": [
+      "Diego Andrés Jorrat",
+      "Pablo Brañas-Garza",
+      "Antonio Alfonso",
+      "Teresa García Muñoz",
+      "Jaromir Kovarik",
+      "Antonio Espín"
+    ],
+    "license": "cc0-1.0",
+    "description": {
+      "es": "Donaciones en un experimento en línea durante seis días de la primera fase de la pandemia de COVID-19 en España.",
+      "en": "Donations in an online experiment over six days during the early stages of the COVID-19 pandemic in Spain."
+    }
+  },
+  {
+    "url": "https://data.mendeley.com/datasets/tdv7n6kvc7/1",
+    "doi": "10.17632/tdv7n6kvc7.1",
+    "name": "Does volunteering increase employment opportunities? Dataset",
+    "creators": [
+      "Antonio Alfonso-Costillo"
+    ],
+    "license": "cc-by-4.0",
+    "description": {
+      "es": "Respuestas de empleadores a candidaturas con y sin experiencia de voluntariado en un experimento de campo.",
+      "en": "Employer responses to job applications with and without volunteering experience in a field experiment."
+    }
+  },
+  {
+    "url": "https://zenodo.org/records/23400168",
+    "doi": "10.5281/zenodo.23400168",
+    "name": "Replication data for \"The Risk of Numbers\"",
+    "creators": [
+      "Antonio Alfonso",
+      "Dunia López-Pintado"
+    ],
+    "license": "cc-by-4.0",
+    "description": {
+      "es": "Datos sin identificadores personales de tres lanzamientos de aviones de papel para comparar decisiones con información numérica o cualitativa sobre el riesgo.",
+      "en": "De-identified data from three paper plane throws used to compare decisions under numerical and qualitative descriptions of risk."
+    }
+  }
+]
