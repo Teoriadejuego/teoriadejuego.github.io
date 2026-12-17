@@ -26,13 +26,14 @@ def main():
             for lang, prefix in [('es', ''), ('en', '/en')]:
                 page.goto(BASE + prefix + '/profile/')
                 assert page.locator('h1').inner_text() == 'Antonio Alfonso'
-                assert page.locator('.thesis-record a').get_attribute('href') == 'https://hdl.handle.net/10433/14568'
-                assert page.locator('.principles').locator('a[href*="projects/teenslab/"]').count() == 1
+                assert page.locator('.bio-references a').first.get_attribute('href') == 'https://hdl.handle.net/10433/14568'
+                assert page.locator('.fit-grid').locator('a[href*="projects/teenslab/"]').count() == 1
                 page.emulate_media(media='print')
                 assert page.locator('.timeline li>div>p').first.evaluate('(el)=>getComputedStyle(el).breakAfter') == 'avoid'
                 page.emulate_media(media='screen')
                 page.goto(BASE + prefix + '/for-teams/')
-                assert page.locator('.fit-grid').bounding_box()['y'] < page.locator('.hiring-facts').bounding_box()['y']
+                page.wait_for_url(BASE + prefix + '/profile/')
+                assert page.locator('.fit-grid').bounding_box()['y'] < page.locator('.timeline').bounding_box()['y']
                 emails = page.locator('a[href^="mailto:"]')
                 for i in range(emails.count()):
                     href = urlsplit(emails.nth(i).get_attribute('href'))

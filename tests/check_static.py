@@ -58,8 +58,10 @@ for f,p in pages.items():
  route=f.relative_to(ROOT).as_posix().removesuffix('index.html')
  if route in LEGACY_ROUTES:
   dest=LEGACY_ROUTES[route]
-  assert p.canonical==[BASE+'/'+dest] and p.refresh==['0;url=../'+dest],route
-  assert '../'+dest in p.links and dest not in LEGACY_ROUTES,route
+  relative=os.path.relpath(ROOT/dest, f.parent).replace(os.sep, '/')+'/'
+  assert p.canonical==[BASE+'/'+dest] and p.refresh==['0;url='+relative],route
+  assert p.lang==('en' if dest.startswith('en/') else 'es'), route
+  assert relative in p.links and dest not in LEGACY_ROUTES,route
  elif f.name!='404.html':
   assert p.jsons and not p.refresh,f
   if route in ('','en/','profile/','en/profile/'):

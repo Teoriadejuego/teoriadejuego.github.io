@@ -40,8 +40,9 @@ ASSETS = (
 )
 TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.json', '.xml', '.txt', '.bib'}
 # Former Google Sites links with search traffic. Keep these out of the bilingual sitemap.
-LEGACY_ROUTES = {'english/': 'en/', 'papers/': 'publications/'}
-MAIN_ROUTES = ('', 'for-teams/', 'projects/', 'publications/', 'r/', 'python/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
+LEGACY_ROUTES = {'english/': 'en/', 'papers/': 'publications/',
+                 'for-teams/': 'profile/', 'en/for-teams/': 'en/profile/'}
+MAIN_ROUTES = ('', 'projects/', 'publications/', 'r/', 'python/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
 RESOURCE_SLUGS = {
     'aero_risk': 'aero-risk',
     'arquitectura-datos-python-ciencia-abierta': 'open-data',

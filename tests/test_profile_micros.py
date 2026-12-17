@@ -36,17 +36,22 @@ class ProfileMicroTests(unittest.TestCase):
         for lang in ('es', 'en'):
             html = self.body(build.profile, lang)
             self.assertIn('<h1>Antonio Alfonso</h1>', html)
-            for period in ('2024–2025', '2023–2024', '2022–2023', '2020–2022'):
-                self.assertIn('<time>' + period + '</time>', html)
+            for period in ('2020–2025', '2018–2020'):
+                self.assertIn('<span>' + period + '</span>', html)
             self.assertIn('https://hdl.handle.net/10433/14568', html)
-            self.assertIn('for-teams/', html)
-            self.assertIn('CNEAI)', html)
+            self.assertNotIn('for-teams/', html)
+            self.assertIn('CNEAI', html)
+            self.assertIn('ANECA', html)
             self.assertNotIn('Python, R, JavaScript, HTML, Stata', html)
 
     def test_work_samples_precede_qualifications_and_email_is_a_draft(self):
         for lang in ('es', 'en'):
-            html = self.body(build.teams_page, lang)
-            self.assertLess(html.index('class="fit-grid"'), html.index('class="hiring-facts"'))
+            html = self.body(build.profile, lang)
+            self.assertLess(html.index('class="fit-grid"'), html.index('class="timeline"'))
+            for case in ('sonar', 'teenslab', 'rihm'):
+                self.assertEqual(html.count('projects/' + case + '/'), 1)
+            self.assertEqual(html.count('<section'), 5)
+            self.assertIn('download hreflang="es"', html)
             self.assertIn('mailto:aalfonsoc@gmail.com?subject=', html)
             self.assertNotIn('Evidence status', html)
             self.assertNotIn('Estado de la evidencia', html)
