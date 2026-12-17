@@ -50,6 +50,10 @@ def fixture():
         "projects": [project, research], "publications": [publication],
         "software": [{"title": "Example", "repo": "example_repo", "description": bilingual(), "stage": bilingual()}],
         "working-papers": [{**copy.deepcopy(paper_fields), "title": "Work in progress", "year": 2099, "authors": "Ana García López; Ben Smith", "url": "https://doi.org/10.1234/working.1", "status": bilingual()}],
+        "datasets": [{"url": "https://example.org/data", "doi": "10.1234/data.1", "name": "Example data",
+                      "creators": ["Ana García López"], "license": "cc-by-4.0",
+                      "description": bilingual("Resultados de un experimento de ejemplo sobre el riesgo.",
+                                               "Results of an example experiment on risk preferences.")}],
         "resources": [{"title": "Teaching instructions", "url": "https://example.org/record?id=42", "pdf": "https://example.org/paper%20%281%29.pdf"}],
     }
 
@@ -114,7 +118,7 @@ class EditorialValidationTests(unittest.TestCase):
                     self.reject(broken, "data/" + name + ".json[0]")
 
     def test_missing_required_fields_in_each_catalogue(self):
-        fields = {"site": "updated", "projects": "role", "publications": "authors", "software": "stage", "working-papers": "status", "resources": "title"}
+        fields = {"site": "updated", "projects": "role", "publications": "authors", "software": "stage", "working-papers": "status", "resources": "title", "datasets": "license"}
         for name, field in fields.items():
             with self.subTest(name=name):
                 broken = copy.deepcopy(self.content)
@@ -179,7 +183,7 @@ class EditorialValidationTests(unittest.TestCase):
             self.reject(broken, key)
 
     def test_duplicate_auxiliary_records_are_rejected(self):
-        for name, field in [("software", "repo"), ("working-papers", "url"), ("resources", "url")]:
+        for name, field in [("software", "repo"), ("working-papers", "url"), ("resources", "url"), ("datasets", "url")]:
             with self.subTest(name=name):
                 broken = copy.deepcopy(self.content)
                 broken[name].append(copy.deepcopy(broken[name][0]))
@@ -304,7 +308,7 @@ class EditorialValidationTests(unittest.TestCase):
         self.assertEqual(list(reordered), list(reversed(self.content)))
 
     def test_optional_catalogues_can_be_empty(self):
-        for name in ["software", "working-papers", "resources"]:
+        for name in ["software", "working-papers", "resources", "datasets"]:
             self.content[name] = []
         validate_content(self.content)
 
