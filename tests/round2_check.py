@@ -4,7 +4,10 @@ from playwright.sync_api import sync_playwright
 import json, os
 from urllib.parse import parse_qs, urlsplit
 
+import sys
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from tools.release import LEGACY_ROUTES
 BASE=os.environ.get('TEST_BASE_URL','http://127.0.0.1:8078').rstrip('/')+'/'
 EXE=os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE')
 AXE=os.environ.get('AXE_SCRIPT')
@@ -97,7 +100,7 @@ with sync_playwright() as p:
   for file in (ROOT/'public').rglob('index.html'):
    route=file.relative_to(ROOT/'public').as_posix().removesuffix('index.html')
    page.goto(BASE+route,wait_until='load')
-   if route in ('english/','papers/'):page.wait_for_url(BASE+('en/' if route=='english/' else 'publications/'),wait_until='load')
+   if route in LEGACY_ROUTES:page.wait_for_url(BASE+LEGACY_ROUTES[route],wait_until='load')
    page.evaluate('document.fonts.ready')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,route)
  page.set_viewport_size({'width':1440,'height':1000})
