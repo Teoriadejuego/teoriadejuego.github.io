@@ -68,6 +68,9 @@ def main():
                     for width in (320, 1440):
                         page.set_viewport_size({'width': width, 'height': 1000})
                         page.goto(BASE + prefix + '/' + route + '/')
+                        if route == 'for-teams':
+                            page.wait_for_url(BASE + prefix + '/profile/')
+                            assert page.locator('.bio-copy h1').inner_text() == 'Antonio Alfonso'
                         if route == 'lab':
                             page.locator('.lab-values summary').click()
                             page.locator('.control-help summary').click()
