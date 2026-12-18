@@ -700,3 +700,9 @@ picture{display:contents}
 #notes h3{margin:8px 0 16px}#notes time{font-size:var(--type-small);color:var(--muted)}
 
 .author-position{display:block;margin-top:5px;color:var(--ink)}
+
+/* Reserve the collapsed header before app.js loads. Keep links available if it fails. */
+@media(max-width:760px) and (scripting:enabled){
+  html:not(.js) .menu-toggle{display:block}
+  html:not(.js) .header-inner:not(:focus-within) .nav{display:none}
+}

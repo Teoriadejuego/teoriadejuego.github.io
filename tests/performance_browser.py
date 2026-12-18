@@ -13,6 +13,12 @@ def measure(browser, width, path):
           for(const e of list.getEntries())if(!e.hadRecentInput)window.metrics.cls+=e.value;
         }).observe({type:'layout-shift',buffered:true});
     """)
+    if width == 390 and not path:
+        # A deferred script can arrive after the first paint over a mobile connection.
+        def delayed_app(route):
+            page.wait_for_timeout(500)
+            route.continue_()
+        page.route("**/app.js", delayed_app)
     page.goto(os.environ['TEST_BASE_URL'].rstrip('/')+'/'+path,wait_until='networkidle')
     page.evaluate('document.fonts.ready')
     data=page.evaluate("""()=>({...window.metrics,bytes:
