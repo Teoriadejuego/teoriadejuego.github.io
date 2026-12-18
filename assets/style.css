@@ -203,11 +203,11 @@ fieldset.filters{border:0;padding:0;min-width:0}
 
 @font-face {
  font-family:"DM Sans";font-style:normal;font-weight:100 1000;
- src:url("dm-sans.woff2") format("woff2");font-display:swap
+ src:url("dm-sans.woff2") format("woff2");font-display:optional
 }
 @font-face {
  font-family:"Instrument Serif";font-style:normal;font-weight:400;
- src:url("instrument-serif.woff2") format("woff2");font-display:swap
+ src:url("instrument-serif.woff2") format("woff2");font-display:optional
 }
 
 body {font-family:"DM Sans",Arial,sans-serif;letter-spacing:-.013em}

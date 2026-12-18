@@ -117,8 +117,11 @@ with sync_playwright() as pw:
     stills=page.locator('.sculpture img,.film img')
     assert stills.count()==7
     for image in stills.all(): image.scroll_into_view_if_needed(timeout=5000)
-    page.wait_for_function("""Array.from(document.querySelectorAll('.sculpture img,.film img'))
-        .every(image=>image.complete && image.naturalWidth>0)""",timeout=10000)
+    # Poll from the driver. Timers inside a no-JavaScript page may never run.
+    for _ in range(50):
+        if stills.evaluate_all('images=>images.every(i=>i.complete && i.naturalWidth>0)'):
+            break
+        page.wait_for_timeout(100)
     assert stills.evaluate_all('images=>images.every(i=>i.complete && i.naturalWidth>0 && i.currentSrc.endsWith(".avif"))')
     assert all(im.is_visible() for im in stills.all())
     print(engine,'all seven no-JS images loaded')
