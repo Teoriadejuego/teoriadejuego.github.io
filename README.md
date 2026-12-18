@@ -1,0 +1,32 @@
+# Antonio Alfonso
+
+[Español](https://antonioalfonso.org/) · [English](https://antonioalfonso.org/en/) · [LinkedIn](https://www.linkedin.com/in/aalfonsoc/)
+
+Economía experimental, análisis de redes y herramientas de datos. El sitio reúne proyectos interactivos, artículos con sus datos de investigación y ejercicios de R y Python.
+
+## Building the site
+
+A bilingual static portfolio for experimental economics and data science. Python 3.12 reads the catalogues in `data/`, validates their relationships and builds a static site. The core pages work without JavaScript. Interactive experiments run locally in the browser.
+
+```sh
+python build.py
+python tools/release.py verify
+python -m http.server 8000 --directory public
+```
+
+## Verification
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium firefox
+python tools/fetch_axe.py
+python -m unittest discover -s tests
+python tests/check_static.py
+python tools/check_browser.py --firefox
+```
+
+GitHub Actions checks the build before deploying to Pages. An explicit file inventory and SHA-256 manifest keep source files out of the deployment and verify the published bytes.
+
+## Créditos / Credits
+
+[Fuentes, privacidad y créditos](https://antonioalfonso.org/privacy/) · [Privacy and credits](https://antonioalfonso.org/en/privacy/). Articles, data and fonts retain their respective licences.
