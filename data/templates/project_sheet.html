@@ -1,0 +1,24 @@
+<article class="project-sheet">
+ <div class="wrap"><nav class="breadcrumb" aria-label="${shell_projects}">${link_project_sheet_home} › ${link_shell_projects} › <span aria-current="page">${title}</span></nav>
+ <div class="case-top" data-project="${slug}" data-kind="${kind}">
+  <div class="sheet-copy">
+   <div class="sheet-type">${thumbnail}<span>${status}</span></div>
+   <h1>${title_2}</h1><p class="lead">${summary}</p>
+   <aside class="case-aside"><h2>${my_contribution}</h2><p>${role}</p></aside>
+  </div>
+  <div class="sheet-exercise">
+   <section class="visual" hidden data-studio="${slug_2}" aria-labelledby="try-question">
+    <span class="try-label">${interactive_example_with_simulated_data}</span>
+    <h2 class="try-question" id="try-question"></h2>
+    <p class="try-rule" id="try-rule"></p>
+    <svg class="schematic" viewBox="0 0 400 155" aria-hidden="true" focusable="false"></svg>
+    <div class="try-choices" role="group" aria-labelledby="try-question" aria-describedby="try-rule"></div>
+    <p class="try-result" role="status" aria-atomic="true"></p>
+   </section>
+   <noscript><p>${enable_javascript_to_try_the_example}</p></noscript>
+   <div class="case-actions"><span>${further_information}</span>${refs}</div>
+  </div>
+ </div>
+ <details class="sheet-notes"><summary>${about_the_project}</summary>
+ <div class="sheet-details">${more}</div><p class="small">${tool_label} · ${tools}</p></details>
+ <div class="sheet-next"><span>${related_project}</span>${link_next_project_title}</div></div></article>

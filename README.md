@@ -4,6 +4,22 @@
 
 Economía experimental, análisis de redes y herramientas de datos. El sitio reúne proyectos interactivos, artículos con sus datos de investigación y ejercicios de R y Python.
 
+[![Portada de Antonio Alfonso con red interactiva](screens/home.webp)](https://antonioalfonso.org/)
+
+## Arquitectura · Architecture
+
+Los catálogos de datos y el texto en español e inglés se editan por separado de las plantillas HTML. El generador comprueba las referencias, genera las páginas y limita los archivos públicos a una lista explícita. Los vídeos se descargan bajo demanda.
+
+| Component | Purpose |
+| --- | --- |
+| [Content](data/) | Research, projects, bilingual copy, dates and links |
+| [Templates](data/templates/) | Static HTML with named placeholders |
+| [Generator](build.py) | Validates references and renders Spanish and English pages |
+| [Browser code](assets/) | Local experiments, interactive illustrations and optional R and Python runtimes |
+| [Checks](tests/) | Browser behaviour, accessibility, privacy, links and release integrity |
+
+[![SONAR interactive experiment showing a die roll and its six payouts](screens/sonar.webp)](https://antonioalfonso.org/en/projects/sonar/)
+
 ## Building the site
 
 A bilingual static portfolio for experimental economics and data science. Python 3.12 reads the catalogues in `data/`, validates their relationships and builds a static site. The core pages work without JavaScript. Interactive experiments run locally in the browser.
@@ -25,7 +41,7 @@ python tests/check_static.py
 python tools/check_browser.py --firefox
 ```
 
-GitHub Actions checks the build before deploying to Pages. An explicit file inventory and SHA-256 manifest keep source files out of the deployment and verify the published bytes.
+GitHub Actions checks the build before deploying to Pages. Mobile Lighthouse checks on both homepages enforce budgets of 2.5 seconds for LCP, 0.1 for CLS and 425,000 transferred bytes. An explicit file inventory and SHA-256 manifest keep source files out of the deployment and verify the published bytes.
 
 ## Créditos / Credits
 

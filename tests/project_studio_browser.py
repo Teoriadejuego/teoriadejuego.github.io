@@ -41,7 +41,8 @@ with sync_playwright() as pw:
         for url in entries+[start+'arco/']:
             page.goto(url)
             fit()
-            assert page.locator('.case-actions a').count()>0
+            assert page.locator('.case-actions a[href$=".mp4"]').count()==1
+            assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('.mp4'))")
             assert page.locator('.case-actions').bounding_box()['y']>page.locator('.try-result').bounding_box()['y']
             buttons=page.locator('.try-choices button')
             assert buttons.count()>=2,url

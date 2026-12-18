@@ -7,8 +7,13 @@ from threading import Thread
 import argparse
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # Test pages can make many simultaneous image requests on loopback.
+    request_queue_size = 128
+
+
 class Handler(SimpleHTTPRequestHandler):
-    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.webp': 'image/webp',
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.avif': 'image/avif', '.webp': 'image/webp',
                       '.js': 'text/javascript', '.css': 'text/css', '.bib': 'text/plain'}
 
     def log_message(self, format, *args):
@@ -18,7 +23,7 @@ class Handler(SimpleHTTPRequestHandler):
 @contextmanager
 def preview(directory, port=0):
     directory = Path(directory).resolve()
-    server = ThreadingHTTPServer(('127.0.0.1', port), partial(Handler, directory=str(directory)))
+    server = PreviewServer(('127.0.0.1', port), partial(Handler, directory=str(directory)))
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -34,7 +39,7 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=8078)
     parser.add_argument('--directory', type=Path, default=Path(__file__).resolve().parents[1] / 'public')
     args = parser.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), partial(Handler, directory=str(args.directory.resolve())))
+    server = PreviewServer(('127.0.0.1', args.port), partial(Handler, directory=str(args.directory.resolve())))
     print('Preview: http://127.0.0.1:' + str(server.server_port), flush=True)
     try:
         server.serve_forever()

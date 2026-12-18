@@ -5,7 +5,7 @@
  <p class="lead">${intro}</p>
  <div class="actions">${cv}${contact}</div>
  </div>
- <figure class="atlas"><div class="sculpture"><canvas aria-hidden="true" hidden data-still="${still}"></canvas><noscript><img alt="${alternative}" src="${fallback}" width="840" height="700" srcset="${small} 400w, ${large} 840w" sizes="(max-width:760px) 90vw, 46vw"></noscript></div>
+ <figure class="atlas"><div class="sculpture"><canvas aria-hidden="true" hidden data-still="${still}"></canvas><noscript><picture><source type="image/avif" srcset="$avif_small 400w, $avif_large 840w" sizes="(max-width:760px) 90vw, 46vw"><img alt="${alternative}" src="${fallback}" width="840" height="700" srcset="${small} 400w, ${large} 840w" sizes="(max-width:760px) 90vw, 46vw"></picture></noscript></div>
  <figcaption><button type="button" hidden class="playback" aria-label="${pause}"></button>
  <div class="topics" aria-live="polite">${topics}</div>
  <div class="turns" hidden><button type="button" data-step="-1" aria-label="${previous}"></button><button type="button" data-step="1" aria-label="${next}"></button></div>

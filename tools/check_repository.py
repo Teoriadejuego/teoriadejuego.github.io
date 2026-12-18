@@ -11,6 +11,30 @@ PUBLIC.update('assets/'+name for name in ASSETS)
 PUBLIC.update('data/'+name for name in ('opening.html','portfolio.json','site.json','projects.json',
               'datasets.json','publications.json','resources.json','software.json','working-papers.json'))
 
+PUBLIC.update(('screens/home.webp','screens/sonar.webp','data/labels.json'))
+PUBLIC.update('data/templates/'+name+'.html' for name in (
+    'accessibility',
+    'article',
+    'contact',
+    'dataset_details',
+    'home',
+    'home_film',
+    'lab_page',
+    'legacy_redirects',
+    'not_found',
+    'privacy',
+    'profile',
+    'project_sheet',
+    'projects_page',
+    'publication_page',
+    'resource_cards',
+    'shell',
+    'teaching',
+    'teaching_2',
+    'work_card',
+    'working_paper',
+))
+
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT)
 
@@ -24,7 +48,7 @@ def inspect(files,reader):
         p=Path(name)
         if name not in PUBLIC and not (len(p.parts)==2 and p.parts[0] in ('tools','tests') and p.suffix=='.py'):
             sys.exit('File outside public inventory. Check the index locally.')
-        if p.suffix not in ('.webp','.jpg','.woff2','.mp4','.pdf'):
+        if p.suffix not in ('.avif','.webp','.jpg','.woff2','.mp4','.pdf'):
             reader.stdin.write((':'+name+'\n').encode())
             reader.stdin.flush()
             _,kind,size=reader.stdout.readline().split()

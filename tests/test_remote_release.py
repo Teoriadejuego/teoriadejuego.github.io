@@ -29,7 +29,7 @@ class RemoteReleaseTests(unittest.TestCase):
         raw = served if isinstance(served, bytes) else json.dumps(served).encode('utf8')
         types = {'.pdf': 'application/pdf', '.mp4': 'video/mp4', '.woff2': 'font/woff2',
                  '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
-                 '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml'}
+                 '.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml'}
         self.requests = []
 
         def fetch(url):

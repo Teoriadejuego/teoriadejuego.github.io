@@ -8,16 +8,16 @@
     "en": "I design experiments and analyse data to help product teams and technology consultancies decide what to roll out."
   },
   "city": {
-    "es": "Sevilla · Interés en puestos en remoto",
-    "en": "Seville, Spain · Interested in remote roles"
+    "es": "Sevilla · Disponible para trabajar en remoto · Incorporación y viajes a convenir",
+    "en": "Seville, Spain · Open to remote work · Start date and travel by agreement"
   },
   "contact": {
     "es": "Contactar",
     "en": "Get in touch"
   },
   "offer": {
-    "es": "Busco incorporarme a un equipo de ciencia de datos o consultoría tecnológica. Quiero aplicar lo que he aprendido en el laboratorio a decisiones de producto, desde elegir la métrica hasta interpretar el resultado de una prueba A/B.",
-    "en": "I’m looking for a role in data science or technology consulting. I want to bring experimental economics to product decisions, from choosing a metric to interpreting an A/B test."
+    "es": "Busco un puesto en ciencia de datos, experimentación o consultoría tecnológica. También acepto proyectos puntuales de diseño experimental y análisis de datos.",
+    "en": "I’m looking for a role in data science, experimentation or technology consulting. I also take on short projects in experimental design and data analysis."
   },
   "cv": {
     "es": "Descargar CV profesional",
@@ -135,5 +135,166 @@
     "python/": "2026-12-19",
     "r/": "2026-12-19",
     "teaching/": "2026-12-19"
-  }
+  },
+  "cases": {
+    "sonar": {
+      "type": {
+        "es": "Experimento",
+        "en": "Experiment"
+      },
+      "status": {
+        "es": "Protocolo y demo",
+        "en": "Protocol and demo"
+      },
+      "year": 2026,
+      "tools": "Python · FastAPI · React"
+    },
+    "arco": {
+      "type": {
+        "es": "Software",
+        "en": "Software"
+      },
+      "status": {
+        "es": "En evaluación",
+        "en": "Under evaluation"
+      },
+      "year": 2026,
+      "tools": "JavaScript"
+    },
+    "pbis": {
+      "type": {
+        "es": "Software",
+        "en": "Software"
+      },
+      "status": {
+        "es": "Prototipo",
+        "en": "Prototype"
+      },
+      "year": 2026,
+      "tools": "HTML · JavaScript"
+    },
+    "rihm": {
+      "type": {
+        "es": "Panel docente",
+        "en": "Teaching dashboard"
+      },
+      "status": {
+        "es": "Demo disponible",
+        "en": "Demo available"
+      },
+      "year": 2026,
+      "tools": "R · Shiny · Quarto · JavaScript"
+    },
+    "collective-action": {
+      "type": {
+        "es": "Estudio",
+        "en": "Study"
+      },
+      "status": {
+        "es": "Publicado",
+        "en": "Published"
+      },
+      "year": 2026,
+      "tools": "HTML · JavaScript"
+    },
+    "teenslab": {
+      "type": {
+        "es": "Datos",
+        "en": "Dataset"
+      },
+      "status": {
+        "es": "Publicados",
+        "en": "Published"
+      },
+      "year": 2025,
+      "tools": "HTML · JavaScript"
+    },
+    "networks": {
+      "type": {
+        "es": "Estudio",
+        "en": "Study"
+      },
+      "status": {
+        "es": "Publicado",
+        "en": "Published"
+      },
+      "year": 2023,
+      "tools": "HTML · JavaScript"
+    },
+    "gala": {
+      "type": {
+        "es": "Experimento",
+        "en": "Experiment"
+      },
+      "status": {
+        "es": "Finalizado",
+        "en": "Completed"
+      },
+      "year": 2024,
+      "tools": "HTML · JavaScript"
+    },
+    "aero-risk": {
+      "type": {
+        "es": "Actividad",
+        "en": "Exercise"
+      },
+      "status": {
+        "es": "Disponible",
+        "en": "Available"
+      },
+      "year": 2026,
+      "tools": "Python · Jupyter"
+    },
+    "kiki-bouba": {
+      "type": {
+        "es": "Actividad",
+        "en": "Exercise"
+      },
+      "status": {
+        "es": "Disponible",
+        "en": "Available"
+      },
+      "year": 2026,
+      "tools": "Python"
+    },
+    "open-data": {
+      "type": {
+        "es": "Actividad",
+        "en": "Exercise"
+      },
+      "status": {
+        "es": "Disponible",
+        "en": "Available"
+      },
+      "year": 2026,
+      "tools": "Python · Jupyter · Streamlit"
+    },
+    "antes-de-contar": {
+      "type": {
+        "es": "Juego",
+        "en": "Game"
+      },
+      "status": {
+        "es": "Disponible",
+        "en": "Available"
+      },
+      "year": 2026,
+      "tools": "HTML · JavaScript"
+    }
+  },
+  "notes": [
+    {
+      "id": "callbacks",
+      "paper": "volunteering",
+      "date": "2026-12-19",
+      "title": {
+        "es": "¿Un 40 % más de llamadas o 18 más por cada mil?",
+        "en": "40% more callbacks or 18 more per thousand?"
+      },
+      "text": {
+        "es": "Enviamos 2.000 candidaturas. De las mil que mencionaban voluntariado, 63 recibieron una llamada. De las otras mil, 45. La diferencia es de 1,8 puntos porcentuales. Si dividimos esas 18 llamadas adicionales entre las 45 del grupo de referencia, obtenemos un 40 % de aumento relativo. Para planificar cuántas entrevistas podría gestionar un equipo, empezaría por la diferencia absoluta y comprobaría si la tasa de partida se parece a la del estudio.",
+        "en": "We sent 2,000 applications. Of the thousand mentioning voluntary work, 63 received a callback. Of the other thousand, 45 did. That is a difference of 1.8 percentage points. Divide the 18 extra calls by the 45 in the comparison group and the relative increase is 40%. To estimate interview workload, I would start with the absolute difference and check whether the team’s own baseline is similar to the one in the study."
+      }
+    }
+  ]
 }

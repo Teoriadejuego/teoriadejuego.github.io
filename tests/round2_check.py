@@ -79,7 +79,7 @@ with sync_playwright() as p:
  page.goto(BASE+'profile/',wait_until='networkidle')
  assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
  page.goto(BASE+'for-teams/',wait_until='networkidle')
- assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Investigación','Docencia','Perfil','Lab','Contacto','LinkedIn']
+ assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Investigación','Docencia','Perfil','Contacto','LinkedIn']
  assert page.url==BASE+'profile/'
  assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
  assert page.locator('.fit-grid h3').count()==3 and page.locator('.fit-grid h2').count()==0
@@ -146,7 +146,7 @@ with sync_playwright() as p:
    axe_results.append({'route':route,'violations':results['violations']})
    assert not results['violations'],(route,results['violations'])
  assert not errors,errors
- assert sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())<2_550_000
+ assert sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())<3_950_000
  browser.close()
  (ROOT/'qa/round2-results.json').write_text(json.dumps({'extra_viewports':[320,810],'clipboard':'success and rejection tested with stub','near_zero_intervals':True,'language_state':True,'individual_bibtex':12,'axe':axe_results,'errors':errors},ensure_ascii=False,indent=2),encoding='utf8')
  print('Round 2 checks passed: locale state, 12 citations, clipboard stub, near-zero bounds, print, no-JS, 320/810px, asset budget and optional axe.')

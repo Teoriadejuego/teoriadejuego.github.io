@@ -8,6 +8,7 @@
 *.txt text eol=lf
 *.svg text eol=lf
 *.webp binary
+*.avif binary
 *.jpg binary
 *.pdf binary
 *.mp4 binary

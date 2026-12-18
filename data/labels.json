@@ -1,0 +1,1086 @@
+{
+  "case_page_article_doi": {
+    "es": "Artículo · DOI",
+    "en": "Article · DOI"
+  },
+  "case_page_class_screenshot": {
+    "es": "Captura del aula",
+    "en": "Class screenshot"
+  },
+  "case_page_code_on_github": {
+    "es": "Código en GitHub",
+    "en": "Code on GitHub"
+  },
+  "case_page_full_demo": {
+    "es": "Demo completa",
+    "en": "Full demo"
+  },
+  "case_page_full_pbis_demo": {
+    "es": "Demo completa de PBIS",
+    "en": "Full PBIS demo"
+  },
+  "case_page_institutional_record": {
+    "es": "Ficha institucional",
+    "en": "Institutional record"
+  },
+  "case_page_methods_and_tools": {
+    "es": "Método y herramientas",
+    "en": "Methods and tools"
+  },
+  "case_page_output_and_scope": {
+    "es": "Resultado y alcance",
+    "en": "Output and scope"
+  },
+  "case_page_paper_details": {
+    "es": "Ficha del artículo",
+    "en": "Paper details"
+  },
+  "case_page_practical_use": {
+    "es": "Aplicación práctica",
+    "en": "Practical use"
+  },
+  "case_page_question": {
+    "es": "Pregunta",
+    "en": "Question"
+  },
+  "case_page_student_dashboard": {
+    "es": "Panel del alumnado",
+    "en": "Student dashboard"
+  },
+  "case_page_study_data": {
+    "es": "Datos del estudio",
+    "en": "Study data"
+  },
+  "case_page_study_findings": {
+    "es": "Resultado del estudio",
+    "en": "Study findings"
+  },
+  "compact_project_compare_a_class_s_allocation_decisions": {
+    "es": "Compara las decisiones de reparto de una clase con una referencia internacional.",
+    "en": "Compare a class’s allocation decisions with an international benchmark."
+  },
+  "compact_project_explore_classroom_relationships_with_simulated_data": {
+    "es": "Explora las relaciones de un aula con datos simulados de 1.512 estudiantes.",
+    "en": "Explore classroom relationships with simulated data for 1,512 pupils."
+  },
+  "contact_copy_email": {
+    "es": "Copiar correo",
+    "en": "Copy email"
+  },
+  "contact_professional_20enquiry": {
+    "es": "Consulta%20profesional",
+    "en": "Professional%20enquiry"
+  },
+  "contact_profile_and_cv": {
+    "es": "Perfil y CV",
+    "en": "Profile and CV"
+  },
+  "dataset_details_data_creators": {
+    "es": "Autoría de los datos",
+    "en": "Data creators"
+  },
+  "dataset_details_dataset_details": {
+    "es": "Ficha de datos",
+    "en": "Dataset details"
+  },
+  "dataset_link_data": {
+    "es": "Datos",
+    "en": "Data"
+  },
+  "featured_paper_cooperation_across_34_countries": {
+    "es": "Cooperación en 34 países",
+    "en": "Cooperation across 34 countries"
+  },
+  "featured_paper_how_teenagers_make_decisions": {
+    "es": "Cómo deciden los adolescentes",
+    "en": "How teenagers make decisions"
+  },
+  "featured_paper_measuring_honesty_with_a_die": {
+    "es": "Un dado para medir la honestidad",
+    "en": "Measuring honesty with a die"
+  },
+  "featured_paper_the_influence_of_a_mutual_friend": {
+    "es": "La influencia de un amigo en común",
+    "en": "The influence of a mutual friend"
+  },
+  "home_all_projects": {
+    "es": "Todos los proyectos",
+    "en": "All projects"
+  },
+  "home_antonio_alfonso_data_science_and_experimental": {
+    "es": "Antonio Alfonso | Ciencia de datos y economía experimental · Sevilla",
+    "en": "Antonio Alfonso | Data science and experimental economics · Seville"
+  },
+  "home_antonio_alfonso_experimental_economist_at_the": {
+    "es": "Antonio Alfonso, economista experimental y profesor de la Universidad de Sevilla. Investigación sobre decisiones, análisis de redes y proyectos de datos en R y Python.",
+    "en": "Antonio Alfonso, experimental economist at the University of Seville. Research on decision-making, network analysis and data projects in R and Python."
+  },
+  "home_applied_projects": {
+    "es": "Proyectos aplicados",
+    "en": "Applied projects"
+  },
+  "home_cooperation": {
+    "es": "Cooperación",
+    "en": "Cooperation"
+  },
+  "home_experimental_economist_phd": {
+    "es": "Economista experimental, PhD",
+    "en": "Experimental economist, PhD"
+  },
+  "home_film_play_animation": {
+    "es": "Reproducir animación",
+    "en": "Play animation"
+  },
+  "home_how_do_you_decide": {
+    "es": "¿Y tú cómo decides?",
+    "en": "How do you decide?"
+  },
+  "home_illustrative_network_of_connected_decisions": {
+    "es": "Red ilustrativa de decisiones conectadas",
+    "en": "Illustrative network of connected decisions"
+  },
+  "home_launch_a_paper_plane_negotiate_a": {
+    "es": "Lanza un avión de papel, negocia un reparto y elige cuánto esperar. Siete retos breves dibujan tu perfil de decisiones.",
+    "en": "Launch a paper plane, negotiate a split and choose how long to wait. Seven short challenges reveal your decision profile."
+  },
+  "home_network_analysis": {
+    "es": "Análisis de redes",
+    "en": "Network analysis"
+  },
+  "home_next_topic": {
+    "es": "Tema siguiente",
+    "en": "Next topic"
+  },
+  "home_papers_two_in_pnas_research_across": {
+    "es": "artículos, dos en PNAS · Estudios en 34 países · Acreditación ANECA a Profesor Titular de Universidad (2026)",
+    "en": "papers, two in PNAS · Research across 34 countries · Accredited for associate professor posts in Spain (2026)"
+  },
+  "home_pause_animation": {
+    "es": "Pausar animación",
+    "en": "Pause animation"
+  },
+  "home_play_in_the_lab": {
+    "es": "Jugar en el Lab",
+    "en": "Play in the Lab"
+  },
+  "home_preferences": {
+    "es": "Preferencias",
+    "en": "Preferences"
+  },
+  "home_previous_topic": {
+    "es": "Tema anterior",
+    "en": "Previous topic"
+  },
+  "home_publications_and_data": {
+    "es": "Publicaciones y datos",
+    "en": "Publications and data"
+  },
+  "home_published_research": {
+    "es": "Investigación publicada",
+    "en": "Published research"
+  },
+  "home_university_of_seville": {
+    "es": "Universidad de Sevilla",
+    "en": "University of Seville"
+  },
+  "information_pages_checks_and_limitations": {
+    "es": "Pruebas y límites",
+    "en": "Checks and limitations"
+  },
+  "information_pages_choose_the_same_exercise_in_either": {
+    "es": "Elige el mismo ejercicio en cualquiera de los dos lenguajes. Trabajarás con tablas agregadas y podrás descargar los valores de cada ejemplo.",
+    "en": "Choose the same exercise in either language. Each example uses a downloadable table of aggregate values."
+  },
+  "information_pages_courses_and_materials": {
+    "es": "Asignaturas y materiales",
+    "en": "Courses and materials"
+  },
+  "information_pages_explore_experimental_results_in_r_or": {
+    "es": "Analiza resultados de experimentos en R o Python. Puedes editar el código, ejecutarlo y ver el gráfico sin instalar programas.",
+    "en": "Explore experimental results in R or Python. Edit the code, run it and see the plot without installing software."
+  },
+  "information_pages_explore_the_lab": {
+    "es": "Explorar el Lab",
+    "en": "Explore the lab"
+  },
+  "information_pages_five_exercises_with_published_data": {
+    "es": "Cinco ejercicios con datos publicados",
+    "en": "Five exercises with published data"
+  },
+  "information_pages_i_teach_statistics_at_the_university": {
+    "es": "Imparto Estadística en la Universidad de Sevilla. Estos recursos también se pueden usar en Teoría de Juegos, Métodos de Investigación y Programación para el Análisis de Datos.",
+    "en": "I teach statistics at the University of Seville. These resources also support courses in game theory, research methods and programming for data analysis."
+  },
+  "information_pages_i_use_playwright_and_axe_to": {
+    "es": "Utilizo Playwright y axe para revisar la navegación, el contraste y los nombres accesibles. Estas pruebas no certifican la conformidad completa. Los retos y la ejecución de código requieren JavaScript. Los tres CV incluyen etiquetas de lectura. Los documentos externos pueden presentar barreras.",
+    "en": "I use Playwright and axe to check navigation, contrast and accessible names. These checks do not certify full compliance. Challenges and code execution require JavaScript. All three CVs are tagged for reading. External documents may present barriers."
+  },
+  "information_pages_learn_with_python": {
+    "es": "Aprender con Python",
+    "en": "Learn with Python"
+  },
+  "information_pages_learn_with_r": {
+    "es": "Aprender con R",
+    "en": "Learn with R"
+  },
+  "information_pages_questionnaires_and_teaching_materials": {
+    "es": "Cuestionarios y materiales docentes",
+    "en": "Questionnaires and teaching materials"
+  },
+  "information_pages_reading_and_motion": {
+    "es": "Lectura y movimiento",
+    "en": "Reading and motion"
+  },
+  "information_pages_report_a_barrier_or_request_another": {
+    "es": "Comunicar una barrera o pedir otro formato",
+    "en": "Report a barrier or request another format"
+  },
+  "information_pages_use_tab_to_move_through_controls": {
+    "es": "Usa Tab para avanzar por los controles y Escape para cerrar el menú. Puedes pausar las animaciones o reducir el movimiento en el sistema. Las tablas acompañan a los gráficos del Lab.",
+    "en": "Use Tab to move through controls and Escape to close the menu. Pause animations or enable reduced motion on your device. Tables accompany the lab charts."
+  },
+  "information_pages_you_can_navigate_the_site_by": {
+    "es": "La web se puede recorrer con teclado y las páginas de contenido se pueden leer sin JavaScript.",
+    "en": "You can navigate the site by keyboard and read the core pages without JavaScript."
+  },
+  "lab_page_0_06_to_5_94_points": {
+    "es": "0,06 a 5,94 puntos",
+    "en": "0.06 to 5.94 points"
+  },
+  "lab_page_antonio_alfonso_s_lab_experiments_and": {
+    "es": "Laboratorio de Antonio Alfonso | Experimentos y recursos abiertos",
+    "en": "Antonio Alfonso’s lab | Experiments and open resources"
+  },
+  "lab_page_approximate_95_interval": {
+    "es": "Intervalo aproximado del 95%",
+    "en": "Approximate 95% interval"
+  },
+  "lab_page_assumptions_and_calculation": {
+    "es": "Supuestos y cálculo",
+    "en": "Assumptions and calculation"
+  },
+  "lab_page_between_group_difference_points": {
+    "es": "Diferencia entre grupos (puntos)",
+    "en": "Between-group difference (points)"
+  },
+  "lab_page_ci_1_96_se": {
+    "es": "IC ≈ Δ ± 1,96 × SE.",
+    "en": "CI ≈ Δ ± 1.96 × SE."
+  },
+  "lab_page_demonstration": {
+    "es": "Demostración",
+    "en": "Demonstration"
+  },
+  "lab_page_download_pdf_loyola": {
+    "es": "Descargar PDF · Loyola",
+    "en": "Download PDF · Loyola"
+  },
+  "lab_page_enable_javascript_to_use_the_controls": {
+    "es": "Activa JavaScript para utilizar los controles. El material descargable sigue disponible debajo.",
+    "en": "Enable JavaScript to use the controls. Downloadable materials remain available below."
+  },
+  "lab_page_estimate_and_approximate_interval": {
+    "es": "Estimación e intervalo aproximado",
+    "en": "Estimate and approximate interval"
+  },
+  "lab_page_experimentation_lab": {
+    "es": "Lab de experimentación",
+    "en": "Experimentation lab"
+  },
+  "lab_page_game_instructions": {
+    "es": "Instrucciones de juegos",
+    "en": "Game instructions"
+  },
+  "lab_page_how_precise_is_the_estimate": {
+    "es": "¿Qué precisión tiene la estimación?",
+    "en": "How precise is the estimate?"
+  },
+  "lab_page_illustrative_example_with_synthetic_values_it": {
+    "es": "Ejemplo ilustrativo con valores sintéticos. No analiza datos reales ni calcula la potencia de un experimento.",
+    "en": "Illustrative example with synthetic values. It does not analyse real data or calculate experimental power."
+  },
+  "lab_page_in_spanish": {
+    "es": "en inglés",
+    "en": "in Spanish"
+  },
+  "lab_page_increase_the_group_size_from_200": {
+    "es": "Sube de 200 a 800 estudiantes por grupo sin tocar los otros controles. El intervalo se estrecha a la mitad, aunque la diferencia entre las medias siga siendo la misma.",
+    "en": "Increase the group size from 200 to 800 students. With the other settings unchanged, the interval becomes half as wide even though the difference in means stays the same."
+  },
+  "lab_page_institutional_materials": {
+    "es": "Materiales institucionales",
+    "en": "Institutional materials"
+  },
+  "lab_page_interactive_statistical_uncertainty_demonstration_python_notebooks": {
+    "es": "Demostración interactiva de incertidumbre estadística, cuadernos Python y materiales institucionales abiertos de economía experimental.",
+    "en": "Interactive statistical-uncertainty demonstration, Python notebooks and open institutional materials in experimental economics."
+  },
+  "lab_page_it_summarises_how_much_observations_within": {
+    "es": "Resume cuánto varían las observaciones dentro de cada grupo respecto a su media, en puntos. Una SD mayor representa más dispersión; aquí se supone igual en ambos grupos.",
+    "en": "It summarises how much observations within each group vary around their mean, in points. A larger SD means more dispersion; this example assumes the same SD in both groups."
+  },
+  "lab_page_lab_sections": {
+    "es": "Secciones del laboratorio",
+    "en": "Lab sections"
+  },
+  "lab_page_learn_with_open_code_and_materials": {
+    "es": "Aprender con código y materiales abiertos.",
+    "en": "Learn with open code and materials."
+  },
+  "lab_page_materials_in_the_institutional_repository": {
+    "es": "Materiales en el repositorio institucional.",
+    "en": "Materials in the institutional repository."
+  },
+  "lab_page_observations_per_group": {
+    "es": "Observaciones por grupo",
+    "en": "Observations per group"
+  },
+  "lab_page_observed_difference_points": {
+    "es": "Diferencia observada (puntos)",
+    "en": "Observed difference (points)"
+  },
+  "lab_page_open_code": {
+    "es": "Código abierto",
+    "en": "Open code"
+  },
+  "lab_page_play_the_seven_decisions_challenge": {
+    "es": "Jugar al reto de las siete decisiones",
+    "en": "Play the seven decisions challenge"
+  },
+  "lab_page_point_observed_difference_line_approximate_95": {
+    "es": "Punto: diferencia observada. Segmento: intervalo aproximado del 95%. La escala se adapta; cerca de cero se muestran más decimales.",
+    "en": "Point: observed difference. Line: approximate 95% interval. The scale adapts; more decimal places are shown near zero."
+  },
+  "lab_page_r_and_python": {
+    "es": "R y Python",
+    "en": "R and Python"
+  },
+  "lab_page_reset_example": {
+    "es": "Restablecer ejemplo",
+    "en": "Reset example"
+  },
+  "lab_page_returns_to_200_observations_per_group": {
+    "es": "Vuelve a 200 observaciones por grupo, diferencia de 3 puntos y desviación estándar de 15 puntos.",
+    "en": "Returns to 200 observations per group, a difference of 3 points and a standard deviation of 15 points."
+  },
+  "lab_page_select_one_of_the_three_headings": {
+    "es": "Selecciona uno de los tres títulos desplegables. Cada ficha incluye el enlace al repositorio.",
+    "en": "Select one of the three headings below to find the repository links."
+  },
+  "lab_page_skills_questionnaires_and_documentation": {
+    "es": "Cuestionarios y documentación de competencias",
+    "en": "Skills questionnaires and documentation"
+  },
+  "lab_page_standard_deviation": {
+    "es": "Desviación estándar",
+    "en": "Standard deviation"
+  },
+  "lab_page_tasks_questionnaires_and_instructions_with_authorship": {
+    "es": "Tareas, cuestionarios e instrucciones con autoría y procedencia en las fichas de Loyola. Son recursos docentes o de investigación, no pruebas comerciales de selección.",
+    "en": "Tasks, questionnaires and instructions with authorship and provenance in Loyola records. These are teaching or research resources, not commercial recruitment tests."
+  },
+  "lab_page_teaching_materials": {
+    "es": "Materiales de docencia",
+    "en": "Teaching materials"
+  },
+  "lab_page_the_95_describes_the_procedure_s": {
+    "es": "El 95% describe la cobertura del procedimiento: al repetir el muestreo bajo estos supuestos, aproximadamente 95 de cada 100 intervalos contendrían la diferencia poblacional. No es una probabilidad asignada al parámetro dentro de este intervalo concreto.",
+    "en": "The 95% describes the procedure’s coverage: under repeated sampling and these assumptions, about 95 in 100 intervals would contain the population difference. It is not a probability assigned to the parameter within this particular interval."
+  },
+  "lab_page_the_example_holds_an_observed_difference": {
+    "es": "El ejemplo mantiene fija una diferencia observada y compara cómo cambia su intervalo al modificar n y SD. No genera muestras, no demuestra causalidad y no incorpora costes, sesgos de selección ni dependencias entre observaciones.",
+    "en": "The example holds an observed difference fixed and compares how its interval changes with n and SD. It does not generate samples, establish causality or account for costs, selection bias or dependencies between observations."
+  },
+  "lab_page_two_groups_sit_the_same_exam": {
+    "es": "Imagina que dos grupos hacen el mismo examen. Uno ha practicado con una herramienta nueva y el otro con el método habitual. Si el primer grupo saca tres puntos más de media, ¿qué precisión tiene esa diferencia?",
+    "en": "Two groups sit the same exam. One practised with a new tool and the other used the usual method. If the first group scores three points higher on average, how precise is that difference?"
+  },
+  "lab_page_two_independent_groups_of_equal_size": {
+    "es": "Dos grupos independientes del mismo tamaño, igual desviación estándar y aproximación normal.",
+    "en": "Two independent groups of equal size, equal standard deviations and a normal approximation."
+  },
+  "lab_page_what_is_standard_deviation": {
+    "es": "¿Qué es la desviación estándar?",
+    "en": "What is standard deviation?"
+  },
+  "lab_page_why_do_800_observations_reduce_uncertainty": {
+    "es": "¿Por qué 800 observaciones reducen la incertidumbre?",
+    "en": "Why do 800 observations reduce uncertainty?"
+  },
+  "lab_page_with_standard_deviation_fixed_quadrupling_n": {
+    "es": "Si mantienes la desviación estándar, cuadruplicar n de 200 a 800 divide el error estándar entre dos: SE depende de 1/√n. La semiamplitud del intervalo también se reduce a la mitad; la diferencia observada no cambia.",
+    "en": "With standard deviation fixed, quadrupling n from 200 to 800 halves the standard error: SE depends on 1/√n. The interval’s half-width also halves; the observed difference stays the same."
+  },
+  "lab_values_measure": {
+    "es": "Medida",
+    "en": "Measure"
+  },
+  "lab_values_synthetic_inputs_and_results_from_the": {
+    "es": "Supuestos sintéticos y resultados del mismo cálculo",
+    "en": "Synthetic inputs and results from the same calculation"
+  },
+  "lab_values_value": {
+    "es": "Valor",
+    "en": "Value"
+  },
+  "lab_values_view_the_example_values": {
+    "es": "Consultar los valores del ejemplo",
+    "en": "View the example values"
+  },
+  "legacy_redirects_english_homepage": {
+    "es": "Publicaciones y datos",
+    "en": "English homepage"
+  },
+  "paper_details_preprint": {
+    "es": "Versión previa",
+    "en": "Preprint"
+  },
+  "privacy_antonio_alfonso_costillo_seville_spain_this": {
+    "es": "Antonio Alfonso Costillo, Sevilla, España. Este sitio personal presenta mi trabajo e investigación para oportunidades de empleo y colaboración. No se contratan ni se pagan servicios en esta web.",
+    "en": "Antonio Alfonso Costillo, Seville, Spain. This personal website presents my work and research for employment and collaboration opportunities. The site does not process orders or payments."
+  },
+  "privacy_content_and_images": {
+    "es": "Contenido e imágenes",
+    "en": "Content and images"
+  },
+  "privacy_external_articles_repositories_and_demonstrations_have": {
+    "es": "Los artículos, repositorios y demostraciones externas tienen sus propias condiciones. El enlace de correo abre tu aplicación de email. No se envía ningún mensaje automáticamente.",
+    "en": "External articles, repositories and demonstrations have their own terms. The email link opens your email application. No message is sent automatically."
+  },
+  "privacy_github_pages_logs_ip_addresses_for": {
+    "es": "GitHub Pages registra la dirección IP por seguridad. Gmail aloja el correo. Las descargas de Docencia desde jsDelivr y r-wasm.org solo se solicitan al ejecutar código. Estos servicios pueden tratar datos fuera del Espacio Económico Europeo, incluidos los Estados Unidos. GitHub y Google describen sus garantías de transferencia, entre ellas las cláusulas contractuales tipo, en los siguientes enlaces.",
+    "en": "GitHub Pages logs IP addresses for security. Gmail hosts email. Downloads from jsDelivr and r-wasm.org are requested only when you run code in Teaching. These services may process data outside the European Economic Area, including in the United States. GitHub and Google describe their transfer safeguards, including standard contractual clauses, at the links below."
+  },
+  "privacy_i_am_responsible_for_enquiries_sent": {
+    "es": "Soy responsable de las consultas recibidas en",
+    "en": "I am responsible for enquiries sent to"
+  },
+  "privacy_i_use_your_address_and_message": {
+    "es": "Utilizo tu dirección y el contenido del mensaje para responder, por mi interés legítimo en atender las consultas profesionales. Solo yo accedo al buzón. No vendo tus datos. Elimino los mensajes a los dos años de recibirlos.",
+    "en": "I use your address and message to reply, based on my legitimate interest in handling professional enquiries. Only I access the inbox. I do not sell your data. I delete messages two years after receiving them."
+  },
+  "privacy_if_your_browser_allows_it_the": {
+    "es": "El Lab de decisiones guarda tus elecciones y los resultados simulados en esta pestaña durante la sesión, si tu navegador lo permite. No se envían al servidor ni se incluyen en el enlace.",
+    "en": "If your browser allows it, the decision lab saves your choices and simulated outcomes in this tab for the session. They are never sent to the server or included in the link."
+  },
+  "privacy_links_and_contact": {
+    "es": "Enlaces y contacto",
+    "en": "Links and contact"
+  },
+  "privacy_no_first_party_tracking": {
+    "es": "Una web sin seguimiento propio",
+    "en": "No first-party tracking"
+  },
+  "privacy_privacy_and_credits": {
+    "es": "Privacidad y créditos.",
+    "en": "Privacy and credits."
+  },
+  "privacy_privacy_and_credits_antonio_alfonso": {
+    "es": "Privacidad y créditos | Antonio Alfonso",
+    "en": "Privacy and credits | Antonio Alfonso"
+  },
+  "privacy_privacy_sources_and_credits_for_antonio": {
+    "es": "Información sobre privacidad, fuentes y créditos de la web profesional de Antonio Alfonso.",
+    "en": "Privacy, sources and credits for Antonio Alfonso’s professional website."
+  },
+  "privacy_publication_filters_and_synthetic_lab_settings": {
+    "es": "Los filtros de publicaciones y los parámetros sintéticos del laboratorio se conservan en la dirección de la página para reproducirlos al abrir o compartir ese enlace.",
+    "en": "Publication filters and synthetic lab settings are kept in the page address so opening or sharing that link reproduces them."
+  },
+  "privacy_scientific_findings_belong_to_their_author": {
+    "es": "Los resultados científicos pertenecen a sus equipos de autoría y se enlazan a sus fuentes. Las miniaturas son ilustraciones temáticas generadas con IA para este portfolio. El retrato parte de una fotografía facilitada por Antonio Alfonso y se ha retocado con IA para ajustar el fondo, la iluminación y la expresión.",
+    "en": "Scientific findings belong to their author teams and are linked to their sources. The thumbnails are thematic illustrations generated with AI for this portfolio. The portrait is based on a photograph supplied by Antonio Alfonso, retouched with AI to adjust the background, lighting and expression."
+  },
+  "privacy_service_providers_and_international_transfers": {
+    "es": "Proveedores y transferencias internacionales",
+    "en": "Service providers and international transfers"
+  },
+  "privacy_site_owner_and_email_enquiries": {
+    "es": "Titular y consultas por correo",
+    "en": "Site owner and email enquiries"
+  },
+  "privacy_teaching_code": {
+    "es": "Código en Docencia",
+    "en": "Teaching code"
+  },
+  "privacy_the_homepage_animations_illustrate_research_themes": {
+    "es": "Las animaciones de portada ilustran temas de investigación. Las redes son simulaciones gráficas.",
+    "en": "The homepage animations illustrate research themes. The networks are graphical simulations."
+  },
+  "privacy_this_website_has_no_analytics_first": {
+    "es": "Esta web no incorpora analítica, cookies propias, formularios ni seguimiento publicitario. La búsqueda y la demostración se ejecutan en tu navegador. GitHub Pages recibe las solicitudes técnicas habituales de navegación.",
+    "en": "This website has no analytics, first-party cookies, forms or advertising tracking. Search and the demonstration run in your browser. GitHub Pages receives normal technical navigation requests."
+  },
+  "privacy_when_you_select_run_the_browser": {
+    "es": "Al pulsar «Ejecutar», el navegador descarga WebR y sus paquetes desde r-wasm.org o Pyodide y sus paquetes desde jsDelivr. Estos servicios reciben las solicitudes de descarga. El editor ejecuta el código en tu dispositivo y no lo sube a un servidor. Usa solo código de confianza y evita incluir información privada.",
+    "en": "When you select “Run”, the browser downloads WebR and its packages from r-wasm.org or Pyodide and its packages from jsDelivr. These services receive the download requests. The editor runs code on your device and does not upload it to a server. Only run code you trust and avoid entering private information."
+  },
+  "privacy_you_may_email_me_to_request": {
+    "es": "Puedes escribirme para solicitar acceso, rectificación, supresión, limitación del tratamiento, oposición o portabilidad cuando proceda. También puedes presentar una reclamación ante la",
+    "en": "You may email me to request access, correction, erasure, restriction or portability, or to object to processing where applicable. You may also lodge a complaint with the"
+  },
+  "profile_academic_credentials": {
+    "es": "Perfil académico",
+    "en": "Academic credentials"
+  },
+  "profile_academic_cv_pdf_in_spanish": {
+    "es": "CV académico (PDF)",
+    "en": "Academic CV (PDF in Spanish)"
+  },
+  "profile_accreditation_for_permanent_associate_professor_posts": {
+    "es": "Acreditación a Profesor Titular de Universidad",
+    "en": "Accreditation for permanent associate professor posts in Spain (Profesor Titular de Universidad)"
+  },
+  "profile_antonio_alfonso_profile_and_cv_consulting": {
+    "es": "Antonio Alfonso | Perfil y CV · Consultoría y datos en Sevilla",
+    "en": "Antonio Alfonso | Profile and CV · Consulting and data science in Seville"
+  },
+  "profile_antonio_alfonso_s_profile_and_academic": {
+    "es": "Perfil y CV de Antonio Alfonso, profesor de la Universidad de Sevilla. Experimentos, ciencia de datos y herramientas para equipos de consultoría tecnológica.",
+    "en": "Antonio Alfonso’s profile and academic CV. Experimental economics at the University of Seville, data science and tools for technology consulting teams."
+  },
+  "profile_as_principal_investigator_on_the_fius": {
+    "es": "Dirijo el proyecto FIUS–Cotec sobre honestidad. Estudio si conocer las respuestas de otros influye en el número que declaramos tras lanzar un dado.",
+    "en": "As principal investigator on the FIUS–Cotec project, I study whether knowing how others behave changes what we report after rolling a die."
+  },
+  "profile_assistant_professor_in_applied_economics_i": {
+    "es": "Profesor Ayudante Doctor en Economía Aplicada I. Imparto Estadística e investigo cómo tomamos decisiones.",
+    "en": "Assistant Professor in Applied Economics I. I teach statistics and study how people make decisions."
+  },
+  "profile_cneai_positively_assessed_my_six_year": {
+    "es": "Sexenio de investigación 2018–2023 reconocido por la CNEAI y convalidado por la Universidad de Sevilla.",
+    "en": "CNEAI positively assessed my six-year research period (sexenio, 2018–2023). The University of Seville confirmed this assessment."
+  },
+  "profile_cum_laude_with_an_international_doctorate": {
+    "es": "cum laude y con mención internacional. Máster en Economía Cuantitativa por la Universidad de Alicante.",
+    "en": "cum laude with an International Doctorate distinction. MSc in Quantitative Economics from the University of Alicante."
+  },
+  "profile_data_science": {
+    "es": "Ciencia de datos",
+    "en": "Data science"
+  },
+  "profile_doctoral_thesis": {
+    "es": "Tesis doctoral",
+    "en": "Doctoral thesis"
+  },
+  "profile_experience": {
+    "es": "Trayectoria",
+    "en": "Experience"
+  },
+  "profile_experimental_design": {
+    "es": "Experimentación",
+    "en": "Experimental design"
+  },
+  "profile_explore_teenslab": {
+    "es": "Explorar TeensLab",
+    "en": "Explore TeensLab"
+  },
+  "profile_get_in_touch": {
+    "es": "Contactar",
+    "en": "Get in touch"
+  },
+  "profile_i_built_a_dashboard_in_r": {
+    "es": "Desarrollé un panel en R y JavaScript para que una clase pueda comparar sus decisiones de reparto con una referencia internacional.",
+    "en": "I built a dashboard in R and JavaScript so students can compare how their class shares resources with an international benchmark."
+  },
+  "profile_i_design_experiments_and_write_code": {
+    "es": "Diseño experimentos y programo en R y Python para medir cómo cambian nuestras decisiones cuando cambia un incentivo o la forma de presentar la información.",
+    "en": "I design experiments and write code in R and Python to measure how people respond to changes in incentives or the way information is presented."
+  },
+  "profile_i_helped_design_and_analyse_a": {
+    "es": "Participé en el diseño y el análisis de un estudio con 5.890 adolescentes de 33 centros para medir preferencias y capacidades cognitivas.",
+    "en": "I helped design and analyse a study of 5,890 teenagers across 33 schools to measure preferences and cognitive abilities."
+  },
+  "profile_i_progressed_from_research_assistant_to": {
+    "es": "De ayudante de investigación a profesor adjunto. Docencia e investigación en economía experimental.",
+    "en": "I progressed from research assistant to a senior teaching and research post (Profesor Adjunto), combining teaching with experimental economics research."
+  },
+  "profile_international_collaboration": {
+    "es": "Colaboración internacional",
+    "en": "International collaboration"
+  },
+  "profile_languages": {
+    "es": "Lenguajes",
+    "en": "Languages"
+  },
+  "profile_methods": {
+    "es": "Métodos",
+    "en": "Methods"
+  },
+  "profile_phd_in_business_administration": {
+    "es": "Doctor en Administración y Dirección de Empresas",
+    "en": "PhD in Business Administration"
+  },
+  "profile_portrait_credits": {
+    "es": "Créditos del retrato",
+    "en": "Portrait credits"
+  },
+  "profile_portrait_of_antonio_alfonso": {
+    "es": "Retrato de Antonio Alfonso",
+    "en": "Portrait of Antonio Alfonso"
+  },
+  "profile_profile_updated": {
+    "es": "Perfil actualizado el ",
+    "en": "Profile updated "
+  },
+  "profile_research_visits_to_the_university_of": {
+    "es": "Estancias de investigación en University of Minnesota Morris (2022) y Ateneo de Manila University (2024). Movilidad docente Erasmus en la UCA de El Salvador (2024).",
+    "en": "Research visits to the University of Minnesota Morris (2022) and Ateneo de Manila University (2024). Erasmus teaching visit to UCA in El Salvador (2024)."
+  },
+  "profile_since_2025": {
+    "es": "Desde 2025",
+    "en": "Since 2025"
+  },
+  "profile_tool_development": {
+    "es": "Desarrollo de herramientas",
+    "en": "Tool development"
+  },
+  "profile_try_sonar": {
+    "es": "Probar SONAR",
+    "en": "Try SONAR"
+  },
+  "profile_view_the_rihm_dashboard": {
+    "es": "Ver el panel RIHM",
+    "en": "View the RIHM dashboard"
+  },
+  "profile_what_i_bring_to_a_team": {
+    "es": "Qué aporto a un equipo",
+    "en": "What I bring to a team"
+  },
+  "project_sheet_about_the_project": {
+    "es": "Más sobre el proyecto",
+    "en": "About the project"
+  },
+  "project_sheet_enable_javascript_to_try_the_example": {
+    "es": "Activa JavaScript para probar el ejemplo. Los materiales originales están disponibles aquí debajo.",
+    "en": "Enable JavaScript to try the example. The original materials are available below."
+  },
+  "project_sheet_example_technology": {
+    "es": "Tecnología del ejemplo",
+    "en": "Example technology"
+  },
+  "project_sheet_further_information": {
+    "es": "Más información",
+    "en": "Further information"
+  },
+  "project_sheet_home": {
+    "es": "Inicio",
+    "en": "Home"
+  },
+  "project_sheet_interactive_example_with_simulated_data": {
+    "es": "Ejemplo interactivo con datos simulados",
+    "en": "Interactive example with simulated data"
+  },
+  "project_sheet_my_contribution": {
+    "es": "Mi aportación",
+    "en": "My contribution"
+  },
+  "project_sheet_no_published_results_yet": {
+    "es": " · Sin resultados publicados",
+    "en": " · No published results yet"
+  },
+  "project_sheet_original_material": {
+    "es": "Material original",
+    "en": "Original material"
+  },
+  "project_sheet_related_project": {
+    "es": "Proyecto relacionado",
+    "en": "Related project"
+  },
+  "project_sheet_tools": {
+    "es": "Herramientas",
+    "en": "Tools"
+  },
+  "project_sheet_watch_example_12_s_video": {
+    "es": "Ver ejemplo (vídeo, 12 s)",
+    "en": "Watch example (12 s video)"
+  },
+  "project_sheet_what_you_will_learn": {
+    "es": "Qué aprenderás",
+    "en": "What you will learn"
+  },
+  "projects_page_all_repositories": {
+    "es": "Todos los repositorios",
+    "en": "All repositories"
+  },
+  "projects_page_antonio_alfonso_projects_software_data_and": {
+    "es": "Proyectos de Antonio Alfonso | Software, datos y experimentos",
+    "en": "Antonio Alfonso projects | Software, data and experiments"
+  },
+  "projects_page_applications": {
+    "es": "Aplicaciones",
+    "en": "Applications"
+  },
+  "projects_page_applied_research": {
+    "es": "Investigación aplicada",
+    "en": "Applied research"
+  },
+  "projects_page_cotec_on_our_study_of_cooperation": {
+    "es": "Cotec explica nuestro estudio sobre cooperación ante el riesgo climático",
+    "en": "Cotec on our study of cooperation under climate risk"
+  },
+  "projects_page_decisions_education_networks_and_teenagers_spanish": {
+    "es": "Decisiones, educación, redes y adolescentes. Ministerio de Ciencia e Innovación, PID2021-126892NB-I00.",
+    "en": "Decisions, education, networks and teenagers. Spanish Ministry of Science and Innovation, PID2021-126892NB-I00."
+  },
+  "projects_page_economic_experiments_outside_the_lab_spanish": {
+    "es": "Experimentos económicos fuera del laboratorio. Ministerio de Ciencia, PGC2018-093506-B-I00.",
+    "en": "Economic experiments outside the lab. Spanish Ministry of Science, PGC2018-093506-B-I00."
+  },
+  "projects_page_environmental_awareness_and_rebound_effects_eu": {
+    "es": "Conciencia ambiental y efecto rebote. EU-LAC-2022-166.",
+    "en": "Environmental awareness and rebound effects. EU-LAC-2022-166."
+  },
+  "projects_page_how_does_context_change_a_decision": {
+    "es": "¿Cómo cambia una decisión cuando cambia el contexto? Explora una red, prueba un experimento o compara dos reglas de votación.",
+    "en": "How does context change a decision? Explore a network, try an experiment or compare two voting rules."
+  },
+  "projects_page_i_have_led_projects_with_fundaci": {
+    "es": "He dirigido proyectos con la Fundación Cotec y colaborado con equipos de economía experimental y educación.",
+    "en": "I have led projects with Fundación Cotec and worked with teams in experimental economics and education."
+  },
+  "projects_page_i_led_a_voting_systems_experiment": {
+    "es": "Dirigí un experimento sobre sistemas de votación con más de 700 participantes en la Gala Cotec.",
+    "en": "I led a voting systems experiment with over 700 participants at the Cotec Gala."
+  },
+  "projects_page_i_led_this_teaching_innovation_project": {
+    "es": "Dirigí este proyecto de innovación docente.",
+    "en": "I led this teaching innovation project."
+  },
+  "projects_page_in_2024_i_taught_a_course": {
+    "es": "En 2024 impartí un curso sobre experimentos y cuasiexperimentos en la Universidad Complutense de Madrid. En la Gala Cotec de ese año, más de 700 asistentes probaron distintas reglas de votación.",
+    "en": "In 2024 I taught a course on experiments and quasi-experiments at Universidad Complutense de Madrid. At that year’s Cotec Gala, over 700 people tried different voting rules."
+  },
+  "projects_page_knowledge_transfer": {
+    "es": "Transferencia",
+    "en": "Knowledge transfer"
+  },
+  "projects_page_knowledge_transfer_and_collaborations": {
+    "es": "Transferencia y colaboraciones",
+    "en": "Knowledge transfer and collaborations"
+  },
+  "projects_page_principal_investigator_for_the_fius_fundaci": {
+    "es": "Investigador responsable del contrato FIUS–Fundación Cotec sobre honestidad y normas sociales.",
+    "en": "Principal investigator for the FIUS–Fundación Cotec contract on honesty and social norms."
+  },
+  "projects_page_science_based_advice_aei_proof_of": {
+    "es": "Asesoramiento científico. Prueba de concepto AEI, PDC2022-133230-I00.",
+    "en": "Science-based advice. AEI proof of concept, PDC2022-133230-I00."
+  },
+  "projects_page_talks_and_outreach": {
+    "es": "Charlas y divulgación",
+    "en": "Talks and outreach"
+  },
+  "projects_page_teaching_resources": {
+    "es": "Recursos docentes",
+    "en": "Teaching resources"
+  },
+  "projects_page_try_examples_of_experimental_economics_network": {
+    "es": "Prueba ejemplos de economía experimental, visualización de redes y análisis de datos con SONAR, PBIS, RIHM y TeensLab.",
+    "en": "Try examples of experimental economics, network visualisation and data analysis with SONAR, PBIS, RIHM and TeensLab."
+  },
+  "publication_page_all": {
+    "es": "Todos",
+    "en": "All"
+  },
+  "publication_page_antonio_alfonso_research_publications_and_data": {
+    "es": "Investigación de Antonio Alfonso | Publicaciones y datos",
+    "en": "Antonio Alfonso | Research publications and data"
+  },
+  "publication_page_articles": {
+    "es": "artículos",
+    "en": "articles"
+  },
+  "publication_page_behaviour": {
+    "es": "Comportamiento",
+    "en": "Behaviour"
+  },
+  "publication_page_bibliography_bibtex": {
+    "es": "Bibliografía · BibTeX",
+    "en": "Bibliography · BibTeX"
+  },
+  "publication_page_clear_filters": {
+    "es": "Limpiar filtros",
+    "en": "Clear filters"
+  },
+  "publication_page_copy_reference": {
+    "es": "Copiar referencia",
+    "en": "Copy reference"
+  },
+  "publication_page_experimental_economics_papers_by_antonio_alfonso": {
+    "es": "Artículos y documentos de trabajo de Antonio Alfonso sobre economía experimental, con enlaces a textos y datos abiertos.",
+    "en": "Experimental economics papers by Antonio Alfonso, with links to publications, working papers and open datasets."
+  },
+  "publication_page_experiments": {
+    "es": "Experimentos",
+    "en": "Experiments"
+  },
+  "publication_page_filter_articles": {
+    "es": "Filtrar artículos",
+    "en": "Filter articles"
+  },
+  "publication_page_filter_by": {
+    "es": "Filtrar por",
+    "en": "Filter by"
+  },
+  "publication_page_from_research_to_practice": {
+    "es": "Del artículo a la práctica",
+    "en": "From research to practice"
+  },
+  "publication_page_i_have_also_published_as_antonio": {
+    "es": "También he publicado como Antonio Alfonso-Costillo, Antonio Alfonso Costillo y A. Alfonso. Las fichas de datos conservan los nombres registrados en cada depósito. El año corresponde al volumen de la revista, no a las cifras del DOI.",
+    "en": "I have also published as Antonio Alfonso-Costillo, Antonio Alfonso Costillo and A. Alfonso. Dataset credits follow the deposit records. Years refer to journal volumes, irrespective of the digits in a DOI."
+  },
+  "publication_page_i_study_how_risk_time_and": {
+    "es": "Estudio cómo influyen el riesgo, el tiempo y las relaciones sociales en nuestras decisiones.",
+    "en": "I study how risk, time and social ties shape our decisions."
+  },
+  "publication_page_networks": {
+    "es": "Redes",
+    "en": "Networks"
+  },
+  "publication_page_no_matches_try_another_term_or": {
+    "es": "No hay resultados. Prueba otro término o elimina los filtros.",
+    "en": "No matches. Try another term or clear the filters."
+  },
+  "publication_page_no_verified_data_deposit_for_this": {
+    "es": "Sin depósito de datos verificado para esta versión.",
+    "en": "No verified data deposit for this version."
+  },
+  "publication_page_on_this_page": {
+    "es": "En esta página",
+    "en": "On this page"
+  },
+  "publication_page_published_articles": {
+    "es": "Artículos publicados",
+    "en": "Published articles"
+  },
+  "publication_page_published_online_in_2025_and_in": {
+    "es": " Publicado en línea en 2025 y en el volumen de 2026.",
+    "en": " Published online in 2025 and in the 2026 volume."
+  },
+  "publication_page_reference": {
+    "es": "Referencia bibliográfica",
+    "en": "Reference"
+  },
+  "publication_page_research_notes": {
+    "es": "Notas de investigación",
+    "en": "Research notes"
+  },
+  "publication_page_research_profiles": {
+    "es": "Perfiles académicos",
+    "en": "Research profiles"
+  },
+  "publication_page_risk_pnas_zenodo": {
+    "es": "Riesgo, PNAS, Zenodo…",
+    "en": "Risk, PNAS, Zenodo…"
+  },
+  "publication_page_search_by_title_author_topic_or": {
+    "es": "Buscar por título, autor, tema o repositorio",
+    "en": "Search by title, author, topic or repository"
+  },
+  "publication_page_the_complete_list_is_available_filters": {
+    "es": "La lista completa está disponible. Los filtros requieren JavaScript.",
+    "en": "The complete list is available. Filters require JavaScript."
+  },
+  "publication_page_view_all": {
+    "es": "Ver todos",
+    "en": "View all"
+  },
+  "publication_page_view_all_authors": {
+    "es": "Ver autoría completa",
+    "en": "View all authors"
+  },
+  "publication_page_with_open_data": {
+    "es": "Con datos",
+    "en": "With open data"
+  },
+  "publication_page_working_papers": {
+    "es": "documentos de trabajo",
+    "en": "working papers"
+  },
+  "publication_page_working_papers_2": {
+    "es": "Documentos de trabajo",
+    "en": "Working papers"
+  },
+  "publication_page_year": {
+    "es": "Año",
+    "en": "Year"
+  },
+  "render_decision_lab_behavioural_economics_antonio_alfonso": {
+    "es": "Lab de decisiones | Economía del comportamiento · Antonio Alfonso",
+    "en": "Decision lab | Behavioural economics · Antonio Alfonso"
+  },
+  "render_seven_behavioural_economics_challenges_that_build": {
+    "es": "Siete retos de economía del comportamiento para dibujar tu perfil de decisiones.",
+    "en": "Seven behavioural economics challenges that build your decision profile."
+  },
+  "research_notes_read_the_study": {
+    "es": "Consultar el estudio",
+    "en": "Read the study"
+  },
+  "shell_accessibility": {
+    "es": "Accesibilidad",
+    "en": "Accessibility"
+  },
+  "shell_assistant_professor_and_researcher": {
+    "es": "Profesor Ayudante Doctor e investigador",
+    "en": "Assistant Professor and researcher"
+  },
+  "shell_contact": {
+    "es": "Contacto",
+    "en": "Contact"
+  },
+  "shell_experimentation_lab": {
+    "es": "Laboratorio de experimentación",
+    "en": "Experimentation lab"
+  },
+  "shell_leer_esta_p_gina_en_espa": {
+    "es": "Read this page in English",
+    "en": "Leer esta página en español"
+  },
+  "shell_main_navigation": {
+    "es": "Navegación principal",
+    "en": "Main navigation"
+  },
+  "shell_menu": {
+    "es": "Menú",
+    "en": "Menu"
+  },
+  "shell_privacy_and_credits": {
+    "es": "Privacidad y créditos",
+    "en": "Privacy and credits"
+  },
+  "shell_profile": {
+    "es": "Perfil",
+    "en": "Profile"
+  },
+  "shell_projects": {
+    "es": "Proyectos",
+    "en": "Projects"
+  },
+  "shell_published_papers": {
+    "es": "Artículos publicados",
+    "en": "Published papers"
+  },
+  "shell_research": {
+    "es": "Investigación",
+    "en": "Research"
+  },
+  "shell_seville_updated": {
+    "es": "Sevilla · Actualizado el ",
+    "en": "Seville · Updated "
+  },
+  "shell_skip_to_content": {
+    "es": "Saltar al contenido",
+    "en": "Skip to content"
+  },
+  "shell_teaching": {
+    "es": "Docencia",
+    "en": "Teaching"
+  },
+  "teaching_pages_a_jupyter_notebook_and_a_streamlit": {
+    "es": "El material incluye un cuaderno Jupyter y una aplicación Streamlit para recorrer las fases de un proyecto de ciencia abierta.",
+    "en": "A Jupyter notebook and a Streamlit app take you through the stages of an open science project."
+  },
+  "teaching_pages_can_the_winner_change_without_anyone": {
+    "es": "¿Puede cambiar el ganador sin que nadie cambie sus preferencias? Compara una elección a una vuelta con una segunda ronda entre los dos candidatos más votados.",
+    "en": "Can the winner change without anyone changing their preferences? Compare a single round with a run-off between the two leading candidates."
+  },
+  "teaching_pages_code_each_choice_by_the_selected": {
+    "es": "Cada respuesta se puede codificar según el contorno elegido. Una sola elección describe esa asociación puntual. Para hablar de un patrón hacen falta más observaciones.",
+    "en": "Code each choice by the selected outline. One choice describes a single association. A pattern requires more observations."
+  },
+  "teaching_pages_compare_the_mean_with_and_without": {
+    "es": "Compara la media con y sin la segunda fila C. La misma respuesta puede corresponder a dos personas distintas. Revisa el identificador antes de eliminar una fila.",
+    "en": "Compare the mean with and without the second C row. Two people can give the same answer. Check the ID before removing a row."
+  },
+  "teaching_pages_full_activity": {
+    "es": "Actividad completa",
+    "en": "Full activity"
+  },
+  "teaching_pages_full_game": {
+    "es": "Juego completo",
+    "en": "Full game"
+  },
+  "teaching_pages_gala_voting_systems": {
+    "es": "GALA · Sistemas de votación",
+    "en": "GALA · Voting systems"
+  },
+  "teaching_pages_github_repository": {
+    "es": "Repositorio en GitHub",
+    "en": "GitHub repository"
+  },
+  "teaching_pages_i_led_the_voting_systems_experiment": {
+    "es": "Dirigí el experimento sobre sistemas de votación con más de 700 participantes en la Gala Cotec de 2024.",
+    "en": "I led the voting systems experiment with over 700 participants at the 2024 Cotec Gala."
+  },
+  "teaching_pages_in_a_single_round_the_candidate": {
+    "es": "En una sola vuelta gana la candidatura con más votos. En la segunda vuelta, los votantes de la tercera opción eligen entre las dos finalistas.",
+    "en": "In a single round, the candidate with the most votes wins. In the run-off, supporters of the third candidate choose between the two finalists."
+  },
+  "teaching_pages_institutional_profile": {
+    "es": "Perfil institucional",
+    "en": "Institutional profile"
+  },
+  "teaching_pages_interactive_activity": {
+    "es": "Actividad interactiva",
+    "en": "Interactive activity"
+  },
+  "teaching_pages_multiply_the_probability_of_a_hit": {
+    "es": "Multiplica la probabilidad de acierto por el premio. Compara los seis resultados y fíjate en qué distancia deja de compensar el riesgo.",
+    "en": "Multiply the probability of a hit by the reward. Compare all six distances and see where extra risk stops paying off."
+  },
+  "teaching_pages_order_the_five_times_the_middle": {
+    "es": "Ordena los cinco tiempos. El valor central es la mediana. Al calcular la media, los 74 minutos de la visita más larga pesan en la suma.",
+    "en": "Order the five times. The middle value is the median. When calculating the mean, the 74-minute visit contributes to the sum."
+  },
+  "teaching_pages_python_notebooks_let_you_study_risk": {
+    "es": "Los cuadernos de Python permiten estudiar decisiones de riesgo con 128 registros sintéticos. Las probabilidades de esta página son ilustrativas.",
+    "en": "Python notebooks let you study risk decisions using 128 synthetic records. The probabilities shown here are illustrative."
+  },
+  "teaching_pages_scope_of_this_example": {
+    "es": "Alcance del ejemplo",
+    "en": "Scope of this example"
+  },
+  "teaching_pages_the_nine_fictional_votes_illustrate_the": {
+    "es": "Los nueve votos son ficticios. Sirven para entender el efecto de la regla electoral y no representan los resultados de la Gala Cotec.",
+    "en": "The nine fictional votes illustrate the effect of the electoral rule. They are separate from the findings of the Cotec Gala."
+  },
+  "teaching_pages_the_original_python_demo_uses_text": {
+    "es": "La demostración original en Python trabaja con respuestas de texto, expresiones regulares y documentación FAIR. Aquí la elección se hace con dos botones.",
+    "en": "The original Python demo uses text responses, regular expressions and FAIR documentation. This example uses two buttons."
+  },
+  "teaching_pages_this_clue_is_inspired_by_the": {
+    "es": "Esta pista está inspirada en el juego de estadística por Sevilla. La actividad completa incluye más decisiones y un cuaderno de la sesión.",
+    "en": "This clue is inspired by the Seville statistics game. The full activity includes further decisions and a session workbook."
+  },
+  "teaching_pages_to_check_record_ids_before_calculating": {
+    "es": "A comprobar la identidad de cada registro antes de calcular indicadores y a documentar cómo se limpian los datos.",
+    "en": "To check record IDs before calculating indicators and document how the data is cleaned."
+  },
+  "teaching_pages_to_define_a_coding_rule_that": {
+    "es": "A definir una regla de clasificación que permita comparar respuestas a la misma pregunta.",
+    "en": "To define a coding rule that lets you compare answers to the same question."
+  },
+  "teaching_pages_to_distinguish_a_successful_throw_s": {
+    "es": "A distinguir entre el premio de un acierto y la ganancia media que cabe esperar tras muchos lanzamientos.",
+    "en": "To distinguish a successful throw’s reward from the average return over many throws."
+  },
+  "teaching_pages_to_spot_how_one_unusually_long": {
+    "es": "A detectar cómo un tiempo excepcionalmente largo cambia la media de un grupo pequeño.",
+    "en": "To spot how one unusually long time changes the mean in a small group."
+  },
+  "teaching_pages_voting_rules": {
+    "es": "Reglas de votación",
+    "en": "Voting rules"
+  },
+  "teaching_pages_what_to_look_for": {
+    "es": "En qué fijarte",
+    "en": "What to look for"
+  },
+  "work_card_article_and_data": {
+    "es": "Artículo y datos",
+    "en": "Article and data"
+  }
+}

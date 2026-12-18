@@ -82,7 +82,7 @@ with sync_playwright() as p:
   }""", BASE+'/assets/'+thumbnail.name)
   assert dimensions == [224, 224], (thumbnail.name, dimensions)
  asset_bytes=sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())
- assert asset_bytes<2_550_000,asset_bytes
+ assert asset_bytes<3_950_000,asset_bytes
  assert not errors,errors
  (ROOT/'qa/round3-results.json').write_text(json.dumps({'asset_bytes':asset_bytes,'lab_url_sanitization':True,'breakpoint_focus':True,'text_200_percent_320px':True,'no_js_navigation':True,'404_local_asset_render':True,'forced_colors_and_reduced_motion':True,'errors':errors},indent=2),encoding='utf8')
  browser.close()

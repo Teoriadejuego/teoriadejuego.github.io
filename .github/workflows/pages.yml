@@ -46,8 +46,31 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: public
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python build.py
+      - name: Check mobile rendering and transfer budgets
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          for lang in es en; do
+            path=""
+            if [ "$lang" = en ]; then path="en/"; fi
+            npx --yes --package=node@24 --package=lighthouse@13.9.0 lighthouse "http://127.0.0.1:8765/$path" --chrome-flags="--headless --disable-gpu" --quiet --only-categories=performance --output=json --output-path="$RUNNER_TEMP/$lang.json"
+            python tools/lighthouse_budget.py "$RUNNER_TEMP/$lang.json"
+          done
   deploy:
-    needs: validate
+    needs: [validate, lighthouse]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10

@@ -1,0 +1,15 @@
+<section class="page-heading catalogue-heading research-heading"><div class="wrap">
+ <h1>${shell_research}</h1>
+ <p class="lead">${i_study_how_risk_time_and}</p>
+ <p class="small">${i_have_also_published_as_antonio}</p>
+ <nav class="subnav" aria-label="${on_this_page}">
+ <a href="#articles">${pubs} ${articles}</a>
+ <a href="#working-papers">${working} ${working_papers}</a>
+ <a href="#notes">${research_notes}</a>
+ <a href="#research-profiles">${research_profiles}</a>
+ ${link_publication_page_bibliography_bibtex}
+ </nav></div></section>
+ <section class="section" id="articles" aria-label="${published_articles}"><div class="wrap"><fieldset class="filters"><legend>${filter_articles}</legend><div><label for="pub-search">${search_by_title_author_topic_or}</label><input id="pub-search" aria-controls="article-results" name="q" type="search" autocomplete="off" placeholder="${risk_pnas_zenodo}"></div><div><label for="pub-topic">${filter_by}</label><select id="pub-topic" aria-controls="article-results" name="topic"><option value="">${view_all}</option>${join}</select></div><div><label for="pub-year">${year}</label><select id="pub-year" aria-controls="article-results" name="year"><option value="">${all}</option>${join_2}</select></div></fieldset><div class="filter-summary"><p class="count" id="pub-count" role="status" aria-live="polite"></p><button type="button" id="pub-reset" class="button outline" hidden>${clear_filters}</button></div><noscript><p class="no-js">${the_complete_list_is_available_filters}</p></noscript><div id="article-results">${join_3}</div><p class="empty" id="pub-empty" hidden>${no_matches_try_another_term_or}</p></div></section><section class="section tint" id="working-papers"><div class="wrap"><h2>${working_papers_2}</h2><div class="research-list">${working_2}</div></div></section>
+ <section class="section" id="notes"><div class="wrap narrow"><h2>${research_notes_2}</h2>${research_notes_3}</div></section>
+ <section id="research-profiles" class="section"><div class="wrap"><h2>${research_profiles_2}</h2>
+ <div class="research-links">${profile_links}</div><h2>${from_research_to_practice}</h2><div class="method-grid">${join_4}</div></div></section>

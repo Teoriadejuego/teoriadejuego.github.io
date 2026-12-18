@@ -18,7 +18,47 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 DEFAULT_SITE_URL = 'https://antonioalfonso.org'
-ASSETS = (
+OPTIONAL_MEDIA = (
+    'atlas-400.avif',
+    'atlas.avif',
+    'demo-aero-risk-en.mp4',
+    'demo-aero-risk-es.mp4',
+    'demo-antes-de-contar-en.mp4',
+    'demo-antes-de-contar-es.mp4',
+    'demo-arco-en.mp4',
+    'demo-arco-es.mp4',
+    'demo-collective-action-en.mp4',
+    'demo-collective-action-es.mp4',
+    'demo-gala-en.mp4',
+    'demo-gala-es.mp4',
+    'demo-kiki-bouba-en.mp4',
+    'demo-kiki-bouba-es.mp4',
+    'demo-networks-en.mp4',
+    'demo-networks-es.mp4',
+    'demo-open-data-en.mp4',
+    'demo-open-data-es.mp4',
+    'demo-pbis-en.mp4',
+    'demo-pbis-es.mp4',
+    'demo-rihm-en.mp4',
+    'demo-rihm-es.mp4',
+    'demo-teenslab-en.mp4',
+    'demo-teenslab-es.mp4',
+    'honesty-400.avif',
+    'honesty.avif',
+    'pbis-400.avif',
+    'pbis.avif',
+    'portrait-400.avif',
+    'portrait-800.avif',
+    'private-solutions-400.avif',
+    'private-solutions.avif',
+    'rihm-400.avif',
+    'rihm.avif',
+    'teenslab-400.avif',
+    'teenslab.avif',
+    'triadic-400.avif',
+    'triadic.avif',
+)
+ASSETS = OPTIONAL_MEDIA + (
     "sonar-es.mp4", "sonar-en.mp4",
     'atlas-400.webp',
     'honesty-400.webp',
@@ -111,8 +151,8 @@ RESOURCE_SLUGS = {
     'escaperoom': 'antes-de-contar',
 }
 MAIN_ROUTES += tuple('projects/' + slug + '/' for slug in (*RESOURCE_SLUGS.values(), 'gala'))
-MAX_PUBLIC_BYTES = 3_100_000
-MAX_ASSET_BYTES = 2_550_000
+MAX_PUBLIC_BYTES = 4_550_000
+MAX_ASSET_BYTES = 3_950_000
 SECRET = re.compile(r'github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|[A-Za-z]:[\\/]+Users[\\/]+', re.I)
 
 
@@ -201,9 +241,13 @@ def inspect_tree(output, content, include_manifest=True):
         raise ReleaseError('ARTIFACT_MISSING: expected public files are missing')
     if files['.nojekyll'] != b'':
         raise ReleaseError('ARTIFACT_CONTROL: deployment sentinel must be empty')
+    # Bound optional video and alternative encodings separately from the original site.
+    optional = sum(len(files['assets/' + name]) for name in OPTIONAL_MEDIA)
+    if optional > 1_400_000 or sum(map(len, files.values())) - optional > 3_150_000:
+        raise ReleaseError('BUDGET_PUBLIC: check core and optional media separately')
     if sum(map(len, files.values())) > MAX_PUBLIC_BYTES:
         raise ReleaseError('BUDGET_PUBLIC: public artifact exceeds its reviewed byte budget')
-    if sum(len(data) for name, data in files.items() if name.startswith('assets/')) > MAX_ASSET_BYTES:
+    if sum(len(data) for name, data in files.items() if name.startswith('assets/')) > min(MAX_ASSET_BYTES,2_550_000 + optional):
         raise ReleaseError('BUDGET_ASSETS: assets exceed their reviewed byte budget')
     for name, data in files.items():
         if Path(name).suffix in TEXT_SUFFIXES:
@@ -374,7 +418,7 @@ def verify_remote(url, expected, expected_revision=None):
         suffix = Path(entry['path']).suffix
         types = {'.html': {'text/html'}, '.css': {'text/css'}, '.js': {'text/javascript', 'application/javascript'},
                  '.pdf': {'application/pdf'}, '.mp4': {'video/mp4'}, '.woff2': {'font/woff2', 'application/font-woff', 'application/octet-stream'},
-                 '.webp': {'image/webp'}, '.jpg': {'image/jpeg'}, '.svg': {'image/svg+xml'}}
+                 '.avif': {'image/avif'}, '.webp': {'image/webp'}, '.jpg': {'image/jpeg'}, '.svg': {'image/svg+xml'}}
         if suffix in types and mime not in types[suffix]:
             raise ReleaseError('REMOTE_MIME: unexpected media type for ' + entry['path'])
         return {'path': entry['path'], 'status': status, 'mime': mime, 'bytes': len(data)}
