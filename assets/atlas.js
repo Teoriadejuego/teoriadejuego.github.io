@@ -8,7 +8,7 @@ function animate(canvas,width,height,makeScene){
   const ctx=canvas.getContext('2d');
   if(!ctx || !window.watchMotion){
     const image=new Image();
-    image.alt='';
+    image.alt=canvas.dataset.label || (english?'Illustrative network of connected decisions':'Red ilustrativa de decisiones conectadas');
     image.src=canvas.dataset.still;
     canvas.replaceWith(image);
     return;

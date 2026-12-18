@@ -19,6 +19,67 @@ if str(ROOT) not in sys.path:
 
 DEFAULT_SITE_URL = 'https://antonioalfonso.org'
 ASSETS = (
+    "sonar-es.mp4", "sonar-en.mp4",
+    'atlas-400.webp',
+    'honesty-400.webp',
+    'pbis-400.webp',
+    'private-solutions-400.webp',
+    'rihm-400.webp',
+    'social-en-accessibility.jpg',
+    'social-en-lab-decisions.jpg',
+    'social-en-lab.jpg',
+    'social-en-privacy.jpg',
+    'social-en-profile.jpg',
+    'social-en-projects-aero-risk.jpg',
+    'social-en-projects-antes-de-contar.jpg',
+    'social-en-projects-arco.jpg',
+    'social-en-projects-collective-action.jpg',
+    'social-en-projects-gala.jpg',
+    'social-en-projects-kiki-bouba.jpg',
+    'social-en-projects-networks.jpg',
+    'social-en-projects-open-data.jpg',
+    'social-en-projects-pbis.jpg',
+    'social-en-projects-rihm.jpg',
+    'social-en-projects-sonar.jpg',
+    'social-en-projects-teenslab.jpg',
+    'social-en-projects.jpg',
+    'social-en-publications.jpg',
+    'social-en-python.jpg',
+    'social-en-r.jpg',
+    'social-en-teaching.jpg',
+    'social-es-accessibility.jpg',
+    'social-es-lab-decisiones.jpg',
+    'social-es-lab.jpg',
+    'social-es-privacy.jpg',
+    'social-es-profile.jpg',
+    'social-es-projects-aero-risk.jpg',
+    'social-es-projects-antes-de-contar.jpg',
+    'social-es-projects-arco.jpg',
+    'social-es-projects-collective-action.jpg',
+    'social-es-projects-gala.jpg',
+    'social-es-projects-kiki-bouba.jpg',
+    'social-es-projects-networks.jpg',
+    'social-es-projects-open-data.jpg',
+    'social-es-projects-pbis.jpg',
+    'social-es-projects-rihm.jpg',
+    'social-es-projects-sonar.jpg',
+    'social-es-projects-teenslab.jpg',
+    'social-es-projects.jpg',
+    'social-es-publications.jpg',
+    'social-es-python.jpg',
+    'social-es-r.jpg',
+    'social-es-teaching.jpg',
+    'teenslab-400.webp',
+    'thumb-antes-de-contar.webp',
+    'thumb-baking.webp',
+    'thumb-generosity.webp',
+    'thumb-honesty.webp',
+    'thumb-kiki-bouba.webp',
+    'thumb-open-data.webp',
+    'thumb-teen-experiments.webp',
+    'thumb-volunteering.webp',
+    'triadic-400.webp',
+    'cv-antonio-alfonso-es.pdf','cv-antonio-alfonso-en.pdf','portrait-132.webp',
     'cv-academico-antonio-alfonso.pdf',
     'dm-sans.woff2', 'instrument-serif.woff2', 'dmsans-OFL.txt', 'instrumentserif-OFL.txt',
     'private-solutions.webp', 'teenslab.webp', 'triadic.webp', 'honesty.webp',
@@ -40,9 +101,9 @@ ASSETS = (
 )
 TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.json', '.xml', '.txt', '.bib'}
 # Former Google Sites links with search traffic. Keep these out of the bilingual sitemap.
-LEGACY_ROUTES = {'english/': 'en/', 'papers/': 'publications/',
+LEGACY_ROUTES = {'en/lab/decisiones/':'en/lab/decisions/', 'english/': 'en/', 'papers/': 'publications/',
                  'for-teams/': 'profile/', 'en/for-teams/': 'en/profile/'}
-MAIN_ROUTES = ('', 'projects/', 'publications/', 'r/', 'python/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
+MAIN_ROUTES = ('','teaching/','accessibility/', 'projects/', 'publications/', 'r/', 'python/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
 RESOURCE_SLUGS = {
     'aero_risk': 'aero-risk',
     'arquitectura-datos-python-ciencia-abierta': 'open-data',
@@ -90,10 +151,11 @@ def linklike(path):
 def expected_paths(content):
     routes = MAIN_ROUTES + tuple('projects/' + p['id'] + '/' for p in content['projects'])
     paths = {prefix + route + 'index.html' for prefix in ('', 'en/') for route in routes}
+    paths.add('en/lab/decisions/index.html')
     paths.update(route + 'index.html' for route in LEGACY_ROUTES)
     paths.update('assets/' + name for name in ASSETS)
     paths.update('downloads/' + p['id'] + '.bib' for p in content['publications'])
-    paths.update({'downloads/publications.bib', '404.html', 'sitemap.xml', 'robots.txt', '.nojekyll', 'release.json'})
+    paths.update({'feed.xml','en/feed.xml','downloads/publications.bib', '404.html', 'sitemap.xml', 'robots.txt', '.nojekyll', 'release.json'})
     return paths
 
 
@@ -110,7 +172,11 @@ def copy_assets(root, output):
         if linklike(path) or not path.is_file():
             raise ReleaseError('ASSET_PATH: only ordinary approved files can be copied')
         if path.suffix in TEXT_SUFFIXES:
-            (target / name).write_text(path.read_text(encoding='utf8'), encoding='utf8', newline='\n')
+            text=path.read_text(encoding='utf8')
+            if path.suffix=='.css':
+                text=re.sub(r'/\*.*?\*/','',text,flags=re.S)
+                text=re.sub(r'\s*([{};,])\s*',r'\1',text).strip()
+            (target / name).write_text(text, encoding='utf8', newline='\n')
         else:
             shutil.copyfile(path, target / name)
 

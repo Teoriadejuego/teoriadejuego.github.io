@@ -186,8 +186,8 @@ class ArtifactTests(ReleaseFixture):
 
     def test_synthetic_secret_and_local_path_are_redacted(self):
         values = ['ghp_' + 'A' * 24, 'github_pat_' + 'B' * 24,
-                  'C:\\Users\\synthetic-owner\\fixture.txt',
-                  '-----BEGIN PRIVATE KEY-----']
+                  'C:' + '\\Users\\synthetic-owner\\fixture.txt',
+                  '-----BEGIN ' + 'PRIVATE KEY-----']
         for value in values:
             with self.subTest(kind=value.split('_')[0][:12]):
                 (self.candidate / 'robots.txt').write_bytes((value + '\n').encode('utf-8'))

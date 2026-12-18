@@ -1,0 +1,139 @@
+{
+  "headline": {
+    "es": "¿Funciona el cambio que propones?",
+    "en": "Will your proposed change work?"
+  },
+  "intro": {
+    "es": "Diseño experimentos y analizo datos para que los equipos de producto y consultoría sepan qué funciona antes de extender un cambio.",
+    "en": "I design experiments and analyse data to help product teams and technology consultancies decide what to roll out."
+  },
+  "city": {
+    "es": "Sevilla · Interés en puestos en remoto",
+    "en": "Seville, Spain · Interested in remote roles"
+  },
+  "contact": {
+    "es": "Contactar",
+    "en": "Get in touch"
+  },
+  "offer": {
+    "es": "Busco incorporarme a un equipo de ciencia de datos o consultoría tecnológica. Quiero aplicar lo que he aprendido en el laboratorio a decisiones de producto, desde elegir la métrica hasta interpretar el resultado de una prueba A/B.",
+    "en": "I’m looking for a role in data science or technology consulting. I want to bring experimental economics to product decisions, from choosing a metric to interpreting an A/B test."
+  },
+  "cv": {
+    "es": "Descargar CV profesional",
+    "en": "Download professional CV"
+  },
+  "tracks": [
+    [
+      "sonar",
+      {
+        "es": "Experimentos en línea",
+        "en": "Online experiments"
+      },
+      {
+        "es": "SONAR compara dos versiones de una misma tarea. Solo cambia la información sobre las decisiones de los demás.",
+        "en": "SONAR compares two versions of the same task. Only the information about other people’s choices changes."
+      }
+    ],
+    [
+      "pbis",
+      {
+        "es": "Análisis de redes",
+        "en": "Network analysis"
+      },
+      {
+        "es": "En PBIS se puede comprobar si faltan respuestas antes de interpretar el aislamiento de un estudiante.",
+        "en": "PBIS helps staff check for missing responses before interpreting apparent isolation in a classroom."
+      }
+    ],
+    [
+      "teenslab",
+      {
+        "es": "Calidad de datos",
+        "en": "Data quality"
+      },
+      {
+        "es": "En TeensLab, 5.890 estudiantes de 33 centros formaron la muestra inicial. Las respuestas válidas varían según la tarea.",
+        "en": "TeensLab began with 5,890 students at 33 schools. The number of valid responses varies from task to task."
+      }
+    ],
+    [
+      "rihm",
+      {
+        "es": "Paneles interactivos",
+        "en": "Interactive dashboards"
+      },
+      {
+        "es": "RIHM permite a cada clase comparar sus decisiones con una referencia internacional sin mostrar respuestas individuales.",
+        "en": "RIHM lets classes compare their decisions with an international benchmark without exposing individual responses."
+      }
+    ]
+  ],
+  "skills": {
+    "es": "Diseño experimental, econometría, inferencia causal y análisis de redes.",
+    "en": "Experimental design, econometrics, causal inference and network analysis."
+  },
+  "timeline": {
+    "es": "Ingeniero de datos y técnico superior de apoyo a la investigación en Ciencias Experimentales (2018–2019). Profesor sustituto interino en Economía (2019–2020).",
+    "en": "Data engineer and senior research support technician in experimental sciences (2018–2019). Temporary lecturer in economics (2019–2020)."
+  },
+  "education": {
+    "es": "Grado en Ingeniería de la Edificación (Universidad de Sevilla, 2010), Grado en Análisis Económico (Universidad Pablo de Olavide, 2015) y Máster en Profesorado (UPO, 2020).",
+    "en": "Degrees in Building Engineering (University of Seville, 2010) and Economic Analysis (Universidad Pablo de Olavide, 2015), and a master’s in teacher training (UPO, 2020)."
+  },
+  "languages": {
+    "es": "Español nativo e inglés de uso habitual en investigación y docencia.",
+    "en": "Native Spanish speaker. I regularly use English in research and teaching."
+  },
+  "expertise": {
+    "es": "Economista experimental, doctor y profesor de Estadística en la Universidad de Sevilla. Me interesa trabajar como científico de datos o especialista en experimentación en una consultora tecnológica.",
+    "en": "Experimental economist and Assistant Professor teaching statistics at the University of Seville. I am interested in roles as a data scientist or experimentation specialist in technology consulting."
+  },
+  "logos": {
+    "es": "Universidad de Sevilla · Universidad Loyola Andalucía · Universidad Pablo de Olavide · FIUS · Fundación Cotec",
+    "en": "University of Seville · Universidad Loyola Andalucía · Universidad Pablo de Olavide · FIUS · Fundación Cotec"
+  },
+  "research": {
+    "private-solutions": {
+      "es": "Coautor en un equipo de 72 investigadores. Estudiamos por qué la opción de protegerse individualmente reduce la inversión común y aumenta la desigualdad.",
+      "en": "As one of 72 co-authors, I studied how private protection can reduce collective investment and increase inequality."
+    },
+    "teenslab": {
+      "es": "Participé en el diseño, la ejecución, el análisis y la revisión del artículo. La muestra inicial abarcó 33 centros.",
+      "en": "I helped design and run the study, analysed data and reviewed the paper. The initial sample covered 33 schools."
+    },
+    "triadic": {
+      "es": "Participé en la recogida de datos y la redacción. El equipo analizó más de 60.000 relaciones para predecir la afinidad a partir de amigos en común.",
+      "en": "I helped collect the data and write the paper. The team analysed over 60,000 ties to predict affinity from mutual friends."
+    },
+    "honesty": {
+      "es": "En un experimento con 774 participantes, invertir el orden de los premios cambió cuánto dinero pedían los jugadores.",
+      "en": "In an experiment with 774 participants, reversing the reward order changed how much money players claimed."
+    }
+  },
+  "last_modified": {
+    "accessibility/": "2026-12-19",
+    "": "2026-12-19",
+    "lab/decisiones/": "2026-12-19",
+    "lab/": "2026-12-19",
+    "privacy/": "2026-12-19",
+    "profile/": "2026-12-19",
+    "projects/aero-risk/": "2026-12-19",
+    "projects/antes-de-contar/": "2026-12-19",
+    "projects/arco/": "2026-12-19",
+    "projects/collective-action/": "2026-12-19",
+    "projects/gala/": "2026-12-19",
+    "projects/": "2026-12-19",
+    "projects/kiki-bouba/": "2026-12-19",
+    "projects/networks/": "2026-12-19",
+    "projects/open-data/": "2026-12-19",
+    "projects/pbis/": "2026-12-19",
+    "projects/rihm/": "2026-12-19",
+    "projects/sonar/": "2026-12-19",
+    "projects/teenslab/": "2026-12-19",
+    "publications/": "2026-12-19",
+    "python/": "2026-12-19",
+    "r/": "2026-12-19",
+    "teaching/": "2026-12-19"
+  }
+}

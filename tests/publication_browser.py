@@ -59,7 +59,7 @@ def main():
                 # At narrow widths, the year starts where the title starts;
                 # the decorative thumbnail sits on the other side of the row.
                 assert abs(article.locator('.year').bounding_box()['x'] - article.locator('h2').bounding_box()['x']) < 1
-                article.locator('summary').click()
+                article.locator('.author-details summary').click()
                 assert article.locator('.authors-list li').count() == 72
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 assert article.get_by_role('link').count() == 3

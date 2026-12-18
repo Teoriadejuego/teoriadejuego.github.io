@@ -1,55 +1,57 @@
-"""Render the static network fallback and bilingual link previews from the live design."""
-import base64
-import os
-import tempfile
+"""Regenerate bilingual 1200 x 630 sharing images after building the HTML."""
+from html import escape, unescape
+import json
+from io import BytesIO
+from PIL import Image
 from pathlib import Path
+import re
+import sys
+import tempfile
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / 'assets'
-domain = os.environ.get('SITE_URL', 'https://antonioalfonso.org').split('://')[-1].rstrip('/')
-exe = os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE')
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from tools.release import LEGACY_ROUTES
+ASSETS=ROOT/'assets'
 
-with sync_playwright() as playwright, tempfile.TemporaryDirectory() as directory:
-    browser = playwright.chromium.launch(headless=True, **({'executable_path': exe} if exe else {}))
-    page = browser.new_page(viewport={'width': 1200, 'height': 630}, reduced_motion='reduce')
-    preview = Path(directory) / 'card.html'
-    # Render the same frame as the reduced-motion homepage. No external image service.
-    preview.write_text(f"""<!doctype html><meta charset="utf-8"><base href="{ASSETS.as_uri()}/">
-      <figure><div class="sculpture"><img alt=""><canvas style="width:840px;height:700px"></canvas></div>
-      <button class="playback"></button><div class="topics"><a></a></div><div class="turns"></div></figure>
-      <script src="motion.js"></script><script src="atlas.js"></script>""", encoding='utf8')
-    page.goto(preview.as_uri(),wait_until='load')
-    page.wait_for_function("document.querySelector('canvas').width===840")
-    data = page.locator('canvas').evaluate("""c => {
-      if(c.width!==840 || c.height!==700) throw Error('Incorrect network canvas dimensions');
-      return c.toDataURL('image/webp',.97)
-    }""")
-    assert data.startswith('data:image/webp;base64,')
-    (ASSETS/'atlas.webp').write_bytes(base64.b64decode(data.split(',')[1]))
-    for lang, title, role in [
-        ('es', 'Estudio cómo<br>tomamos decisiones.', 'Economista experimental · Universidad de Sevilla'),
-        ('en', 'I study how<br>we make decisions.', 'Experimental economist · University of Seville'),
-    ]:
-        html = f"""<!doctype html><html lang="{lang}"><meta charset="utf-8">
-        <base href="{ASSETS.as_uri()}/">
-        <link rel="stylesheet" href="style.css">
-        <style>
-          body {{display:flex;align-items:center;height:630px;padding-left:68px}}
-          main {{width:590px;flex-shrink:0}}
-          header img {{width:300px;margin-left:-6px}}
-          h1 {{font-size:86px;margin:48px 0 30px;letter-spacing:-.04em;color:var(--forest)}}
-          p {{display:flex;align-items:center;gap:14px;font-size:21px}}
-          p img {{width:54px;border-radius:50%}}
-          footer {{font-size:19px;color:var(--petrol);margin-top:42px}}
-          aside img {{max-width:none;width:562px;margin-left:-36px}}
-        </style>
-        <main><header><img src="antonio-alfonso.svg" alt="Antonio Alfonso"></header>
-        <h1>{title}</h1><p><img src="portrait-400.webp" alt="">{role}</p><footer>{domain}</footer></main>
-        <aside><img alt="" src="atlas.webp"></aside></html>"""
-        preview.write_text(html, encoding='utf8')
-        page.goto(preview.as_uri(), wait_until='load')
-        page.evaluate('document.fonts.ready')
-        assert page.locator('img').evaluate_all('(imgs)=>imgs.every(i=>i.complete && i.naturalWidth>0)')
-        page.screenshot(path=str(ASSETS / f'social-{lang}.jpg'), type='jpeg', quality=91)
-    browser.close()
+def main():
+    copy=json.loads((ROOT/'data/portfolio.json').read_text(encoding='utf8'))
+    with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
+        browser=pw.chromium.launch()
+        page=browser.new_page(viewport={'width':1200,'height':630})
+        file=Path(tmp)/'card.html'
+        for source in sorted((ROOT/'public').rglob('index.html')):
+            route=source.relative_to(ROOT/'public').as_posix().removesuffix('index.html')
+            if route in LEGACY_ROUTES: continue
+            lang='en' if route.startswith('en/') else 'es'
+            key=route.removeprefix('en/').rstrip('/').replace('/','-')
+            markup=source.read_text(encoding='utf8')
+            title=unescape(re.search(r'<h1[^>]*>(.*?)</h1>',markup,re.S)[1])
+            title=re.sub('<[^>]*>','',title)
+            if not key:title=copy['headline'][lang]
+            label=('Ciencia de datos y economía experimental' if lang=='es' else 'Data science and experimental economics')
+            if key.startswith('projects-'):
+                label='Proyecto aplicado' if lang=='es' else 'Applied project'
+            if key=='profile':title='Perfil y CV' if lang=='es' else 'Profile and CV'
+            logo='favicon.svg'
+            layout=f"""<!doctype html><html lang="{lang}"><meta charset="utf-8"><base href="{ASSETS.as_uri()}/">
+            <style>
+            @font-face{{font-family:Display;src:url(instrument-serif.woff2)}}
+            @font-face{{font-family:DM;src:url(dm-sans.woff2)}}
+            body{{background:#f8faf8;color:#003c1c;font:28px DM;margin:0;padding:62px 76px}}
+            img{{position:absolute;right:72px;top:56px;width:80px}}
+            h1{{font:84px/1.04 Display;letter-spacing:-.03em;width:980px;text-wrap:balance;margin:0}}
+            main{{height:365px;display:flex;align-items:center}}
+            b{{font-weight:550}}footer{{border-top:2px solid #cdd8cf;padding-top:24px;display:flex;justify-content:space-between;font-size:23px}}
+            </style><b>Antonio Alfonso</b><main><h1>{escape(title)}</h1></main><img src="{logo}" alt="">
+            <footer>{label}<span>antonioalfonso.org</span></footer></html>"""
+            file.write_text(layout,encoding="utf8")
+            page.goto(file.as_uri()+'?'+lang+key)
+            page.evaluate("document.fonts.ready")
+            page.locator("h1").evaluate("el=>{for(let v=84;el.offsetHeight>340&&v>=48;v-=2)el.style.fontSize=v+'px'}")
+            assert page.locator('h1').bounding_box()['height']<350
+            name='social-'+lang+('-'+key if key else '')+'.jpg'
+            Image.open(BytesIO(page.screenshot())).convert("RGB").save(ASSETS/name,quality=51,optimize=True,subsampling=2)
+        browser.close()
+
+if __name__=='__main__':main()

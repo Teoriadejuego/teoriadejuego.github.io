@@ -62,7 +62,8 @@ def main():
                 assert page.locator('#sample').input_value() == '200'
                 assert page.locator('#sample').evaluate('(el)=>el===document.activeElement')
                 assert page.locator('#lab-scale-note').inner_text().count('40') == 1
-                assert page.locator('[aria-live]').count() == 1
+                assert page.locator('#demo [aria-live]').count() == 1
+                assert page.locator('#contact .copy-status').count() == 1
 
                 for route in ('profile', 'for-teams', 'lab'):
                     for width in (320, 1440):

@@ -55,7 +55,7 @@ def exercise(browser,width,prefix):
     assert frames()[1:]==[0]*6,frames()
     page.click('.atlas .playback')
     expect_running()
-    scenes=['private-solutions','teenslab','triadic','honesty','pbis','rihm']
+    scenes=['pbis','rihm','private-solutions','teenslab','triadic','honesty']
     assert page.locator('.film canvas').evaluate_all('els=>els.map(e=>e.dataset.scene)')==scenes
     for i,scene in enumerate(scenes,1):
         scroll('[data-scene='+scene+']')
@@ -69,7 +69,7 @@ def exercise(browser,width,prefix):
     scroll('[data-scene=pbis]')
     page.locator('.home-projects .playback').first.click()
     scroll('[data-scene=rihm]')
-    expect_running(*(i for i in visible_indices() if i!=5))
+    expect_running(*(i for i in visible_indices() if i!=1))
     scroll('footer')
     expect_running()
     scroll('.sculpture canvas')
@@ -81,13 +81,13 @@ def exercise(browser,width,prefix):
     page.evaluate('simulateHidden(false)')
     expect_running(0)
     scroll('[data-scene=pbis]')
-    expect_running(*(i for i in visible_indices() if i!=5))
+    expect_running(*(i for i in visible_indices() if i!=1))
     page.emulate_media(reduced_motion='reduce')
     scroll('[data-scene=rihm]')
     expect_running()
     page.emulate_media(reduced_motion='no-preference')
     scroll('[data-scene=pbis]')
-    expect_running(*(i for i in visible_indices() if i!=5))
+    expect_running(*(i for i in visible_indices() if i!=1))
     assert not page.evaluate("performance.getEntriesByType('resource').filter(e=>/\\/(atlas|private-solutions|teenslab|triadic|honesty|pbis|rihm)\\.(webp|mp4)$/.test(e.name)).length")
     page.goto(base+prefix+'/lab/decisiones/')
     page.locator('.lab-notes').evaluate('el=>el.open=true')

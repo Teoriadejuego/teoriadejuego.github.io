@@ -169,8 +169,10 @@ def lesson(lang, subject, route, papers):
     <select id="exercise">
       <option value="">{tr('Introducción · Filtrar y agrupar', 'Introduction · Filter and group')}</option>{options}
     </select>
+    <button id="previous-case" type="button">← {tr('Anterior','Previous')}</button>
     <button id="next-case" type="button">{tr('Siguiente', 'Next')} →</button>
   </div>
+  <div class="lesson-progress"><span id="case-count"></span> <a hidden id="case-csv">{tr('Descargar tabla (CSV)','Download table (CSV)')}</a></div>
   <script type="application/json" id="exercise-data">{exercise_data}</script>
   <section class="lesson-demo">
     <div class="lesson-control">

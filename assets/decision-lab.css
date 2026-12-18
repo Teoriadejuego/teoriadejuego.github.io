@@ -138,3 +138,10 @@ html:has(#profile-view[open]){overflow:hidden}
 }
 
 .decision-lab .motion-paused *{animation-play-state:paused!important}
+
+@media screen and (prefers-color-scheme:dark) and (forced-colors:none){
+ .decision-lab{color:var(--ink)}
+ .decision-lab .lab-chart{--deep-green:#123f36;background:var(--deep-green);color:#fff}
+ #picker button{--ivory:#edf4ef;--muted:#325749;--petrol:#225445;--forest:#003c1c;--deep-green:#123f36}
+ #picker button[aria-current]{background:#fff7aa}
+}

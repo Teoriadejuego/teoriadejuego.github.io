@@ -36,7 +36,7 @@ class Page(HTMLParser):
   if tag=='link' and a.get('href'):
    self.links.append(a['href'])
    if a.get('rel')=='canonical':self.canonical.append(a['href'])
-   if a.get('rel')=='alternate':self.alternates[a.get('hreflang')]=a['href']
+   if a.get('rel')=='alternate' and a.get('hreflang'):self.alternates[a.get('hreflang')]=a['href']
   if tag=='img':self.images.append(a)
   if tag=='script' and a.get('type')=='application/ld+json':self.injson=True;self.buf=''
  def handle_data(self,d):
@@ -64,6 +64,13 @@ for f,p in pages.items():
   assert relative in p.links and dest not in LEGACY_ROUTES,route
  elif f.name!='404.html':
   assert p.jsons and not p.refresh,f
+  assert 'contact' in p.ids and '#contact' in p.links
+  assert 'https://www.linkedin.com/in/aalfonsoc/' in p.links
+  social = p.lang + ('-' + route.removeprefix('en/').strip('/').replace('/','-') if route not in ('','en/') else '')
+  assert (ROOT/'assets'/('social-'+social+'.jpg')).is_file()
+  assert BASE+'/assets/social-'+social+'.jpg' in f.read_text(encoding='utf8')
+  if route in ('','en/','profile/','en/profile/'):
+   assert any(href.endswith('cv-antonio-alfonso-'+p.lang+'.pdf') for href in p.links)
   if route in ('','en/','profile/','en/profile/'):
    assert p.jsons[0]['@type']=='ProfilePage'
    assert p.jsons[0].get('dateModified')==CONTENT['site'].get('profile_modified')
@@ -72,9 +79,9 @@ for f,p in pages.items():
    assert site['url']==BASE+'/' and site['name']=='Antonio Alfonso'
    assert site['author']['@id']==p.jsons[0]['mainEntity']['@id']
   assert p.canonical==[BASE+'/'+route],('Canonical mismatch',route)
-  key=route[3:] if route.startswith('en/') else route
+  key=(route[3:] if route.startswith('en/') else route).replace('lab/decisions/','lab/decisiones/')
   assert p.lang==('en' if route.startswith('en/') else 'es'),('Language mismatch',route)
-  assert p.alternates=={'es':BASE+'/'+key,'en':BASE+'/en/'+key,'x-default':BASE+'/'+key},('Language alternatives',route)
+  assert p.alternates=={'es':BASE+'/'+key,'en':BASE+'/en/'+key.replace('lab/decisiones/','lab/decisions/'),'x-default':BASE+'/'+key},('Language alternatives',route)
  for href in p.links:
   u=urlsplit(href)
   if u.scheme or u.netloc:

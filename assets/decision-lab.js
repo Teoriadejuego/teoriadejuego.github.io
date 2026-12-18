@@ -74,9 +74,10 @@
       const bar = d===null ? '' : '<i style="left:'+ (50+Math.min(0,d)*50) +'%;width:'+Math.abs(d)*50+'%"></i>';
       return '<li><span class="axis-id" aria-hidden="true">'+(i+1)+'</span><span>'+task[0]+'</span><b>'+(d===null?'—':formatGap(d))+'</b><span class="delta-track" aria-hidden="true">'+bar+'</span></li>';
     }).join('');
+    $('#lab-finish').hidden=n!==tasks.length;
     $('.lab-jump').hidden = n===tasks.length;
     if(n===tasks.length) $('.task-library h2').textContent=t('Retos completados','Challenges completed');
-    let note=t('El anillo discontinuo marca la media simulada. Cada decisión añade un punto.', 'The dashed ring marks the simulated average. Each choice adds a dot.');
+    let note=t('El anillo discontinuo marca la referencia simulada. Cada decisión añade un punto.', 'The dashed ring marks the simulated benchmark. Each choice adds a dot.');
     if (n===7) {
       const i = entries.reduce((a,_,b)=>Math.abs(gap(a))>=Math.abs(gap(b))?a:b,0);
       const what = [
@@ -206,6 +207,26 @@
     const pending=entries.indexOf(null);
     current=pending>=0 ? pending : (Number.isInteger(saved.last) && entries[saved.last] ? saved.last : 6);
   }
+  $('#export-map').addEventListener('click',()=>{
+    if(count()!==7)return;
+    const c=document.createElement('canvas'),g=c.getContext('2d');
+    c.width=1080;c.height=1240;g.fillStyle='#f8faf8';g.fillRect(0,0,c.width,c.height);
+    g.fillStyle='#003c1c';g.font='54px Georgia';g.fillText(t('Mi mapa de decisiones','My decision map'),60,85);
+    const polygon=values=>{
+      g.beginPath();
+      values.forEach((v,i)=>{const a=i*2*Math.PI/7-Math.PI/2;g.lineTo(540+v*250*Math.cos(a),380+v*250*Math.sin(a))});
+      g.closePath();g.stroke();
+    };
+    g.lineWidth=3;g.strokeStyle='#a5beb2';
+    for(const r of [.25,.5,.75,1]){g.setLineDash(r===.5?[10,6]:[]);polygon(tasks.map(()=>r))}
+    g.strokeStyle='#205d5b';g.lineWidth=6;polygon(tasks.map((_,i)=>(1+gap(i))/2));
+    g.fillStyle='#ffcb0844';g.fill();
+    g.font='26px Arial';g.fillStyle='#003c1c';
+    tasks.forEach((task,i)=>{const a=i*2*Math.PI/7-Math.PI/2;g.textAlign='center';g.fillText(i+1,540+281*Math.cos(a),392+281*Math.sin(a));g.textAlign='left';g.fillText((i+1)+'   '+task[0],80,720+i*55);g.textAlign='right';g.fillText(formatGap(gap(i)),985,720+i*55)});
+    g.textAlign='left';g.font='23px Arial';g.fillText(t('Diferencia en puntos porcentuales respecto a una referencia simulada.','Percentage point difference from a simulated benchmark.'),80,1140);
+    g.fillText('antonioalfonso.org · Lab',80,1190);
+    c.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lab-antonio-alfonso.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)});
+  });
   function outcome(current,v,draw) {
     let message='',hit=null;
     if(current===0){

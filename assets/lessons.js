@@ -110,6 +110,7 @@
     run.disabled = value;
     reset.disabled = value || reference;
     picker.disabled = solution.disabled = value;
+    previous.disabled = value || !picker.selectedIndex;
     next.disabled = value || picker.selectedIndex === cases.length;
     stop.hidden = !value;
     bench.classList.toggle('running', value);
@@ -184,6 +185,9 @@
   const cases = JSON.parse(document.querySelector('#exercise-data').textContent);
   const picker = document.querySelector('#exercise');
   const next = document.querySelector('#next-case');
+  const previous = document.querySelector('#previous-case');
+  const csv = document.querySelector('#case-csv');
+  previous.addEventListener('click',()=>{if(picker.selectedIndex>0){chooseCase(picker.options[picker.selectedIndex-1].value);picker.focus({preventScroll:true})}});
   const solution = document.querySelector('#solution');
   const hint = document.querySelector('#hint');
   const hintText = document.querySelector('#hint-text');
@@ -249,6 +253,16 @@
     reference = false;
     active = cases.find(item => item.key === key) || null;
     picker.value = active?.key || '';
+    previous.disabled=!picker.selectedIndex;
+    document.querySelector('#case-count').textContent=active?picker.selectedIndex+' / '+cases.length:'';
+    if(csv.href) URL.revokeObjectURL(csv.href);
+    csv.hidden=!active;
+    if(active){
+      const [columns,rows]=active.table;
+      const data=[columns,...rows].map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
+      csv.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));
+      csv.download=active.key+'.csv';
+    }
     next.disabled = picker.selectedIndex === cases.length;
     document.querySelector('.lesson-demo').hidden = introHeading.hidden =
       introInstruction.hidden = introCopy.hidden = !!active;

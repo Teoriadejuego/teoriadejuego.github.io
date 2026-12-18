@@ -14,12 +14,12 @@
       "Python"
     ],
     "status": {
-      "es": "Experimento digital · FIUS–Cotec",
-      "en": "Digital experiment · FIUS–Cotec"
+      "es": "Experimento en línea · Protocolo y demo · 2026",
+      "en": "Online experiment · Protocol and demo · 2026"
     },
     "role": {
-      "es": "Soy el investigador responsable del proyecto FIUS–Fundación Cotec de 2026.",
-      "en": "I am the principal investigator on the 2026 FIUS–Fundación Cotec project."
+      "es": "Como investigador responsable del proyecto FIUS–Fundación Cotec, dirijo el diseño experimental, la plataforma digital y el protocolo de datos.",
+      "en": "As principal investigator for FIUS and Fundación Cotec, I lead the experimental design, digital platform and data protocol."
     },
     "heading": {
       "es": "¿Cambia lo que declaramos al conocer una norma social?",
@@ -38,8 +38,8 @@
       "en": "A React interface guides participants through consent, a comprehension check and the roll. A FastAPI server assigns the experimental condition and records the response."
     },
     "evidence": {
-      "es": "El protocolo describe qué información recibe cada grupo y qué se registra en cada paso. La comparación se hace entre grupos.",
-      "en": "The protocol describes the information each group receives and what is recorded at each step. The comparison is made across groups."
+      "es": "El protocolo y la demo permiten revisar las condiciones y el registro de decisiones. Aquí se ilustra el procedimiento con datos simulados. Aún no se presentan resultados del estudio.",
+      "en": "The protocol and demo show how conditions are assigned and choices recorded. This example uses simulated data. Study findings are not reported here."
     },
     "value": {
       "es": "Sirve para diseñar una prueba en la que solo cambie el mensaje que ve cada grupo. Así se puede estudiar el efecto de ese mensaje en una decisión.",
@@ -155,12 +155,12 @@
       "HTML / JavaScript"
     ],
     "status": {
-      "es": "Redes escolares · Prototipo",
-      "en": "School networks · Prototype"
+      "es": "Prueba de concepto AEI · Prototipo · 2026",
+      "en": "AEI proof of concept · Prototype · 2026"
     },
     "role": {
-      "es": "Desarrollé el visualizador para que los equipos de orientación puedan pasar de los indicadores del centro a las relaciones dentro de cada aula.",
-      "en": "I developed the tool so that school guidance teams can move from school-wide indicators to relationships within a class."
+      "es": "Desarrollé el visualizador de redes escolares. La prueba de concepto de la Agencia Estatal de Investigación prevé llegar a más de 100 centros y 25.000 estudiantes. La demo utiliza 1.512 perfiles simulados.",
+      "en": "I developed the school network visualisation. The Spanish State Research Agency proof of concept aims to cover over 100 schools and 25,000 students. The demo uses 1,512 simulated profiles."
     },
     "heading": {
       "es": "¿Qué relaciones quedan ocultas en la media del aula?",
@@ -259,73 +259,6 @@
     "seo_title": {
       "es": "RIHM: publicación y consulta de resultados experimentales",
       "en": "RIHM: publishing and exploring experimental results"
-    }
-  },
-  {
-    "id": "networks",
-    "title": {
-      "es": "Redes sociales y predicción",
-      "en": "Social networks and prediction"
-    },
-    "kind": "research",
-    "doi": "10.1073/pnas.2215041120",
-    "tags": [
-      {
-        "es": "Ciencia de redes",
-        "en": "Network science"
-      },
-      {
-        "es": "Predicción",
-        "en": "Prediction"
-      },
-      "PNAS"
-    ],
-    "status": {
-      "es": "PNAS · 2023",
-      "en": "PNAS · 2023"
-    },
-    "role": {
-      "es": "Participé en la recogida de datos y en la redacción del artículo. Otros miembros del equipo desarrollaron los modelos y realizaron el análisis.",
-      "en": "I helped collect the data and write the paper. Other team members developed the models and carried out the analysis."
-    },
-    "heading": {
-      "es": "¿Qué nos dicen los contactos en común?",
-      "en": "What can mutual contacts tell us?"
-    },
-    "summary": {
-      "es": "En 13 centros, el equipo comparó el poder predictivo de la red y de los atributos individuales a partir de más de 3.000 estudiantes y 60.000 relaciones declaradas.",
-      "en": "Across 13 schools, the team compared the predictive power of network structure and individual attributes using over 3,000 pupils and 60,000 reported ties."
-    },
-    "problem": {
-      "es": "Para predecir si la relación entre dos estudiantes es positiva o negativa, ¿cuánto ayuda conocer la relación de ambos con terceras personas?",
-      "en": "When predicting whether two pupils have a positive or negative relationship, how useful are their ties to other people?"
-    },
-    "work": {
-      "es": "El equipo comparó influencia triádica, atributos personales y representaciones de la red mediante modelos predictivos.",
-      "en": "The team compared triadic influence, personal attributes and network representations using predictive models."
-    },
-    "evidence": {
-      "es": "La medida de influencia triádica logró la mayor precisión en este estudio. Añadir atributos personales no mejoró la predicción.",
-      "en": "The triadic influence measure achieved the highest accuracy in this study. Adding personal attributes did not improve prediction."
-    },
-    "value": {
-      "es": "Antes de recopilar más datos personales, un equipo puede comprobar qué capacidad predictiva aporta la estructura de la red por sí sola.",
-      "en": "Before collecting more personal information, a team can test how much the network structure alone predicts."
-    },
-    "inspect": {
-      "es": [
-        "Consulta cómo el artículo compara señales estructurales y atributos individuales.",
-        "Revisa la muestra, los modelos de comparación y la contribución de cada autor."
-      ],
-      "en": [
-        "Read how the paper compares structural signals and individual attributes.",
-        "Review the sample, comparison models and each author’s contribution."
-      ]
-    },
-    "related": "teenslab",
-    "seo_title": {
-      "es": "Redes sociales y predicción en PNAS",
-      "en": "Social networks and prediction in PNAS"
     }
   },
   {
@@ -467,5 +400,72 @@
         "url": "https://zenodo.org/records/13720112"
       }
     ]
+  },
+  {
+    "id": "networks",
+    "title": {
+      "es": "Redes sociales y predicción",
+      "en": "Social networks and prediction"
+    },
+    "kind": "research",
+    "doi": "10.1073/pnas.2215041120",
+    "tags": [
+      {
+        "es": "Ciencia de redes",
+        "en": "Network science"
+      },
+      {
+        "es": "Predicción",
+        "en": "Prediction"
+      },
+      "PNAS"
+    ],
+    "status": {
+      "es": "PNAS · 2023",
+      "en": "PNAS · 2023"
+    },
+    "role": {
+      "es": "Participé en la recogida de datos y en la redacción del artículo. Otros miembros del equipo desarrollaron los modelos y realizaron el análisis.",
+      "en": "I helped collect the data and write the paper. Other team members developed the models and carried out the analysis."
+    },
+    "heading": {
+      "es": "¿Qué nos dicen los contactos en común?",
+      "en": "What can mutual contacts tell us?"
+    },
+    "summary": {
+      "es": "En 13 centros, el equipo comparó el poder predictivo de la red y de los atributos individuales a partir de más de 3.000 estudiantes y 60.000 relaciones declaradas.",
+      "en": "Across 13 schools, the team compared the predictive power of network structure and individual attributes using over 3,000 pupils and 60,000 reported ties."
+    },
+    "problem": {
+      "es": "Para predecir si la relación entre dos estudiantes es positiva o negativa, ¿cuánto ayuda conocer la relación de ambos con terceras personas?",
+      "en": "When predicting whether two pupils have a positive or negative relationship, how useful are their ties to other people?"
+    },
+    "work": {
+      "es": "El equipo comparó influencia triádica, atributos personales y representaciones de la red mediante modelos predictivos.",
+      "en": "The team compared triadic influence, personal attributes and network representations using predictive models."
+    },
+    "evidence": {
+      "es": "La medida de influencia triádica logró la mayor precisión en este estudio. Añadir atributos personales no mejoró la predicción.",
+      "en": "The triadic influence measure achieved the highest accuracy in this study. Adding personal attributes did not improve prediction."
+    },
+    "value": {
+      "es": "Antes de recopilar más datos personales, un equipo puede comprobar qué capacidad predictiva aporta la estructura de la red por sí sola.",
+      "en": "Before collecting more personal information, a team can test how much the network structure alone predicts."
+    },
+    "inspect": {
+      "es": [
+        "Consulta cómo el artículo compara señales estructurales y atributos individuales.",
+        "Revisa la muestra, los modelos de comparación y la contribución de cada autor."
+      ],
+      "en": [
+        "Read how the paper compares structural signals and individual attributes.",
+        "Review the sample, comparison models and each author’s contribution."
+      ]
+    },
+    "related": "teenslab",
+    "seo_title": {
+      "es": "Redes sociales y predicción en PNAS",
+      "en": "Social networks and prediction in PNAS"
+    }
   }
 ]

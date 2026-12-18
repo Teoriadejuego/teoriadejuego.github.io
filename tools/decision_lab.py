@@ -7,6 +7,7 @@ def challenge(lang):
     <h1 id="lab-name">{tr('¿Cómo decides en equipo?', 'How do you make team decisions?')}</h1>
     <p>{tr('¿Cuánto delegas? ¿Qué reparto aceptarías? Completa siete retos de menos de un minuto y traza tu mapa de decisiones. Tienes un intento por reto.', 'How much would you delegate? What split would you accept? Complete seven challenges of under a minute each to build your decision map. You get one attempt per challenge.')}</p></div>
     <a class="lab-jump" href="#choose-task">{tr('Elegir un reto','Pick a challenge')} ↓</a></div>
+    <p class="challenge-guide">{tr('Riesgo · Paciencia · Reparto · Confianza · Reciprocidad · Negociación · Cooperación','Risk · Patience · Sharing · Trust · Reciprocity · Negotiation · Cooperation')}</p>
     <noscript><p>{tr('Activa JavaScript para jugar. Puedes leer cómo funciona el perfil al pie de esta página.', 'Enable JavaScript to play. You can read how the profile works below.')}</p></noscript>
     <div class="challenge-workbench">
       <section class="task-sheet" aria-labelledby="task-title">
@@ -14,14 +15,15 @@ def challenge(lang):
         <p id="brief"></p><div id="illustration"></div><div id="controls"></div>
       </section>
       <section class="lab-chart" aria-labelledby="profile-heading"><div class="chart-head"><h2 id="profile-heading" tabindex="-1">{tr('Tu mapa de decisiones','Your decision map')}</h2><strong id="progress-text" aria-label="{tr('Retos completados','Challenges completed')}">0 / 7</strong><button type="button" id="close-profile">{tr('Cerrar','Close')} <span aria-hidden="true">×</span></button></div>
-        <p class="mean-key">{tr('Diferencia en puntos porcentuales (pp) respecto a una media simulada. No hay datos de otros jugadores.', 'Difference in percentage points (pp) from a simulated average. No actual player data is used.')}</p>
+        <p class="mean-key">{tr('Diferencia en puntos porcentuales (pp) respecto a una referencia simulada. No hay datos de otros jugadores.', 'Difference in percentage points (pp) from a simulated benchmark. No actual player data is used.')}</p>
         <div class="chart-body"><svg id="mesh" viewBox="32 16 276 265" aria-hidden="true" focusable="false"></svg>
         <ol id="axis-list" aria-label="{tr('Valores de los siete ejes','Values on all seven axes')}"></ol></div><p id="map-caption" aria-live="polite"></p><p class="map-key">{tr('El signo + indica una proporción mayor y el −, una menor. Ambos describen elecciones, sin calificarlas.', 'A + means a higher proportion and a − means a lower one. Neither is a grade.')}</p>
       </section>
     </div>
     <dialog id="profile-view" aria-labelledby="profile-heading"></dialog>
     <section class="task-library" id="choose-task"><h2>{tr('Elige tu reto','Pick your challenge')}</h2><div id="picker"></div></section>
-    <details class="lab-notes"><summary>{tr('Cómo leer tu perfil','How to read your profile')}</summary>
+    <div id="lab-finish" hidden><h2>{tr('¿Qué decisión quieres estudiar en tu equipo?','Which decision would you like to study in your team?')}</h2><p>{tr('Tu gráfico se genera en este dispositivo. Tú decides si lo compartes.','Your chart is generated on this device. You choose whether to share it.')}</p><div class="actions"><button type="button" class="button" id="export-map">{tr('Descargar mapa en PNG','Download map as PNG')}</button><a href="#contact">{tr('Contactar','Get in touch')}</a></div></div>
+    <details class="lab-notes"><summary>{tr('Cómo se calcula la referencia','How the benchmark is calculated')}</summary>
       <p>{tr('Si compartes 4 de 10 fichas, compartes el 40 %. Al restar la referencia del 28,35 %, obtienes +11,7 pp. El anillo discontinuo equivale a cero de diferencia. Una raya en la lista indica un reto pendiente.', 'Sharing 4 of 10 tokens means giving 40%. Subtract the 28.35% reference and the difference is +11.7 pp. The dashed ring marks zero difference. A dash in the list means a challenge is pending.')}</p>
       <p>{tr('Comparamos la fracción del máximo que eliges. Para el cobro aplazado dividimos 10 entre tu mínimo a un mes. Cuanto menos pidas por esperar, mayor será esa proporción. Para el riesgo dividimos la distancia elegida entre 6 metros. Acertar la diana no cambia tu perfil.', 'We compare your choice as a share of the maximum. For delayed payment we divide 10 by your minimum in a month. The less extra you ask for, the higher the proportion. For risk we divide the chosen distance by 6 metres. Hitting the target does not change your profile.')}</p>
       <h3>{tr('De dónde salen las referencias','Where the benchmarks come from')}</h3>

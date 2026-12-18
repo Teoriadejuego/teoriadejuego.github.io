@@ -51,6 +51,9 @@ def check(browser, prefix, width, height):
             assert page.locator('#picker :disabled').count() == 2
         elif n < 6:
             page.locator('#next').click()
+    with page.expect_download() as downloaded:
+        page.locator('#export-map').click()
+    assert downloaded.value.path().read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
     data = page.locator('#axis-list').inner_text()
     assert page.locator('#mesh .mark').count() == 7
     small = page.locator('#mesh').bounding_box()['height']

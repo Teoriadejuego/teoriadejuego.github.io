@@ -144,7 +144,7 @@
 }
 
 /* The introduction and the five studies use the same editor. */
-.exercise-picker{display:flex;align-items:center;gap:18px;border-block:1px solid var(--rule);padding:18px 0;margin-bottom:32px}
+.exercise-picker{display:flex;flex-wrap:wrap;align-items:center;gap:18px;border-block:1px solid var(--rule);padding:18px 0;margin-bottom:32px}
 .exercise-picker>div{flex:1}
 .exercise-picker label,.exercise-picker span{display:block}
 .exercise-picker label{font-weight:650}
@@ -193,3 +193,10 @@
  .exercise-picker button{margin-left:auto;padding-inline:14px}
 }
 @media print{.exercise-picker,.case-tools{display:none}}
+
+@media screen and (prefers-color-scheme:dark) and (forced-colors:none){
+ .lesson-switch a{color:var(--ink)}
+ .lesson-switch a[aria-current]{background:#ffcb08;color:#003c1c}
+ #exercise{background:#f8faf8;color:#142f2b;color-scheme:light}
+ .exercise-picker button:hover:enabled{color:#003c1c}
+}

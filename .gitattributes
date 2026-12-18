@@ -9,3 +9,7 @@
 *.svg text eol=lf
 *.webp binary
 *.jpg binary
+*.pdf binary
+*.mp4 binary
+*.html text eol=lf
+.githooks/* text eol=lf

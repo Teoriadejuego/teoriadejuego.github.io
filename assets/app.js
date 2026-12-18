@@ -1,3 +1,23 @@
+const missing=document.querySelector('#missing-en');
+if(missing && location.pathname.includes('/en/')){
+ document.documentElement.lang='en';
+ document.title='Page not found | Antonio Alfonso';
+ const parent=missing.parentElement;
+ parent.querySelector('h1').textContent=missing.querySelector('h2').textContent;
+ parent.querySelector('a').href=missing.querySelector('a').href;
+ parent.querySelector('h1 + p').replaceWith(missing.querySelector('p'));
+ parent.querySelector('.actions').replaceWith(missing.querySelector('.actions'));
+ missing.remove();
+}
+document.querySelectorAll('.copy-citation').forEach(button=>{
+ button.hidden=false;
+ button.addEventListener('click',async()=>{
+   const en=document.documentElement.lang==='en';
+   const p=button.previousElementSibling;
+   try{await navigator.clipboard.writeText(p.textContent);button.nextElementSibling.textContent=en?'Copied':'Copiada'}
+   catch{const range=document.createRange();range.selectNodeContents(p);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);button.nextElementSibling.textContent=en?'Use your browser to copy':'Usa la opción copiar del navegador'}
+ });
+});
 document.documentElement.classList.add('js');
 const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
 const setMenu=(open,restore=false)=>{menu?.setAttribute('aria-expanded',String(open));nav?.classList.toggle('open',open);if(restore)menu?.focus()};

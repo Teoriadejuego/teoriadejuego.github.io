@@ -30,3 +30,12 @@ GitHub Actions checks the build before deploying to Pages. An explicit file inve
 ## Créditos / Credits
 
 [Fuentes, privacidad y créditos](https://antonioalfonso.org/privacy/) · [Privacy and credits](https://antonioalfonso.org/en/privacy/). Articles, data and fonts retain their respective licences.
+
+## Mantenimiento / Maintenance
+
+El contenido profesional y las fechas por página se editan en el catálogo bilingüe, con la plantilla de portada en HTML. Al cambiar una página, revisa su fecha en el campo `last_modified`. Las fechas del CV corresponden a su revisión editorial.
+
+- Weekly checks flag missing research links independently of deployment.
+- Before a release, review the public file inventory, run the tests and check the local loading budgets. Enable the repository guard in a new clone with `git config --local core.hooksPath .githooks`.
+- Every quarter, review roles, publications, data links and CVs in both languages.
+- After changing page headings, run `python tools/render_social.py` with Pillow and Playwright installed, then rebuild. Social images are only fetched by link preview clients.

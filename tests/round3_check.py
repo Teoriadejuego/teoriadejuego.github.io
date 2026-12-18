@@ -51,7 +51,7 @@ with sync_playwright() as p:
  page.route(site_url+'/assets/**',lambda route:route.fulfill(path=str(ROOT/'public/assets'/route.request.url.rsplit('/',1)[-1])))
  page.goto(BASE+'/404.html',wait_until='networkidle')
  assert page.locator('h1').inner_text()=='Esta página no está aquí.'
- assert page.locator('main a').count()==5
+ assert page.locator('main a').count()==7 and page.locator('#missing-en a').count()==3
  assert page.locator('meta[name="robots"]').get_attribute('content')=='noindex'
  page.screenshot(path=str(ROOT/'qa/404-r3.png'),full_page=True)
  # Enlarged text must not cause horizontal loss of content at the narrow supported width.

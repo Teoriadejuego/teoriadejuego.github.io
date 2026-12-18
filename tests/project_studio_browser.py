@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), page.url
     def audit():
         if not axe: return
-        page.add_script_tag(path=axe)
+        page.evaluate(Path(axe).read_text(encoding="utf8"))
         problems=page.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])""")
         if problems: errors.append((page.url,problems))
 

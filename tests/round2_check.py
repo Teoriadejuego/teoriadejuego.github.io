@@ -24,7 +24,7 @@ with sync_playwright() as p:
  assert page.locator('.publication:visible').count()==1
  page.locator('#pub-reset').click()
  assert '?' not in page.locator('a.lang').get_attribute('href')
- page.locator('#private-solutions summary').click()
+ page.locator('#private-solutions .author-details summary').click()
  assert page.locator('#private-solutions .authors-list li').count()==72
  for item in json.loads((ROOT/'data/publications.json').read_text(encoding='utf8')):
   bib=(ROOT/'public/downloads'/(item['id']+'.bib')).read_text(encoding='utf8')
@@ -47,6 +47,14 @@ with sync_playwright() as p:
  assert page.locator('[data-mean]').all_text_contents()==['12.5','15','7']
  # Switching studies and inspecting a reference solution must preserve a learner's draft.
  picker=page.locator('#exercise')
+ picker.select_option('honesty')
+ with page.expect_download() as download:
+  page.locator('#case-csv').click()
+ assert len(download.value.path().read_text(encoding='utf-8-sig').splitlines())==7
+ page.locator('#previous-case').click()
+ assert picker.input_value()=='airplanes'
+ page.locator('#previous-case').click()
+ assert picker.input_value()==''
  assert picker.locator('option').count()==6
  for key,rows in [('airplanes',3),('honesty',6),('teenslab',6),('volunteering',3),('generosity',2)]:
   picker.select_option(key)
@@ -71,7 +79,7 @@ with sync_playwright() as p:
  page.goto(BASE+'profile/',wait_until='networkidle')
  assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
  page.goto(BASE+'for-teams/',wait_until='networkidle')
- assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Publicaciones','Docencia','Perfil','Lab','Contacto']
+ assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Investigación','Docencia','Perfil','Lab','Contacto','LinkedIn']
  assert page.url==BASE+'profile/'
  assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
  assert page.locator('.fit-grid h3').count()==3 and page.locator('.fit-grid h2').count()==0
@@ -105,7 +113,7 @@ with sync_playwright() as p:
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,route)
  page.set_viewport_size({'width':1440,'height':1000})
  page.goto(BASE,wait_until='networkidle')
- assert page.locator('.home-research + .home-projects').count()==1
+ assert page.locator('.home-projects + .home-research').count()==1
  assert page.locator('.featured-paper .film').count()==4
  assert page.locator('.featured-paper h3 a').evaluate_all("els=>els.map(el=>el.hash.slice(1))")==['private-solutions','teenslab','triadic','honesty']
  assert page.locator('.compact-project .film').count()==2
@@ -132,8 +140,8 @@ with sync_playwright() as p:
  assert nojs.locator('.resource-list li:visible').count()==9
  axe_results=[]
  if AXE:
-  for route in ['', 'for-teams/','publications/','projects/pbis/','lab/','profile/','en/for-teams/']:
-   page.goto(BASE+route,wait_until='networkidle');page.add_script_tag(path=AXE)
+  for route in ['', 'for-teams/','publications/','projects/pbis/','lab/','profile/','en/for-teams/','accessibility/','teaching/','en/teaching/','lab/decisiones/']:
+   page.goto(BASE+route,wait_until='networkidle');page.evaluate(Path(AXE).read_text(encoding="utf8"))
    results=page.evaluate("async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})")
    axe_results.append({'route':route,'violations':results['violations']})
    assert not results['violations'],(route,results['violations'])
