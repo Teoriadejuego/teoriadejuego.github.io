@@ -892,9 +892,11 @@ def rss_date(value):
 def rss(lang):
  title=word('shell_research',lang)+' · Antonio Alfonso'
  url=BASE+'/'+route(lang,'publications/')
- items=''.join(f"""<item><pubDate>{rss_date(AUDIENCES['feed_dates'][p['id']])}</pubDate><title>{esc(p['title'])}</title><guid>https://doi.org/{esc(p['doi'])}</guid><link>{url}#{p['id']}</link><description>{esc(p['summary'][lang])}</description></item>""" for p in PUBS)
- notes=''.join(f"""<item><pubDate>{rss_date(entry['date'])}</pubDate><title>{esc(entry['title'][lang])}</title><guid>{url}#{entry['id']}</guid><link>{url}#{entry['id']}</link><description>{esc(entry['text'][lang])}</description></item>""" for entry in PORTFOLIO['notes'])
- items=notes+items
+ entries=[(AUDIENCES['feed_dates'][p['id']],p['title'],'https://doi.org/'+p['doi'],p['id'],p['summary'][lang]) for p in PUBS]
+ entries.extend((n['date'],n['title'][lang],url+'#'+n['id'],n['id'],n['text'][lang]) for n in PORTFOLIO['notes'])
+ items=''.join(f'<item><pubDate>{rss_date(when)}</pubDate><title>{esc(name)}</title><guid>{esc(guid)}</guid>'
+               f'<link>{url}#{slug}</link><description>{esc(summary)}</description></item>'
+               for when,name,guid,slug,summary in sorted(entries,key=lambda e:e[0],reverse=True))
  (OUT/route(lang,'feed.xml')).write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{title}</title><link>{url}</link><language>{lang}</language><description>{title}</description>{items}</channel></rss>',encoding='utf8')
 
 def legacy_redirects():

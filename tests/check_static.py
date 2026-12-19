@@ -173,6 +173,6 @@ for prefix,landing_pages in (('',('servicios','estudiantes','colaborar')),('en/'
  items=feed.findall('./channel/item')
  assert len(items)>=PUB_COUNT+1
  stamps=[parsedate_to_datetime(item.findtext('pubDate')) for item in items]
- assert all(stamp.tzinfo for stamp in stamps)
+ assert stamps==sorted(stamps,reverse=True) and all(stamp.tzinfo for stamp in stamps)
  dates.append(stamps)
 assert dates[0]==dates[1]

@@ -420,6 +420,15 @@ h2 {font-size:var(--type-title)}
 .sheet-copy .case-aside p,.sheet-details p{margin:0;color:var(--muted);line-height:1.55}
 .project-sheet .sheet-exercise .visual{display:block;background:var(--sage);border-radius:20px;padding:clamp(18px,2.2vw,34px);color:var(--deep-green)}
 .project-sheet .visual[hidden]{display:none}
+/* Keep the resource links in place while the deferred exercise loads. */
+@media screen and (scripting:enabled){
+ .sheet-exercise:has(>[data-studio][hidden])::before{
+  content:"";display:block;height:35rem;background:var(--sage);border-radius:20px
+ }
+}
+@media screen and (max-width:480px) and (scripting:enabled){
+ .sheet-exercise:has(>[data-studio][hidden])::before{height:38rem}
+}
 .try-label{font-size:var(--type-small);color:var(--petrol);display:flex;align-items:center;gap:8px;line-height:1.35}
 .try-label::before{content:"";width:9px;height:9px;background:var(--gold);border:1px solid var(--petrol);border-radius:50%;flex:none}
 .try-question{margin:12px 0 0;font-size:var(--type-heading);line-height:1.1}
