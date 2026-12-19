@@ -2,7 +2,7 @@
 
 [Español](https://antonioalfonso.org/) · [English](https://antonioalfonso.org/en/) · [LinkedIn](https://www.linkedin.com/in/aalfonsoc/)
 
-Economía experimental, análisis de redes y herramientas de datos. El sitio reúne proyectos interactivos, artículos con sus datos de investigación y ejercicios de R y Python.
+Economía experimental en la Universidad de Sevilla. El sitio reúne [servicios de investigación](https://antonioalfonso.org/servicios/), [propuestas para estudiantes](https://antonioalfonso.org/estudiantes/) y [vías de colaboración](https://antonioalfonso.org/colaborar/), con datos abiertos y ejercicios de R y Python.
 
 [![Portada de Antonio Alfonso con red interactiva](screens/home.webp)](https://antonioalfonso.org/)
 
@@ -41,7 +41,7 @@ python tests/check_static.py
 python tools/check_browser.py --firefox
 ```
 
-GitHub Actions checks the build before deploying to Pages. Mobile Lighthouse checks on both homepages enforce budgets of 2.5 seconds for LCP, 0.1 for CLS and 425,000 transferred bytes. An explicit file inventory and SHA-256 manifest keep source files out of the deployment and verify the published bytes.
+GitHub Actions checks the build before deploying to Pages. Mobile Lighthouse checks on both homepages, the SONAR project and the decision lab enforce budgets of 2.5 seconds for LCP, 0.1 for CLS and 425,000 transferred bytes. An explicit file inventory and SHA-256 manifest keep source files out of the deployment and verify the published bytes.
 
 ## Créditos / Credits
 

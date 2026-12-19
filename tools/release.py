@@ -58,7 +58,10 @@ OPTIONAL_MEDIA = (
     'triadic-400.avif',
     'triadic.avif',
 )
-ASSETS = OPTIONAL_MEDIA + (
+RESEARCH_MEDIA = ('servicios-es.pdf','servicios-en.pdf','social-es-servicios.jpg',
+                  'social-es-estudiantes.jpg','social-es-colaborar.jpg','social-en-services.jpg',
+                  'social-en-students.jpg','social-en-collaborate.jpg')
+ASSETS = RESEARCH_MEDIA + OPTIONAL_MEDIA + (
     "sonar-es.mp4", "sonar-en.mp4",
     'atlas-400.webp',
     'honesty-400.webp',
@@ -143,7 +146,7 @@ TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.json', '.xml', '.txt', '.bib'
 # Former Google Sites links with search traffic. Keep these out of the bilingual sitemap.
 LEGACY_ROUTES = {'en/lab/decisiones/':'en/lab/decisions/', 'english/': 'en/', 'papers/': 'publications/',
                  'for-teams/': 'profile/', 'en/for-teams/': 'en/profile/'}
-MAIN_ROUTES = ('','teaching/','accessibility/', 'projects/', 'publications/', 'r/', 'python/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
+MAIN_ROUTES = ('','servicios/','estudiantes/','colaborar/','teaching/','accessibility/', 'projects/', 'publications/', 'r/', 'python/', 'profile/', 'lab/', 'lab/decisiones/', 'privacy/')
 RESOURCE_SLUGS = {
     'aero_risk': 'aero-risk',
     'arquitectura-datos-python-ciencia-abierta': 'open-data',
@@ -151,8 +154,8 @@ RESOURCE_SLUGS = {
     'escaperoom': 'antes-de-contar',
 }
 MAIN_ROUTES += tuple('projects/' + slug + '/' for slug in (*RESOURCE_SLUGS.values(), 'gala'))
-MAX_PUBLIC_BYTES = 4_550_000
-MAX_ASSET_BYTES = 3_950_000
+MAX_PUBLIC_BYTES = 5_100_000
+MAX_ASSET_BYTES = 4_350_000
 SECRET = re.compile(r'github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|[A-Za-z]:[\\/]+Users[\\/]+', re.I)
 
 
@@ -191,6 +194,9 @@ def linklike(path):
 def expected_paths(content):
     routes = MAIN_ROUTES + tuple('projects/' + p['id'] + '/' for p in content['projects'])
     paths = {prefix + route + 'index.html' for prefix in ('', 'en/') for route in routes}
+    for es,en in [('servicios','services'),('estudiantes','students'),('colaborar','collaborate')]:
+        paths.remove('en/'+es+'/index.html')
+        paths.add('en/'+en+'/index.html')
     paths.add('en/lab/decisions/index.html')
     paths.update(route + 'index.html' for route in LEGACY_ROUTES)
     paths.update('assets/' + name for name in ASSETS)
@@ -243,11 +249,12 @@ def inspect_tree(output, content, include_manifest=True):
         raise ReleaseError('ARTIFACT_CONTROL: deployment sentinel must be empty')
     # Bound optional video and alternative encodings separately from the original site.
     optional = sum(len(files['assets/' + name]) for name in OPTIONAL_MEDIA)
-    if optional > 1_400_000 or sum(map(len, files.values())) - optional > 3_150_000:
+    research = sum(len(files['assets/' + name]) for name in RESEARCH_MEDIA)
+    if research > 510_000 or optional > 1_400_000 or sum(map(len, files.values())) - optional - research > 3_300_000:
         raise ReleaseError('BUDGET_PUBLIC: check core and optional media separately')
     if sum(map(len, files.values())) > MAX_PUBLIC_BYTES:
         raise ReleaseError('BUDGET_PUBLIC: public artifact exceeds its reviewed byte budget')
-    if sum(len(data) for name, data in files.items() if name.startswith('assets/')) > min(MAX_ASSET_BYTES,2_550_000 + optional):
+    if sum(len(data) for name, data in files.items() if name.startswith('assets/')) > min(MAX_ASSET_BYTES,2_550_000 + optional + research):
         raise ReleaseError('BUDGET_ASSETS: assets exceed their reviewed byte budget')
     for name, data in files.items():
         if Path(name).suffix in TEXT_SUFFIXES:

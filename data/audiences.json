@@ -1,0 +1,756 @@
+{
+  "services": [
+    {
+      "es": "Servicios",
+      "en": "Services"
+    },
+    {
+      "es": "Estudios para tomar decisiones",
+      "en": "Research for better decisions"
+    },
+    {
+      "es": "¿Funcionaría mejor otra versión de un programa? Trabajo con equipos que necesitan decidir qué cambiar, a quién le ayuda y cómo comprobarlo.",
+      "en": "Would a different version of a programme work better? I work with teams that need to decide what to change, who benefits and how to find out."
+    },
+    {
+      "es": "Encargar un estudio",
+      "en": "Commission a study"
+    },
+    {
+      "es": "Encargo de estudio",
+      "en": "Research enquiry"
+    },
+    {
+      "es": "Servicios de investigación y evaluación de programas",
+      "en": "Research services and programme evaluation"
+    },
+    {
+      "es": "Diseño experimental, evaluación de programas, encuestas y redes para centros educativos, administraciones y organizaciones.",
+      "en": "Experimental design, programme evaluation, surveys and network analysis for schools, public bodies and organisations."
+    }
+  ],
+  "students": [
+    {
+      "es": "Estudiantes",
+      "en": "Students"
+    },
+    {
+      "es": "¿Qué te gustaría investigar?",
+      "en": "What would you like to study?"
+    },
+    {
+      "es": "Una buena pregunta de TFG, TFM o tesis empieza por algo que puedas comparar. Elige un tema y prueba el ejemplo antes de preparar tu propuesta.",
+      "en": "A good dissertation or thesis starts with a comparison you can make. Pick a topic and try the example before drafting a proposal."
+    },
+    {
+      "es": "Consultar dirección de TFG, TFM o tesis",
+      "en": "Ask about supervision"
+    },
+    {
+      "es": "Propuesta de TFG, TFM o tesis",
+      "en": "Dissertation or thesis proposal"
+    },
+    {
+      "es": "Dirección de TFG, TFM y tesis en economía experimental",
+      "en": "Dissertation and PhD supervision in experimental economics"
+    },
+    {
+      "es": "Cinco temas con ejemplos y requisitos, cómo proponer un trabajo y recursos para empezar con R y Python.",
+      "en": "Five topics with examples, prerequisites and guidance on proposing a dissertation or thesis, plus resources in R and Python."
+    }
+  ],
+  "collaborate": [
+    {
+      "es": "Colaborar",
+      "en": "Collaborate"
+    },
+    {
+      "es": "Preguntas para investigar juntos",
+      "en": "Questions to explore together"
+    },
+    {
+      "es": "Busco grupos de investigación y centros educativos interesados en contrastar un resultado en otro contexto o en diseñar un estudio desde cero.",
+      "en": "I welcome research groups and schools interested in testing a finding in a new setting or designing a study from scratch."
+    },
+    {
+      "es": "Colaborar en investigación",
+      "en": "Propose a collaboration"
+    },
+    {
+      "es": "Propuesta de colaboración científica",
+      "en": "Research collaboration"
+    },
+    {
+      "es": "Colaboración en economía del comportamiento y datos abiertos",
+      "en": "Behavioural economics collaborations and open data"
+    },
+    {
+      "es": "Preguntas de investigación, datos con DOI, materiales de replicación y seminarios de economía del comportamiento.",
+      "en": "Research questions, datasets with DOIs, replication materials and seminars in behavioural economics."
+    }
+  ],
+  "services_list": [
+    {
+      "es": [
+        "Diseño y análisis de experimentos",
+        "¿Qué efecto tiene mostrar a alguien lo que hace el resto del grupo?",
+        "Protocolo, cálculo de muestra y plan de análisis. El piloto permite revisar instrucciones antes del trabajo de campo.",
+        "De 2 a 4 semanas para el diseño",
+        "SONAR",
+        "projects/sonar/"
+      ],
+      "en": [
+        "Experimental design and analysis",
+        "What changes when participants see what the rest of the group does?",
+        "Protocol, sample size calculation and analysis plan. A pilot helps refine the instructions before fieldwork.",
+        "2–4 weeks for design",
+        "SONAR",
+        "projects/sonar/"
+      ]
+    },
+    {
+      "es": [
+        "Evaluación de programas",
+        "¿Mejora el programa los resultados del alumnado y para quién funciona mejor?",
+        "Definición de indicadores, estrategia de comparación e informe con estimaciones e incertidumbre. Si los datos no permiten atribuir el cambio al programa, explico el límite.",
+        "De 4 a 8 semanas con datos disponibles",
+        "TeensLab · medición escolar",
+        "projects/teenslab/"
+      ],
+      "en": [
+        "Programme evaluation",
+        "Does the programme improve outcomes for pupils, and who benefits most?",
+        "Outcome measures, comparison strategy and a report with estimates and uncertainty. If the data cannot establish causation, I explain why.",
+        "4–8 weeks with data in place",
+        "TeensLab · school measurement",
+        "projects/teenslab/"
+      ]
+    },
+    {
+      "es": [
+        "Encuestas de preferencias",
+        "¿Cómo medir paciencia o riesgo sin que la redacción decida la respuesta?",
+        "Selección de instrumentos publicados, adaptación, piloto y diccionario de variables. Reviso si la evidencia de validez se aplica a la población destinataria.",
+        "De 2 a 4 semanas para el piloto",
+        "Aviones de papel · riesgo",
+        "projects/aero-risk/"
+      ],
+      "en": [
+        "Preference surveys",
+        "How can we measure patience or risk without the wording driving the response?",
+        "Selection of published instruments, adaptation, pilot and data dictionary. I check whether the evidence for validity applies to the target population.",
+        "2–4 weeks for the pilot",
+        "Paper planes · risk",
+        "projects/aero-risk/"
+      ]
+    },
+    {
+      "es": [
+        "Redes en aulas y organizaciones",
+        "¿Qué relaciones faltan en el mapa porque alguien no ha respondido?",
+        "Mapa agregado, diagnóstico de cobertura y guía de interpretación para el equipo. El análisis evita etiquetar a personas a partir de respuestas incompletas.",
+        "De 3 a 5 semanas con datos disponibles",
+        "PBIS · prototipo",
+        "projects/pbis/"
+      ],
+      "en": [
+        "Networks in schools and organisations",
+        "Which connections are missing from the map because someone did not respond?",
+        "An aggregate map, a coverage check and a guide for interpreting the results. The analysis avoids labelling individuals on incomplete evidence.",
+        "3–5 weeks with data in place",
+        "PBIS · prototype",
+        "projects/pbis/"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "es": [
+        "Pregunta",
+        "Una página con la decisión, la población y el indicador principal."
+      ],
+      "en": [
+        "Question",
+        "A one-page brief defining the decision, population and primary outcome."
+      ]
+    },
+    {
+      "es": [
+        "Diseño",
+        "Protocolo, tamaño de muestra y prerregistro cuando proceda."
+      ],
+      "en": [
+        "Design",
+        "Protocol, sample size and preregistration where appropriate."
+      ]
+    },
+    {
+      "es": [
+        "Recogida",
+        "Piloto, trabajo de campo y registro de incidencias y calidad."
+      ],
+      "en": [
+        "Data collection",
+        "A pilot, fieldwork and a record of incidents and quality checks."
+      ]
+    },
+    {
+      "es": [
+        "Entrega",
+        "Informe, código y datos documentados en el nivel de acceso autorizado."
+      ],
+      "en": [
+        "Delivery",
+        "A report, code and documented data at the authorised level of access."
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "es": [
+        "Honestidad y normas sociales",
+        "¿Cambia lo que declaramos si conocemos la respuesta de otra persona?",
+        "TFG · Comparar proporciones y distinguir una declaración de una observación.",
+        "SONAR",
+        "projects/sonar/"
+      ],
+      "en": [
+        "Honesty and social norms",
+        "Does knowing someone else’s response change what we report?",
+        "Undergraduate · Compare proportions and distinguish a report from an observation.",
+        "SONAR",
+        "projects/sonar/"
+      ]
+    },
+    {
+      "es": [
+        "Redes en el aula",
+        "¿Se mantiene una conclusión sobre la red cuando faltan respuestas?",
+        "TFM o tesis · Manejo de matrices en R o Python. Se puede empezar con datos simulados.",
+        "PBIS",
+        "projects/pbis/"
+      ],
+      "en": [
+        "Classroom networks",
+        "Does a finding about a network hold when responses are missing?",
+        "Master’s or PhD · Matrix operations in R or Python. You can start with simulated data.",
+        "PBIS",
+        "projects/pbis/"
+      ]
+    },
+    {
+      "es": [
+        "Preferencias en la adolescencia",
+        "¿Cómo cambia la relación entre paciencia y riesgo según la edad?",
+        "TFG o TFM · Estadística descriptiva y tratamiento de valores ausentes.",
+        "TeensLab",
+        "projects/teenslab/"
+      ],
+      "en": [
+        "Adolescent preferences",
+        "How does the relationship between patience and risk vary with age?",
+        "Undergraduate or master’s · Descriptive statistics and handling missing values.",
+        "TeensLab",
+        "projects/teenslab/"
+      ]
+    },
+    {
+      "es": [
+        "Sistemas de votación",
+        "¿Cuándo cambia el ganador si las preferencias siguen siendo las mismas?",
+        "TFG · Tablas de frecuencias y reglas de votación. No hace falta programar para empezar.",
+        "GALA",
+        "projects/gala/"
+      ],
+      "en": [
+        "Voting systems",
+        "When can the winner change without any change in preferences?",
+        "Undergraduate · Frequency tables and voting rules. Coding is optional at first.",
+        "GALA",
+        "projects/gala/"
+      ]
+    },
+    {
+      "es": [
+        "Decisiones bajo riesgo",
+        "¿En qué momento deja de compensar un premio mayor si baja la probabilidad de ganar?",
+        "TFG o TFM · Probabilidad, valor esperado y representación gráfica.",
+        "AERO-RISK",
+        "projects/aero-risk/"
+      ],
+      "en": [
+        "Risky choices",
+        "When does a bigger prize stop compensating for a lower chance of winning?",
+        "Undergraduate or master’s · Probability, expected value and visualisation.",
+        "AERO-RISK",
+        "projects/aero-risk/"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "es": [
+        "Honestidad",
+        "¿Cambia el efecto de una norma social si la información procede de un grupo cercano?",
+        "Equipos que puedan comparar mensajes y grupos de referencia.",
+        "SONAR",
+        "projects/sonar/"
+      ],
+      "en": [
+        "Honesty",
+        "Does a social norm have a different effect when the information comes from a familiar group?",
+        "Teams able to compare messages and reference groups.",
+        "SONAR",
+        "projects/sonar/"
+      ]
+    },
+    {
+      "es": [
+        "Relaciones en el aula",
+        "¿Qué parte de la aparente desconexión de un aula se explica por la falta de respuestas?",
+        "Centros interesados en repetir la medición y revisar su cobertura.",
+        "PBIS",
+        "projects/pbis/"
+      ],
+      "en": [
+        "Classroom relationships",
+        "How much apparent disconnection in a classroom is due to missing responses?",
+        "Schools interested in repeating the measurement and checking coverage.",
+        "PBIS",
+        "projects/pbis/"
+      ]
+    },
+    {
+      "es": [
+        "Cooperación",
+        "¿Qué ocurre con la inversión colectiva si el acceso a la protección individual es desigual?",
+        "Grupos que trabajen en riesgo climático o bienes públicos.",
+        "Experimento en 34 países",
+        "projects/collective-action/"
+      ],
+      "en": [
+        "Cooperation",
+        "What happens to collective investment when access to private protection is unequal?",
+        "Groups studying climate risk or public goods.",
+        "Experiment in 34 countries",
+        "projects/collective-action/"
+      ]
+    },
+    {
+      "es": [
+        "Preferencias y aprendizaje",
+        "¿Se mantiene la asociación entre paciencia y creatividad al cambiar la tarea?",
+        "Investigadores con experiencia en medición y replicación en centros educativos.",
+        "Estudio sobre creatividad",
+        "publications/#delay"
+      ],
+      "en": [
+        "Preferences and learning",
+        "Does the association between patience and creativity survive a change of task?",
+        "Researchers experienced in measurement and replication in schools.",
+        "Creativity study",
+        "publications/#delay"
+      ]
+    }
+  ],
+  "talks": [
+    {
+      "es": [
+        "El precio de protegerse a solas",
+        "Cómo cambia la cooperación cuando cada persona puede pagar por protegerse."
+      ],
+      "en": [
+        "The price of going it alone",
+        "How cooperation changes when people can pay for their own protection."
+      ]
+    },
+    {
+      "es": [
+        "Lo que no vemos en una red escolar",
+        "Cómo distinguir la ausencia de vínculos de la ausencia de respuestas."
+      ],
+      "en": [
+        "What a classroom network leaves out",
+        "How to distinguish missing ties from missing responses."
+      ]
+    },
+    {
+      "es": [
+        "¿Mide el dado la honestidad?",
+        "Qué aprendemos al invertir los premios sin cambiar las caras del dado."
+      ],
+      "en": [
+        "Does a die measure honesty?",
+        "What reversing the rewards can reveal without changing the die."
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "es": [
+        "RIHM",
+        "15 min · Iniciación",
+        "Pide una propuesta de reparto. Compara la clase con la referencia internacional y discutid qué información se pierde al promediar.",
+        "projects/rihm/"
+      ],
+      "en": [
+        "RIHM",
+        "15 min · Introductory",
+        "Ask for a proposed split. Compare the class with the international benchmark and discuss what averaging conceals.",
+        "projects/rihm/"
+      ]
+    },
+    {
+      "es": [
+        "AERO-RISK",
+        "20 min · Probabilidad básica",
+        "Antes de lanzar, pide una predicción. Calculad el premio esperado de cada distancia y comparadlo con la decisión inicial.",
+        "projects/aero-risk/"
+      ],
+      "en": [
+        "AERO-RISK",
+        "20 min · Basic probability",
+        "Ask for a prediction before the throw. Calculate expected rewards at each distance and compare them with the initial choice.",
+        "projects/aero-risk/"
+      ]
+    },
+    {
+      "es": [
+        "Reto de decisiones",
+        "10 min · Iniciación",
+        "Cada participante completa los siete retos. Comentad cómo afecta el contexto sin pedir que nadie comparta su perfil ni usarlo como calificación.",
+        "lab/decisiones/"
+      ],
+      "en": [
+        "Decision challenge",
+        "10 min · Introductory",
+        "Each participant completes seven challenges. Discuss context without requiring anyone to share their profile or using it for grading.",
+        "lab/decisiones/"
+      ]
+    }
+  ],
+  "process_title": {
+    "es": "Del primer contacto a la entrega",
+    "en": "From first contact to delivery"
+  },
+  "process_text": {
+    "es": "Envíame la decisión que necesitas tomar, a quién afecta, los datos disponibles y la fecha que manejas. Revisaremos la viabilidad y el alcance antes de acordar presupuesto y calendario. Los plazos de cada ejemplo son orientativos para esa fase y no incluyen autorizaciones ni captación de participantes.",
+    "en": "Tell me what decision you face, who it affects, what data you have and when you need an answer. We will assess feasibility and scope before agreeing a budget or timetable. Indicative timings cover the stated stage and exclude approvals and recruitment."
+  },
+  "path_title": {
+    "es": "Cómo formalizar un estudio",
+    "en": "Arranging a study"
+  },
+  "path_text": {
+    "es": "La vía institucional se consulta con la Universidad de Sevilla. Cuando procede, la Fundación de Investigación de la Universidad de Sevilla (FIUS) puede gestionar el contrato, como en SONAR con Fundación Cotec. Escribir aquí inicia una conversación y no implica aceptación del encargo.",
+    "en": "The University of Seville can advise on the appropriate institutional route. Where applicable, its research foundation (FIUS) can manage the agreement, as in SONAR with Fundación Cotec. An enquiry carries no commitment."
+  },
+  "workshop": {
+    "es": "Talleres para equipos",
+    "en": "Team workshops"
+  },
+  "workshop_text": {
+    "es": "Podemos trabajar con una pregunta de vuestro equipo y salir del taller con un diseño experimental o cuasiexperimental. En 2024 impartí formación sobre estos métodos en la Universidad Complutense de Madrid.",
+    "en": "Bring a question from your team and leave with a draft experimental or quasi-experimental design. I taught a course on these methods at Universidad Complutense de Madrid in 2024."
+  },
+  "apply": {
+    "es": "Cómo proponer un trabajo",
+    "en": "Proposing a research project"
+  },
+  "apply_text": {
+    "es": "Escríbeme antes de que cierre el plazo de asignación de tu centro. Indica titulación, universidad, tipo de trabajo y fecha de entrega. En una página, plantea una pregunta, qué compararías y con qué datos. Resume las asignaturas de métodos que hayas cursado. No adjuntes el expediente ni datos personales de participantes en el primer mensaje.",
+    "en": "Contact me before your department’s allocation deadline. Include your degree, university, type of project and deadline. In one page, explain the question, comparison and data. Mention relevant methods courses. Please leave transcripts and participants’ personal details out of the first message."
+  },
+  "mentoring": {
+    "es": "He tutorizado a 16 estudiantes internos en Loyola Behavioral Lab y he dirigido trabajos de fin de grado. La disponibilidad y la posibilidad de dirigir un TFG, TFM o tesis dependen de la normativa de tu titulación, las plazas y el calendario del centro.",
+    "en": "I have mentored 16 student interns at Loyola Behavioral Lab and supervised undergraduate dissertations. Supervision depends on programme rules, available places and departmental deadlines."
+  },
+  "opportunities": {
+    "es": "Si te interesa colaborar en experimentos o preparar una beca de colaboración, cuéntame qué te gustaría aprender y tu disponibilidad.",
+    "en": "If you are interested in helping with experiments or applying for a research placement, tell me what you would like to learn and when you are available."
+  },
+  "classes_title": {
+    "es": "Tres actividades para el aula",
+    "en": "Three classroom activities"
+  },
+  "class_text": {
+    "es": "Duraciones sugeridas para una sesión con debate. Antes de empezar, abre el ejemplo y decide qué compararéis al terminar.",
+    "en": "Suggested timings include discussion. Before starting, open the example and agree what to compare at the end."
+  },
+  "course": {
+    "es": "Estadística · Grado en Economía, primer curso, segundo cuatrimestre. Para pedir tutoría, indica tu grupo, la duda y dos franjas horarias.",
+    "en": "Statistics · First year of the Economics degree, second semester. To request a tutorial, include your class group, your question and two possible times."
+  },
+  "reuse": {
+    "es": "Datos para reutilizar",
+    "en": "Data for reuse"
+  },
+  "data_text": {
+    "es": "Para citar un conjunto, sigue la ficha del DOI con autores, año, título y versión. Distingue la referencia de los datos de la del artículo. Si quieres replicar un análisis, indícame qué resultado te interesa contrastar.",
+    "en": "Use the DOI record for authors, year, title and version. Cite the dataset separately from the paper. If you plan a replication, tell me which result you would like to test."
+  },
+  "materials": {
+    "es": "Para replicar en otro centro",
+    "en": "Replicating at another school"
+  },
+  "materials_text": {
+    "es": "La colección escolar incluye siete cuestionarios y dos documentos de presentación y consentimiento. Empieza por la guía del centro y revisa el protocolo de cada tarea. Comprueba la licencia de cada ficha, conserva la atribución y acuerda las autorizaciones y el consentimiento necesarios antes de recoger datos.",
+    "en": "The school collection includes seven questionnaires and two briefing and consent documents. Start with the school briefing and the protocol for each task. Check individual licences, retain attribution and arrange the necessary approvals and consent before collecting data."
+  },
+  "seminars": {
+    "es": "Seminarios para departamentos",
+    "en": "Departmental seminars"
+  },
+  "partners": {
+    "es": "Me interesa hablar con equipos que preparen convocatorias en educación, redes o comportamiento. Podemos empezar con una réplica, un seminario o una pregunta compartida.",
+    "en": "I welcome conversations with teams preparing proposals on education, networks or behaviour. A replication, seminar or joint question is a good starting point."
+  },
+  "factsheet": {
+    "es": "Ficha de servicios · PDF",
+    "en": "Research services · PDF"
+  },
+  "studies": {
+    "es": "Estudios y ejemplos",
+    "en": "Studies and examples"
+  },
+  "choose": {
+    "es": "Temas para empezar",
+    "en": "Starting points"
+  },
+  "lines": {
+    "es": "Líneas abiertas",
+    "en": "Open questions"
+  },
+  "cover": {
+    "es": "Los estudios",
+    "en": "Studies"
+  },
+  "mail_title": {
+    "es": "¿Qué tienes en mente?",
+    "en": "What are you working on?"
+  },
+  "location": {
+    "es": "Sevilla · Español e inglés · Colaboración presencial y a distancia",
+    "en": "Seville · Spanish and English · In person and remote"
+  },
+  "overview": {
+    "es": "Investigación, docencia y colaboración",
+    "en": "Research, teaching and collaboration"
+  },
+  "project_with": {
+    "es": "Proyectos con",
+    "en": "Projects with"
+  },
+  "funding": {
+    "es": "Financiación y colaboraciones",
+    "en": "Funding and partnerships"
+  },
+  "nav_title": {
+    "es": "Elige cómo participar",
+    "en": "Choose how to take part"
+  },
+  "other": {
+    "es": "Más recursos",
+    "en": "More resources"
+  },
+  "cv": {
+    "es": "CV profesional",
+    "en": "Professional CV"
+  },
+  "course_title": {
+    "es": "Estadística en la Universidad de Sevilla",
+    "en": "Statistics at the University of Seville"
+  },
+  "tutorial": {
+    "es": "Solicitar tutoría",
+    "en": "Request a tutorial"
+  },
+  "guidance": {
+    "es": "Gestión de proyectos en la Universidad de Sevilla",
+    "en": "Research support at the University of Seville"
+  },
+  "label_doi": {
+    "es": "Datos y DOI",
+    "en": "Data and DOI"
+  },
+  "licence": {
+    "es": "Licencia",
+    "en": "Licence"
+  },
+  "cite": {
+    "es": "Citar",
+    "en": "Cite"
+  },
+  "campus": {
+    "es": "Guía de la asignatura",
+    "en": "Course information"
+  },
+  "notice": {
+    "es": "Algunas propuestas de investigación se tramitan por la vía institucional de la Universidad de Sevilla o de FIUS. Esta web no formaliza contratos ni recibe pagos.",
+    "en": "Some research proposals are handled through the University of Seville or FIUS. This site does not enter into agreements or take payments."
+  },
+  "research_cv": {
+    "es": "CV académico",
+    "en": "Academic CV (Spanish)"
+  },
+  "read_example": {
+    "es": "Ver ejemplo",
+    "en": "View example"
+  },
+  "skill_PNAS": {
+    "es": "Diseño de incentivos",
+    "en": "Incentive design"
+  },
+  "methods": {
+    "private-solutions": {
+      "es": "Análisis de incentivos",
+      "en": "Incentive analysis"
+    },
+    "teenslab": {
+      "es": "Calidad de datos",
+      "en": "Data quality"
+    },
+    "triadic": {
+      "es": "Predicción en redes",
+      "en": "Network prediction"
+    },
+    "honesty": {
+      "es": "Diseño experimental",
+      "en": "Experimental design"
+    }
+  },
+  "stills": {
+    "pbis": {
+      "es": "Red de puntos verdes y dorados conectados que representa las relaciones en un aula.",
+      "en": "Green and gold nodes joined in a network representing classroom relationships."
+    },
+    "rihm": {
+      "es": "Ábaco con cuentas de tres colores repartidas en varias filas.",
+      "en": "An abacus with three colours of beads distributed across several rows."
+    },
+    "honesty": {
+      "es": "Dos dados, uno blanco y otro amarillo, con resultados distintos.",
+      "en": "A white die and a yellow die showing different outcomes."
+    },
+    "teenslab": {
+      "es": "Péndulo de cinco esferas con la última separada de las demás.",
+      "en": "A five-ball Newton’s cradle with one ball swinging away from the others."
+    },
+    "triadic": {
+      "es": "Tres nodos forman un triángulo que destaca una amistad compartida.",
+      "en": "Three nodes form a triangle highlighting a mutual friendship."
+    },
+    "private-solutions": {
+      "es": "Una esfera dorada central rodeada de esferas menores en distintas órbitas.",
+      "en": "A central gold sphere surrounded by smaller spheres in separate orbits."
+    }
+  },
+  "credits": {
+    "private-solutions": {
+      "es": "Participé en el estudio, aporté herramientas de análisis y contribuí a la redacción. La declaración de autoría atribuye el análisis de los datos a Eugene Malthouse.",
+      "en": "I helped conduct the study, contributed analytical tools and took part in writing the paper. The author statement credits Eugene Malthouse with data analysis."
+    },
+    "teenslab": {
+      "es": "Participé en la conceptualización del experimento, la recogida de datos, el análisis formal y la revisión del manuscrito.",
+      "en": "I contributed to conceptualisation, investigation, formal analysis and review of the manuscript."
+    },
+    "triadic": {
+      "es": "Participé en la recogida de datos y la redacción del artículo.",
+      "en": "I helped collect the data and write the paper."
+    }
+  },
+  "credit": {
+    "es": "Mi contribución · síntesis según CRediT",
+    "en": "My contribution · CRediT summary"
+  },
+  "feed_dates": {
+    "delay": "2026-11-07",
+    "private-solutions": "2026-03-20",
+    "voting": "2025-06-19",
+    "baking": "2025-07-27",
+    "teenslab": "2025-01-03",
+    "airplanes": "2024-01-24",
+    "climate": "2024-02-14",
+    "teen-experiments": "2023-06-12",
+    "triadic": "2023-03-22",
+    "honesty": "2022-03-14",
+    "generosity": "2022-01-12",
+    "volunteering": "2021-04-19"
+  },
+  "other_data": {
+    "es": "Otros materiales de replicación sin licencia verificada en esta tabla se enlazan desde cada artículo.",
+    "en": "Other replication materials without a verified licence in this table are linked from individual papers."
+  },
+  "deposits": {
+    "10.5281/zenodo.13720112": {
+      "year": 2024,
+      "publisher": "Zenodo"
+    },
+    "10.17632/yb9k42yxn6.1": {
+      "year": 2021,
+      "publisher": "Mendeley"
+    },
+    "10.17632/ts9xtrfyc4.1": {
+      "year": 2024,
+      "publisher": "Mendeley Data"
+    },
+    "10.5281/zenodo.7647000": {
+      "year": 2023,
+      "publisher": "Zenodo"
+    },
+    "10.17632/mtxcrx5j52.1": {
+      "year": 2021,
+      "publisher": "Mendeley"
+    },
+    "10.17632/tdv7n6kvc7.1": {
+      "year": 2021,
+      "publisher": "Mendeley"
+    },
+    "10.5281/zenodo.23400168": {
+      "year": 2026,
+      "publisher": "Zenodo"
+    },
+    "10.5061/dryad.cnp5hqc4x": {
+      "year": 2022,
+      "publisher": "Dryad"
+    }
+  },
+  "service_stage": {
+    "es": "Plazos ilustrativos, sujetos a la disponibilidad del equipo y a la aprobación del estudio.",
+    "en": "Illustrative timings, subject to team availability and study approval."
+  },
+  "dataset_names": {
+    "10.5281/zenodo.13720112": {
+      "es": "TeensLab",
+      "en": "TeensLab"
+    },
+    "10.17632/yb9k42yxn6.1": {
+      "es": "Aviones de papel",
+      "en": "Paper planes"
+    },
+    "10.17632/ts9xtrfyc4.1": {
+      "es": "Riesgo climático",
+      "en": "Climate risk"
+    },
+    "10.5281/zenodo.7647000": {
+      "es": "Amistades compartidas",
+      "en": "Mutual friends"
+    },
+    "10.17632/mtxcrx5j52.1": {
+      "es": "Honestidad y premios",
+      "en": "Honesty and rewards"
+    },
+    "10.5061/dryad.cnp5hqc4x": {
+      "es": "Generosidad y pandemia",
+      "en": "Generosity and COVID-19"
+    },
+    "10.17632/tdv7n6kvc7.1": {
+      "es": "Voluntariado y empleo",
+      "en": "Volunteering and employment"
+    },
+    "10.5281/zenodo.23400168": {
+      "es": "The Risk of Numbers",
+      "en": "The Risk of Numbers"
+    }
+  }
+}

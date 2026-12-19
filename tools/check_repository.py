@@ -11,7 +11,7 @@ PUBLIC.update('assets/'+name for name in ASSETS)
 PUBLIC.update('data/'+name for name in ('opening.html','portfolio.json','site.json','projects.json',
               'datasets.json','publications.json','resources.json','software.json','working-papers.json'))
 
-PUBLIC.update(('screens/home.webp','screens/sonar.webp','data/labels.json'))
+PUBLIC.update(('data/templates/art_students.html','data/templates/art_services.html','data/templates/art_collaborate.html','data/audiences.json','data/templates/audience.html','screens/home.webp','screens/sonar.webp','data/labels.json'))
 PUBLIC.update('data/templates/'+name+'.html' for name in (
     'accessibility',
     'article',

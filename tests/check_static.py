@@ -70,6 +70,9 @@ for f,p in pages.items():
   assert (ROOT/'assets'/('social-'+social+'.jpg')).is_file()
   assert BASE+'/assets/social-'+social+'.jpg' in f.read_text(encoding='utf8')
   if route in ('','en/','profile/','en/profile/'):
+   assert any(href.endswith('cv-academico-antonio-alfonso.pdf') for href in p.links)
+   assert any(href.endswith('servicios-'+p.lang+'.pdf') for href in p.links)
+  if route in ('profile/','en/profile/'):
    assert any(href.endswith('cv-antonio-alfonso-'+p.lang+'.pdf') for href in p.links)
   if route in ('','en/','profile/','en/profile/'):
    assert p.jsons[0]['@type']=='ProfilePage'
@@ -81,7 +84,9 @@ for f,p in pages.items():
   assert p.canonical==[BASE+'/'+route],('Canonical mismatch',route)
   key=(route[3:] if route.startswith('en/') else route).replace('lab/decisions/','lab/decisiones/')
   assert p.lang==('en' if route.startswith('en/') else 'es'),('Language mismatch',route)
-  assert p.alternates=={'es':BASE+'/'+key,'en':BASE+'/en/'+key.replace('lab/decisiones/','lab/decisions/'),'x-default':BASE+'/'+key},('Language alternatives',route)
+  english={'servicios/':'services/','estudiantes/':'students/','colaborar/':'collaborate/'}
+  key={v:k for k,v in english.items()}.get(key,key)
+  assert p.alternates=={'es':BASE+'/'+key,'en':BASE+'/en/'+english.get(key,key.replace('lab/decisiones/','lab/decisions/')),'x-default':BASE+'/'+key},('Language alternatives',route)
  for href in p.links:
   u=urlsplit(href)
   if u.scheme or u.netloc:
@@ -151,3 +156,23 @@ for pub in source_pubs:
  assert 'author={'+' and '.join(a['family']+', '+a['given'] for a in pub['author_parts'])+'}' in citation
 assert 'Hernando de Larramendi, Miguel' in (ROOT/'downloads/publications.bib').read_text(encoding='utf8')
 print(f'Bibliography: author order and compound family names verified for all {PUB_COUNT} papers.')
+
+# Each entry point works without scripts. The two feeds should have matching dates.
+from email.utils import parsedate_to_datetime
+from urllib.parse import parse_qs
+dates=[]
+for prefix,landing_pages in (('',('servicios','estudiantes','colaborar')),('en/',('services','students','collaborate'))):
+ home=pages[ROOT/prefix/'index.html']
+ for slug in landing_pages:
+  assert slug+'/' in home.links
+  landing=pages[ROOT/prefix/slug/'index.html']
+  assert any(record['@type']=='ItemList' and len(record['itemListElement'])>=4 for record in landing.jsons)
+  subjects={parse_qs(urlsplit(url).query).get('subject',[''])[0] for url in landing.links if url.startswith('mailto:')}
+  assert len(subjects)>=3 and '' not in subjects
+ feed=ET.parse(ROOT/prefix/'feed.xml')
+ items=feed.findall('./channel/item')
+ assert len(items)>=PUB_COUNT+1
+ stamps=[parsedate_to_datetime(item.findtext('pubDate')) for item in items]
+ assert all(stamp.tzinfo for stamp in stamps)
+ dates.append(stamps)
+assert dates[0]==dates[1]

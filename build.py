@@ -2,7 +2,9 @@ from pathlib import Path
 from string import Template
 from html import escape as esc
 import json, os, sys, tempfile, time, subprocess
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
+from urllib.parse import quote
 from tools.decision_lab import challenge
 from tools.lessons import lesson
 from tools.exercises import exercises
@@ -29,6 +31,24 @@ def word(key,lang):
 def view(template_name,**fields):
  return VIEWS[template_name].substitute(fields)
 
+AUDIENCES=json.loads((ROOT/'data/audiences.json').read_text(encoding='utf8'))
+LANDINGS={'servicios/':'services','estudiantes/':'students','colaborar/':'collaborate'}
+
+def message(lang,key):
+ return esc(AUDIENCES[key][lang])
+
+def intent(name,lang):
+ return [item[lang] for item in AUDIENCES[name]]
+
+def mailto(subject):
+ return 'mailto:aalfonsoc@gmail.com?subject='+quote(subject,safe='')
+
+def services_pdf(current, lang):
+ return link(rel(current, 'assets/servicios-'+lang+'.pdf'),message(lang,'factsheet'),'sheet-pdf')
+
+def academic(current,lang):
+ return link(rel(current,'assets/cv-academico-antonio-alfonso.pdf'),message(lang,'research_cv'),'text-action')
+
 def copy_for(key,lang):return esc(PORTFOLIO[key][lang])
 def cv(current,lang):
  href=rel(current,'assets/cv-antonio-alfonso-'+lang+'.pdf')
@@ -47,6 +67,11 @@ def date_label(lang,key=''):
 def t(es,en,lang):return en if lang=='en' else es
 def loc(v,lang):return v[lang] if isinstance(v,dict) else v
 def route(lang,key=''):
+ if lang=='en':
+  for source,target in LANDINGS.items():
+   if key.startswith(source):
+    key=target+'/'+key[len(source):]
+    break
  if lang=='en' and key.startswith('lab/decisiones/'):key=key.replace('lab/decisiones/','lab/decisions/',1)
  return ('en/' if lang=='en' else '')+key
 def rel(current,target):
@@ -83,9 +108,11 @@ def shell(lang,key,title,description,body,navkey='',extra_schema=None):
  if key.startswith('projects/') and key!='projects/':
   lab_assets += f'<script src="{asset("project-studio.js")}" defer></script>'
  if 'id="contact"' not in body:body+=contact(lang,current)
- nav_items=[('projects/',word('shell_projects',lang)),('publications/',word('shell_research',lang)),('teaching/',word('shell_teaching',lang)),('profile/',word('shell_profile',lang)),('#contact',word('shell_contact',lang))]
+ nav_items=[('publications/',word('shell_research',lang))]
+ nav_items.extend((slug,intent(name,lang)[0]) for slug,name in LANDINGS.items())
+ nav_items.extend([('profile/',word('shell_profile',lang)),('#contact',word('shell_contact',lang))])
  nav=''.join(f'<a href="{k if k.startswith("#") else rel(current,route(lang,k))}"'+(' aria-current="page"' if k==navkey else '')+f'>{v}</a>' for k,v in nav_items)
- nav+=link(LINKEDIN,'LinkedIn','network-link')
+
  person={'@type':'Person','@id':BASE+'/#antonio-alfonso','name':'Antonio Alfonso','alternateName':['Antonio Alfonso Costillo','Antonio Alfonso-Costillo','A. Alfonso'],'url':BASE+'/','image':BASE+'/assets/portrait.webp','jobTitle':word('shell_assistant_professor_and_researcher',lang),'worksFor':{'@type':'Organization','name':'Universidad de Sevilla'},'sameAs':[LINKEDIN,*RESEARCH_PROFILES.values(),'https://loyolabehlab.org/members/antonio-alfonso/','https://github.com/Teoriadejuego'],'knowsAbout':['Experimental economics','Data science','Experiment design','Network analysis','Data visualization']}
  person.update(alumniOf=[{'@type':'CollegeOrUniversity','name':school} for school in ('Universidad Pablo de Olavide','Universidad de Alicante','Universidad de Sevilla')],knowsLanguage=['es','en'],hasCredential=[{'@type':'EducationalOccupationalCredential','name':name} for name in ('Doctor en Administración y Dirección de Empresas (2022)','Acreditación ANECA a Profesor Titular de Universidad (2026)')])
  schema={'@context':'https://schema.org','@type':'ProfilePage' if key in ['', 'profile/'] else 'WebPage','url':canon,'name':title,'inLanguage':lang,'dateModified':DATE,'mainEntity':person if key in ['', 'profile/'] else {'@id':BASE+'/#antonio-alfonso'}}
@@ -142,6 +169,8 @@ def shell(lang,key,title,description,body,navkey='',extra_schema=None):
   date_value=DATE[:4],
   seville_updated=word('shell_seville_updated', lang) + date_label(lang, key),
   link_linkedin=link(LINKEDIN, 'LinkedIn'),
+  projects=link(rel(current,route(lang,'projects/')),word('shell_projects',lang)),
+  teaching=link(rel(current,route(lang,'teaching/')),word('shell_teaching',lang)),
   link_shell_accessibility=link(rel(current, route(lang, 'accessibility/')), word('shell_accessibility', lang)),
   link_rss=link(rel(current, route(lang, 'feed.xml')), 'RSS'),
   link_github=link('https://github.com/Teoriadejuego', 'GitHub'),
@@ -152,21 +181,15 @@ def shell(lang,key,title,description,body,navkey='',extra_schema=None):
  path=OUT/current;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(html,encoding='utf8',newline='\n');pages.append(canon)
 
 def contact(lang,current):
- on_profile=current==route(lang,'profile/index.html')
- mail='mailto:aalfonsoc@gmail.com'
- mail+='?subject='+word('contact_professional_20enquiry',lang)
- title=copy_for('contact',lang)
- pitch=copy_for('offer',lang)
- action=link(rel(current,route(lang,'profile/')),word('contact_profile_and_cv',lang),'button light') if not on_profile else link(LINKEDIN,'LinkedIn','button light')
+ paths=[intent(key,lang) for key in LANDINGS.values()]
  return view('contact',
-  bio_contact=' bio-contact' if on_profile else '',
-  title=title,
-  pitch=pitch,
-  action=action if on_profile else '',
-  mail=mail,
-  copy_email=word('contact_copy_email', lang),
-  city=copy_for('city', lang),
-  value='' if on_profile else action)
+  bio_contact=' bio-contact' if current==route(lang,'profile/index.html') else '',
+  title=message(lang,'mail_title'),
+  requests=''.join(link(mailto(row[4]),row[3]) for row in paths),
+  mail=mailto(word('profile_get_in_touch',lang)),
+  copy_email=word('contact_copy_email',lang),
+  city=message(lang,'location'),
+  network=link(LINKEDIN,'LinkedIn'))
 
 # Editorial motifs recur across the index, the case and its associated research.
 MOTIFS = {
@@ -238,7 +261,7 @@ def home_film(current,lang,scene,label):
   still=still,
   replace=still.replace('.webp', '-400.avif'),
   replace_2=still.replace('.webp', '.avif'),
-  label_2=esc(label),
+  label_2=esc(AUDIENCES['stills'][scene][lang]),
   still_2=still,
   replace_3=still.replace('.webp', '-400.webp'),
   still_3=still,
@@ -266,7 +289,7 @@ def featured_paper(p,lang,current):
  venue='PNAS' if p['journal']=='Proceedings of the National Academy of Sciences' else p['journal']
  url=rel(current,route(lang,'publications/'))+'#'+key
  media=home_film(current,lang,key,title) if key in titles else thumbnail(current,key)
- return f'''<article class="featured-paper">{media}<div class="journal"><span>{esc(venue)} · {p['year']}</span>{dataset_link(p,lang)}</div><p class="method">{esc(p["keywords"][lang][0])}</p><h3>{link(url,title)}</h3><p>{esc(summaries.get(key,p['summary'][lang]))}</p></article>'''
+ return f'''<article class="featured-paper">{media}<div class="journal"><span>{esc(venue)} · {p['year']}</span>{dataset_link(p,lang)}</div><p class="method">{esc(AUDIENCES["methods"][key][lang])}</p><h3>{link(url,title)}</h3><p>{esc(summaries.get(key,p['summary'][lang]))}</p></article>'''
 
 def compact_project(p,lang,current):
  key=p['id']
@@ -293,8 +316,9 @@ def home(lang):
    university=word('home_university_of_seville',lang),
    headline=copy_for('headline', lang),
    intro=copy_for('intro', lang),
-   cv=cv(c, lang),
-   contact=link('#contact', copy_for('contact', lang), 'text-action'),
+   paths=''.join(link(rel(c,route(lang,key)),intent(name,lang)[0],'button'+(' outline' if i else '')) for i,(key,name) in enumerate(LANDINGS.items())),
+   academic=academic(c,lang),
+   factsheet=services_pdf(c,lang),
    still=rel(c, 'assets/atlas.webp'),
    alternative=word('home_illustrative_network_of_connected_decisions',lang),
    fallback=rel(c, 'assets/atlas.webp'),
@@ -316,7 +340,9 @@ def home(lang):
   pubs=len(PUBS),
   papers_two_in_pnas_research_across=word('home_papers_two_in_pnas_research_across', lang),
   research=research,
-  logos=copy_for('logos', lang),
+  logos=message(lang,'project_with')+' · '+' · '.join(link(rel(c,route(lang,target))+anchor,label) for label,target,anchor in [
+    ('Fundación Cotec','projects/gala/',''),('FIUS','projects/sonar/',''),('AEI','projects/pbis/',''),
+    (t('Ministerio de Ciencia','Spanish Ministry of Science',lang),'projects/','#dent')]),
   how_do_you_decide=word('home_how_do_you_decide', lang),
   launch_a_paper_plane_negotiate_a=word('home_launch_a_paper_plane_negotiate_a', lang),
   button=button(c, lang, 'lab/decisiones/', word('home_play_in_the_lab', lang)),
@@ -408,6 +434,7 @@ def publication_page(lang):
   authorhtml=authorhtml,
   fullauthors=fullauthors,
   note=esc(note),
+  credit=('<details class="credit"><summary>'+message(lang,'credit')+'</summary><p>'+esc(AUDIENCES['credits'][p['id']][lang])+'</p></details>') if p['id'] in AUDIENCES['credits'] else '',
   paper_details=paper_details(p, lang, doi_url),
   publication_page_reference=word('publication_page_reference', lang),
   citation=esc(citation),
@@ -477,12 +504,15 @@ def projects_page(lang):
  records=[
   (link(rel(c,route(lang,'projects/sonar/')),'SONAR')+' · 2026',word('projects_page_principal_investigator_for_the_fius_fundaci',lang)),
   (link(rel(c,route(lang,'projects/gala/')),'GALA')+' · 2024',word('projects_page_i_led_a_voting_systems_experiment',lang)),
+  ('PBIS · 2026',tr('Desarrollo del visualizador de redes escolares para la prueba de concepto de la AEI.','Developed the classroom network visualisation for the Spanish State Research Agency proof of concept.')),
   ('I Smart Prompts Hackathon · 2024/25',word('projects_page_i_led_this_teaching_innovation_project',lang)),
   ('ENCON · 2023–2026',word('projects_page_environmental_awareness_and_rebound_effects_eu',lang)),
-  ('DENT · 2022–2024',word('projects_page_decisions_education_networks_and_teenagers_spanish',lang)),
+  ('<span id="dent">DENT · 2022–2024</span>',word('projects_page_decisions_education_networks_and_teenagers_spanish',lang)),
   ('Between &amp; Within · 2022–2024',word('projects_page_science_based_advice_aei_proof_of',lang)),
   ('OutLabExp · 2019–2021',word('projects_page_economic_experiments_outside_the_lab_spanish',lang))]
  body=view('projects_page',
+  partners=message(lang,'partners'),
+  collaboration=link(rel(c,route(lang,'colaborar/')),intent('collaborate',lang)[0]),
   shell_projects=word('shell_projects', lang),
   how_does_context_change_a_decision=word('projects_page_how_does_context_change_a_decision', lang),
   publication_page_on_this_page=word('publication_page_on_this_page', lang),
@@ -516,8 +546,11 @@ def project_sheet(lang,slug,title,summary,role,links,notes,related,kind,motif):
  if slug=='sonar':
   status+=word('project_sheet_no_published_results_yet',lang)
  more=''.join('<div><h3>'+esc(label)+'</h3><p>'+esc(detail)+'</p></div>' for label,detail in notes)
- next_project=PROJECT_BY_ID[related]
+ next_title=loc(PROJECT_BY_ID[related]['title'],lang)
  next_url=rel(c,route(lang,'projects/'+related+'/'))
+ if slug=='sonar':
+  next_title=word('featured_paper_measuring_honesty_with_a_die',lang)
+  next_url=rel(c,route(lang,'publications/'))+'#honesty'
  return view('project_sheet',
   shell_projects=word('shell_projects', lang),
   link_project_sheet_home=link(rel(c, route(lang)), word('project_sheet_home', lang)),
@@ -540,8 +573,8 @@ def project_sheet(lang,slug,title,summary,role,links,notes,related,kind,motif):
   more=more,
   tool_label=tool_label,
   tools=esc(tools),
-  related_project=word('project_sheet_related_project', lang),
-  link_next_project_title=link(next_url, loc(next_project['title'], lang) + ' →'))+contact(lang,c)
+  related_project=tr('Artículo relacionado','Related paper') if slug=='sonar' else word('project_sheet_related_project', lang),
+  link_next_project_title=link(next_url, next_title + ' →'))+contact(lang,c)
 
 def emit_project(lang,slug,title,seo,summary,body):
  key='projects/'+slug+'/'
@@ -640,7 +673,8 @@ def profile(lang):
  body=view('profile',
   expertise=copy_for('expertise', lang),
   i_design_experiments_and_write_code=word('profile_i_design_experiments_and_write_code', lang),
-  cv=cv(c, lang),
+  cv=link(rel(c,'assets/cv-antonio-alfonso-'+lang+'.pdf'),message(lang,'cv')),
+  factsheet=services_pdf(c,lang),
   url_assets_cv_academico_antonio_alfonso_pdf=rel(c, 'assets/cv-academico-antonio-alfonso.pdf'),
   academic_cv_pdf_in_spanish=word('profile_academic_cv_pdf_in_spanish', lang),
   get_in_touch=word('profile_get_in_touch', lang),
@@ -685,6 +719,9 @@ def lab_page(lang):
  groups=[(word('lab_page_skills_questionnaires_and_documentation',lang),[r for r in RESOURCES if 'mapeo' in r['title'].lower()]),(word('lab_page_game_instructions',lang),[r for r in RESOURCES if r['url'].rsplit('/',1)[-1] in {'5043','3759','2250'}]),(word('lab_page_teaching_materials',lang),[r for r in RESOURCES if r['url'].rsplit('/',1)[-1] in {'3760','3761'}])]
  resources=''.join('<details class="resource-group"><summary>'+label+f' ({len(items)})</summary><ul class="resource-list">'+''.join('<li>'+link(r['url'],r['title'])+(link(r['pdf'],word('lab_page_download_pdf_loyola',lang)+((' · '+word('lab_page_in_spanish',lang)) if r.get('language') and r['language']!=lang else ''),'small') if r.get('pdf') else '')+'</li>' for r in items)+'</ul></details>' for label,items in groups)
  body=view('lab_page',
+  replication=message(lang,'materials_text'),
+  replicate_title=message(lang,'materials'),
+  teaching_guide=link(rel(c,route(lang,'teaching/'))+'#activities',message(lang,'classes_title')),
   experimentation_lab=word('lab_page_experimentation_lab', lang),
   two_groups_sit_the_same_exam=word('lab_page_two_groups_sit_the_same_exam', lang),
   lab_sections=word('lab_page_lab_sections', lang),
@@ -755,6 +792,71 @@ def privacy(lang):
   link_aalfonsoc_gmail_com_2=link('mailto:aalfonsoc@gmail.com', 'aalfonsoc@gmail.com'))
  shell(lang,'privacy/',word('privacy_privacy_and_credits_antonio_alfonso',lang),word('privacy_privacy_sources_and_credits_for_antonio',lang),body,navkey='privacy/')
 
+def activities(lang,current):
+ rows=[]
+ for item in AUDIENCES['classes']:
+  name,level,description,target=item[lang]
+  rows.append(f'<div><h3>{link(rel(current,route(lang,target)),name)}</h3><p class="small">{esc(level)}</p><p>{esc(description)}</p></div>')
+ return f'<h2 id="activities">{message(lang,"classes_title")}</h2><p>{message(lang,"class_text")}</p><div class="class-ideas">{"".join(rows)}</div>'
+
+def dataset_directory(lang):
+ rows=[]
+ for record in DATASETS.values():
+  licence,href=DATA_LICENSES[record['license']]
+  title=record['name']
+  doi=record['doi']
+  author=record['creators'][0]+(' et al.' if len(record['creators'])>1 else '')
+  deposit=AUDIENCES['deposits'][doi]
+  short=AUDIENCES['dataset_names'][doi][lang]
+  snippet=esc(f"{author} ({deposit['year']}). {title}. {deposit['publisher']}. https://doi.org/{doi}")
+  rows.append(f'<tr><th scope="row">{link("https://doi.org/"+doi,short)}<small>{esc(doi)}</small></th>'
+              f'<td>{link(href,licence)}</td><td><details><summary>{message(lang,"cite")}</summary><p>{snippet}</p></details></td></tr>')
+ return ('<table class="data-index"><thead><tr>'+''.join('<th scope="col">'+message(lang,k)+'</th>' for k in ('label_doi','licence','cite'))+
+         '</tr></thead><tbody>'+''.join(rows)+'</tbody></table>')
+
+def audience_page(key,name,lang):
+ current=route(lang,key+'index.html')
+ def go(target,label):
+  path,_,frag=target.partition('#')
+  return link(rel(current,route(lang,path))+('#'+frag if frag else ''),label,'text-action')
+ def msg(k):return message(lang,k)
+ def para(k):return '<p>'+msg(k)+'</p>'
+ def block(title,html):return f'<section><div class="wrap"><h2>{msg(title)}</h2><div>{html}</div></div></section>'
+ def list_items(k):
+  return '<ol class="steps">'+''.join(f'<li><h3>{esc(title)}</h3><p>{esc(text)}</p></li>' for title,text in (x[lang] for x in AUDIENCES[k]))+'</ol>'
+ label,title,lead,cta,subject,seo,description=intent(name,lang)
+ collection,section_title,motifs={
+  'services':('services_list','studies',['sonar','teenslab','airplanes','pbis']),
+  'students':('topics','choose',['sonar','pbis','teenslab','voting','airplanes']),
+  'collaborate':('questions','lines',['honesty','pbis','cooperation','delay'])
+ }[name]
+ items=[];entities=[]
+ for row,motif in zip(AUDIENCES[collection],motifs,strict=True):
+  heading,question,detail,*timing,example,target=row[lang]
+  timeframe=f'<p class="small timing">{esc(timing[0])}</p>' if timing else ''
+  items.append(f'<article class="subject">{thumbnail(current,motif)}<div><h3>{esc(heading)}</h3><p>{esc(question)}</p></div>'
+               f'<div><p>{esc(detail)}</p>{timeframe}{go(target,example)}</div></article>')
+  entities.append({'@type':'Service' if name=='services' else 'Thing','name':heading,'description':question+' '+detail})
+ if name=='services':
+  guide=block('process_title',para('process_text')+list_items('process'))
+  guide+=block('path_title',para('path_text')+link('https://www.investigacion.us.es/index.php/apoyo-al-investigador/fundaciones-de-investigacion',msg('guidance')))
+  guide+=block('workshop',para('workshop_text')+go('projects/#transfer',msg('funding')))
+  secondary=services_pdf(current,lang)
+ elif name=='students':
+  guide=block('apply',para('apply_text')+para('mentoring')+para('opportunities'))
+  guide+=block('course_title',para('course')+'<div class="document-links">'+go('teaching/',word('shell_teaching',lang))+go('r/','R')+go('python/','Python')+link(mailto(msg('tutorial')),msg('tutorial'))+'</div>')
+  secondary=go('lab/decisiones/',word('home_play_in_the_lab',lang))
+ else:
+  guide=block('reuse',para('data_text')+dataset_directory(lang)+para('other_data')+go('publications/',word('shell_research',lang)))
+  guide+=block('materials',para('materials_text')+'<div class="document-links">'+go('lab/#resources',word('shell_experimentation_lab',lang))+go('teaching/#activities',msg('classes_title'))+'</div>')
+  guide+=block('seminars',list_items('talks')+para('partners')+go('projects/#transfer',msg('funding')))
+  secondary=academic(current,lang)
+ body=view('audience',art=view('art_'+name),name=name,label=esc(label),title=esc(title),lead=esc(lead),action=link(mailto(subject),cta,'button'),
+           secondary=secondary,section_title=msg(section_title),items=''.join(items),guide=guide)
+ listing={'@context':'https://schema.org','@type':'ItemList','name':seo,'url':BASE+'/'+route(lang,key),
+          'itemListElement':[{'@type':'ListItem','position':i,'item':item} for i,item in enumerate(entities,1)]}
+ shell(lang,key,seo+' | Antonio Alfonso',description,body,key,[listing])
+
 def information_pages(lang):
  def tr(es,en):return t(es,en,lang)
  def emit(slug,heading,summary,content):
@@ -767,6 +869,11 @@ def information_pages(lang):
   button_2=button(c, lang, 'python/', word('information_pages_learn_with_python', lang), 'outline'),
   information_pages_five_exercises_with_published_data=word('information_pages_five_exercises_with_published_data', lang),
   information_pages_choose_the_same_exercise_in_either=word('information_pages_choose_the_same_exercise_in_either', lang))+''.join(f"""<li><span>{esc(item['title'])}</span> {link(rel(c,route(lang,'r/'))+'?exercise='+item['key'],'R')} {link(rel(c,route(lang,'python/'))+'?exercise='+item['key'],'Python')}</li>""" for item in exercises('r',tr,PUB_BY_ID))+view('teaching',
+  activities=activities(lang,c),
+  supervision=link(rel(c,route(lang,'estudiantes/')),intent('students',lang)[3]),
+  course=message(lang,'course'),
+  tutorial=link(mailto(message(lang,'tutorial')),message(lang,'tutorial')),
+  course_url=link('https://www.us.es/estudiar/que-estudiar/oferta-de-grados/grado-en-economia/1560001',message(lang,'campus')),
   information_pages_courses_and_materials=word('information_pages_courses_and_materials', lang),
   information_pages_i_teach_statistics_at_the_university=word('information_pages_i_teach_statistics_at_the_university', lang),
   link_information_pages_questionnaires_and_teaching_materials=link(rel(c, route(lang, 'lab/')) + '#resources', word('information_pages_questionnaires_and_teaching_materials', lang)),
@@ -779,11 +886,14 @@ def information_pages(lang):
   information_pages_i_use_playwright_and_axe_to=word('information_pages_i_use_playwright_and_axe_to', lang),
   link_information_pages_report_a_barrier_or_request_another=link('#contact', word('information_pages_report_a_barrier_or_request_another', lang))))
 
+def rss_date(value):
+ return format_datetime(datetime.fromisoformat(value).replace(tzinfo=timezone.utc),usegmt=True)
+
 def rss(lang):
  title=word('shell_research',lang)+' · Antonio Alfonso'
  url=BASE+'/'+route(lang,'publications/')
- items=''.join(f"""<item><title>{esc(p['title'])}</title><guid>https://doi.org/{esc(p['doi'])}</guid><link>{url}#{p['id']}</link><description>{esc(p['summary'][lang])}</description></item>""" for p in PUBS)
- notes=''.join(f"""<item><title>{esc(entry['title'][lang])}</title><guid>{url}#{entry['id']}</guid><link>{url}#{entry['id']}</link><description>{esc(entry['text'][lang])}</description></item>""" for entry in PORTFOLIO['notes'])
+ items=''.join(f"""<item><pubDate>{rss_date(AUDIENCES['feed_dates'][p['id']])}</pubDate><title>{esc(p['title'])}</title><guid>https://doi.org/{esc(p['doi'])}</guid><link>{url}#{p['id']}</link><description>{esc(p['summary'][lang])}</description></item>""" for p in PUBS)
+ notes=''.join(f"""<item><pubDate>{rss_date(entry['date'])}</pubDate><title>{esc(entry['title'][lang])}</title><guid>{url}#{entry['id']}</guid><link>{url}#{entry['id']}</link><description>{esc(entry['text'][lang])}</description></item>""" for entry in PORTFOLIO['notes'])
  items=notes+items
  (OUT/route(lang,'feed.xml')).write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{title}</title><link>{url}</link><language>{lang}</language><description>{title}</description>{items}</channel></rss>',encoding='utf8')
 
@@ -817,6 +927,7 @@ def render(output, content, site_url):
  legacy_redirects()
  for lang in ['es','en']:
   information_pages(lang);rss(lang)
+  for key,name in LANDINGS.items(): audience_page(key,name,lang)
   home(lang);projects_page(lang);publication_page(lang);profile(lang);lab_page(lang);privacy(lang)
   shell(lang, 'lab/decisiones/', word('render_decision_lab_behavioural_economics_antonio_alfonso',lang),
         word('render_seven_behavioural_economics_challenges_that_build',lang),
@@ -836,6 +947,7 @@ def render(output, content, site_url):
  for p,entry in zip(PUBS,entries):(OUT/'downloads'/(p['id']+'.bib')).write_text(entry+'\n',encoding='utf8',newline='\n')
  def sitemap_entry(url):
   key=url[len(BASE)+1:];key=(key[3:] if key.startswith('en/') else key).replace('lab/decisions/','lab/decisiones/')
+  key={v+'/':k for k,v in LANDINGS.items()}.get(key,key)
   alternates=''.join('<xhtml:link rel="alternate" hreflang="'+lang+'" href="'+esc(BASE+'/'+route(lang,key),quote=True)+'"/>' for lang in ['es','en'])
   return '<url><loc>'+esc(url)+'</loc><lastmod>'+page_date(key)+'</lastmod>'+alternates+'</url>'
  (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(sitemap_entry(url) for url in pages)+'</urlset>',encoding='utf8',newline='\n')

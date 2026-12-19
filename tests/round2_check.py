@@ -77,11 +77,11 @@ with sync_playwright() as p:
  page.locator('a.lang').click()
  assert picker.input_value()=='honesty' and page.locator('#case-title').inner_text()=='Honestidad y pagos'
  page.goto(BASE+'profile/',wait_until='networkidle')
- assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
+ assert page.locator('.nav [aria-current="page"]').inner_text()=='Sobre mí'
  page.goto(BASE+'for-teams/',wait_until='networkidle')
- assert page.locator('.nav a:not(.lang)').all_text_contents()==['Proyectos','Investigación','Docencia','Perfil','Contacto','LinkedIn']
+ assert page.locator('.nav a:not(.lang)').all_text_contents()==['Investigación','Servicios','Estudiantes','Colaborar','Sobre mí','Contacto']
  assert page.url==BASE+'profile/'
- assert page.locator('.nav [aria-current="page"]').inner_text()=='Perfil'
+ assert page.locator('.nav [aria-current="page"]').inner_text()=='Sobre mí'
  assert page.locator('.fit-grid h3').count()==3 and page.locator('.fit-grid h2').count()==0
  # Stubbing prevents access to the user's real Windows clipboard.
  page.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.copiedEmail=value}}})")
@@ -140,13 +140,13 @@ with sync_playwright() as p:
  assert nojs.locator('.resource-list li:visible').count()==9
  axe_results=[]
  if AXE:
-  for route in ['', 'for-teams/','publications/','projects/pbis/','lab/','profile/','en/for-teams/','accessibility/','teaching/','en/teaching/','lab/decisiones/']:
+  for route in ['', 'for-teams/','publications/','projects/pbis/','lab/','profile/','en/for-teams/','accessibility/','servicios/','estudiantes/','colaborar/','en/services/','en/students/','en/collaborate/','teaching/','en/teaching/','lab/decisiones/']:
    page.goto(BASE+route,wait_until='networkidle');page.evaluate(Path(AXE).read_text(encoding="utf8"))
    results=page.evaluate("async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})")
    axe_results.append({'route':route,'violations':results['violations']})
    assert not results['violations'],(route,results['violations'])
  assert not errors,errors
- assert sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())<3_950_000
+ assert sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())<4_350_000
  browser.close()
  (ROOT/'qa/round2-results.json').write_text(json.dumps({'extra_viewports':[320,810],'clipboard':'success and rejection tested with stub','near_zero_intervals':True,'language_state':True,'individual_bibtex':12,'axe':axe_results,'errors':errors},ensure_ascii=False,indent=2),encoding='utf8')
  print('Round 2 checks passed: locale state, 12 citations, clipboard stub, near-zero bounds, print, no-JS, 320/810px, asset budget and optional axe.')

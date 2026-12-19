@@ -36,6 +36,6 @@ if __name__=='__main__':
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
         for width in (390,1440):
-            for path in ('','en/','profile/','publications/','teaching/'):
+            for path in ('','en/','profile/','publications/','teaching/','servicios/','estudiantes/','colaborar/','projects/sonar/','lab/decisiones/'):
                 measure(browser,width,path)
         browser.close()

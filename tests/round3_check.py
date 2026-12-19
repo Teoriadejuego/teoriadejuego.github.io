@@ -56,7 +56,7 @@ with sync_playwright() as p:
  page.screenshot(path=str(ROOT/'qa/404-r3.png'),full_page=True)
  # Enlarged text must not cause horizontal loss of content at the narrow supported width.
  page.set_viewport_size({'width':320,'height':844})
- for route in ['','for-teams/','projects/','publications/','profile/','lab/']:
+ for route in ['','for-teams/','projects/','publications/','profile/','lab/','servicios/','estudiantes/','colaborar/','en/services/','en/students/','en/collaborate/']:
   page.goto(BASE+'/'+route,wait_until='networkidle')
   page.add_style_tag(content='html{font-size:200%}')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),('200% text overflow',route)
@@ -82,7 +82,7 @@ with sync_playwright() as p:
   }""", BASE+'/assets/'+thumbnail.name)
   assert dimensions == [224, 224], (thumbnail.name, dimensions)
  asset_bytes=sum(f.stat().st_size for f in (ROOT/'assets').iterdir() if f.is_file())
- assert asset_bytes<3_950_000,asset_bytes
+ assert asset_bytes<4_350_000,asset_bytes
  assert not errors,errors
  (ROOT/'qa/round3-results.json').write_text(json.dumps({'asset_bytes':asset_bytes,'lab_url_sanitization':True,'breakpoint_focus':True,'text_200_percent_320px':True,'no_js_navigation':True,'404_local_asset_render':True,'forced_colors_and_reduced_motion':True,'errors':errors},indent=2),encoding='utf8')
  browser.close()

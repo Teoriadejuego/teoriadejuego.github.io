@@ -108,20 +108,20 @@
     "en": "All projects"
   },
   "home_antonio_alfonso_data_science_and_experimental": {
-    "es": "Antonio Alfonso | Ciencia de datos y economía experimental · Sevilla",
-    "en": "Antonio Alfonso | Data science and experimental economics · Seville"
+    "es": "Antonio Alfonso | Economía experimental e investigación aplicada",
+    "en": "Antonio Alfonso | Experimental economics and applied research"
   },
   "home_antonio_alfonso_experimental_economist_at_the": {
-    "es": "Antonio Alfonso, economista experimental y profesor de la Universidad de Sevilla. Investigación sobre decisiones, análisis de redes y proyectos de datos en R y Python.",
-    "en": "Antonio Alfonso, experimental economist at the University of Seville. Research on decision-making, network analysis and data projects in R and Python."
+    "es": "Estudios de comportamiento, dirección de TFG, TFM y tesis y colaboración científica con Antonio Alfonso, profesor de la Universidad de Sevilla.",
+    "en": "Behavioural studies, dissertation supervision and research collaborations with Antonio Alfonso at the University of Seville."
   },
   "home_applied_projects": {
     "es": "Proyectos aplicados",
     "en": "Applied projects"
   },
   "home_cooperation": {
-    "es": "Cooperación",
-    "en": "Cooperation"
+    "es": "¿Cuándo cooperamos?",
+    "en": "When do we cooperate?"
   },
   "home_experimental_economist_phd": {
     "es": "Economista experimental, PhD",
@@ -144,8 +144,8 @@
     "en": "Launch a paper plane, negotiate a split and choose how long to wait. Seven short challenges reveal your decision profile."
   },
   "home_network_analysis": {
-    "es": "Análisis de redes",
-    "en": "Network analysis"
+    "es": "¿Qué predice una amistad?",
+    "en": "What predicts a friendship?"
   },
   "home_next_topic": {
     "es": "Tema siguiente",
@@ -164,8 +164,8 @@
     "en": "Play in the Lab"
   },
   "home_preferences": {
-    "es": "Preferencias",
-    "en": "Preferences"
+    "es": "¿Cómo decide un adolescente?",
+    "en": "How do teenagers decide?"
   },
   "home_previous_topic": {
     "es": "Tema anterior",
@@ -436,8 +436,8 @@
     "en": "Preprint"
   },
   "privacy_antonio_alfonso_costillo_seville_spain_this": {
-    "es": "Antonio Alfonso Costillo, Sevilla, España. Este sitio personal presenta mi trabajo e investigación para oportunidades de empleo y colaboración. No se contratan ni se pagan servicios en esta web.",
-    "en": "Antonio Alfonso Costillo, Seville, Spain. This personal website presents my work and research for employment and collaboration opportunities. The site does not process orders or payments."
+    "es": "Antonio Alfonso Costillo, Sevilla, España. Este sitio personal presenta mi actividad investigadora y docente. Algunas propuestas de investigación se tramitan por la vía institucional de la Universidad de Sevilla o de FIUS. Esta web no formaliza contratos ni recibe pagos.",
+    "en": "Antonio Alfonso Costillo, Seville, Spain. This personal website presents my research and teaching. Some research proposals are handled through the University of Seville or FIUS. This site does not enter into agreements or take payments."
   },
   "privacy_content_and_images": {
     "es": "Contenido e imágenes",
@@ -532,16 +532,16 @@
     "en": "Accreditation for permanent associate professor posts in Spain (Profesor Titular de Universidad)"
   },
   "profile_antonio_alfonso_profile_and_cv_consulting": {
-    "es": "Antonio Alfonso | Perfil y CV · Consultoría y datos en Sevilla",
-    "en": "Antonio Alfonso | Profile and CV · Consulting and data science in Seville"
+    "es": "Sobre mí y CV académico | Antonio Alfonso",
+    "en": "About me and academic CV | Antonio Alfonso"
   },
   "profile_antonio_alfonso_s_profile_and_academic": {
-    "es": "Perfil y CV de Antonio Alfonso, profesor de la Universidad de Sevilla. Experimentos, ciencia de datos y herramientas para equipos de consultoría tecnológica.",
-    "en": "Antonio Alfonso’s profile and academic CV. Experimental economics at the University of Seville, data science and tools for technology consulting teams."
+    "es": "Perfil académico de Antonio Alfonso, profesor de Estadística en la Universidad de Sevilla. Investigación experimental, transferencia, docencia y CV.",
+    "en": "Academic profile of Antonio Alfonso, a statistics lecturer at the University of Seville. Research, teaching, knowledge transfer and CV."
   },
   "profile_as_principal_investigator_on_the_fius": {
-    "es": "Dirijo el proyecto FIUS–Cotec sobre honestidad. Estudio si conocer las respuestas de otros influye en el número que declaramos tras lanzar un dado.",
-    "en": "As principal investigator on the FIUS–Cotec project, I study whether knowing how others behave changes what we report after rolling a die."
+    "es": "Dirijo SONAR con FIUS y Fundación Cotec. El protocolo y la demo permiten comparar dos condiciones de información tras una tirada privada. Aún no se publican resultados.",
+    "en": "I lead SONAR with FIUS and Fundación Cotec. The protocol and demo compare two information conditions following a private die roll. No findings have been published yet."
   },
   "profile_assistant_professor_in_applied_economics_i": {
     "es": "Profesor Ayudante Doctor en Economía Aplicada I. Imparto Estadística e investigo cómo tomamos decisiones.",
@@ -580,12 +580,12 @@
     "en": "Get in touch"
   },
   "profile_i_built_a_dashboard_in_r": {
-    "es": "Desarrollé un panel en R y JavaScript para que una clase pueda comparar sus decisiones de reparto con una referencia internacional.",
-    "en": "I built a dashboard in R and JavaScript so students can compare how their class shares resources with an international benchmark."
+    "es": "En RIHM separé la publicación de resultados en Shiny de la consulta en Quarto. La clase puede comparar su reparto con una referencia internacional sin mostrar decisiones individuales.",
+    "en": "In RIHM I separated publishing in Shiny from viewing in Quarto. A class can compare its allocation with an international benchmark without exposing individual choices."
   },
   "profile_i_design_experiments_and_write_code": {
-    "es": "Diseño experimentos y programo en R y Python para medir cómo cambian nuestras decisiones cuando cambia un incentivo o la forma de presentar la información.",
-    "en": "I design experiments and write code in R and Python to measure how people respond to changes in incentives or the way information is presented."
+    "es": "Trabajo con aulas y organizaciones porque una idea que funciona en el laboratorio puede cambiar al llevarla a otro entorno. Combino diseño experimental y programación para comprobar cuándo se mantiene el resultado.",
+    "en": "I work with schools and organisations because findings can change outside the laboratory. I combine experimental design and programming to test when a result holds."
   },
   "profile_i_helped_design_and_analyse_a": {
     "es": "Participé en el diseño y el análisis de un estudio con 5.890 adolescentes de 33 centros para medir preferencias y capacidades cognitivas.",
@@ -644,8 +644,8 @@
     "en": "View the RIHM dashboard"
   },
   "profile_what_i_bring_to_a_team": {
-    "es": "Qué aporto a un equipo",
-    "en": "What I bring to a team"
+    "es": "De la pregunta al estudio",
+    "en": "From question to study"
   },
   "project_sheet_about_the_project": {
     "es": "Más sobre el proyecto",
@@ -720,16 +720,16 @@
     "en": "Cotec on our study of cooperation under climate risk"
   },
   "projects_page_decisions_education_networks_and_teenagers_spanish": {
-    "es": "Decisiones, educación, redes y adolescentes. Ministerio de Ciencia e Innovación, PID2021-126892NB-I00.",
-    "en": "Decisions, education, networks and teenagers. Spanish Ministry of Science and Innovation, PID2021-126892NB-I00."
+    "es": "Participé en el proyecto. Decisiones, educación, redes y adolescentes. Ministerio de Ciencia e Innovación, PID2021-126892NB-I00.",
+    "en": "Project contributor. Decisions, education, networks and teenagers. Spanish Ministry of Science and Innovation, PID2021-126892NB-I00."
   },
   "projects_page_economic_experiments_outside_the_lab_spanish": {
-    "es": "Experimentos económicos fuera del laboratorio. Ministerio de Ciencia, PGC2018-093506-B-I00.",
-    "en": "Economic experiments outside the lab. Spanish Ministry of Science, PGC2018-093506-B-I00."
+    "es": "Participé en el proyecto. Experimentos económicos fuera del laboratorio. Ministerio de Ciencia, PGC2018-093506-B-I00.",
+    "en": "Project contributor. Economic experiments outside the lab. Spanish Ministry of Science, PGC2018-093506-B-I00."
   },
   "projects_page_environmental_awareness_and_rebound_effects_eu": {
-    "es": "Conciencia ambiental y efecto rebote. EU-LAC-2022-166.",
-    "en": "Environmental awareness and rebound effects. EU-LAC-2022-166."
+    "es": "Participé en el proyecto. Conciencia ambiental y efecto rebote. EU-LAC-2022-166.",
+    "en": "Project contributor. Environmental awareness and rebound effects. EU-LAC-2022-166."
   },
   "projects_page_how_does_context_change_a_decision": {
     "es": "¿Cómo cambia una decisión cuando cambia el contexto? Explora una red, prueba un experimento o compara dos reglas de votación.",
@@ -744,8 +744,8 @@
     "en": "I led a voting systems experiment with over 700 participants at the Cotec Gala."
   },
   "projects_page_i_led_this_teaching_innovation_project": {
-    "es": "Dirigí este proyecto de innovación docente.",
-    "en": "I led this teaching innovation project."
+    "es": "Investigador principal de este proyecto competitivo de innovación docente de la Universidad Loyola Andalucía.",
+    "en": "Principal investigator on a competitive teaching innovation project at Universidad Loyola Andalucía."
   },
   "projects_page_in_2024_i_taught_a_course": {
     "es": "En 2024 impartí un curso sobre experimentos y cuasiexperimentos en la Universidad Complutense de Madrid. En la Gala Cotec de ese año, más de 700 asistentes probaron distintas reglas de votación.",
@@ -764,8 +764,8 @@
     "en": "Principal investigator for the FIUS–Fundación Cotec contract on honesty and social norms."
   },
   "projects_page_science_based_advice_aei_proof_of": {
-    "es": "Asesoramiento científico. Prueba de concepto AEI, PDC2022-133230-I00.",
-    "en": "Science-based advice. AEI proof of concept, PDC2022-133230-I00."
+    "es": "Participé en el proyecto. Asesoramiento científico. Prueba de concepto AEI, PDC2022-133230-I00.",
+    "en": "Project contributor. Science-based advice. AEI proof of concept, PDC2022-133230-I00."
   },
   "projects_page_talks_and_outreach": {
     "es": "Charlas y divulgación",
@@ -952,8 +952,8 @@
     "en": "Privacy and credits"
   },
   "shell_profile": {
-    "es": "Perfil",
-    "en": "Profile"
+    "es": "Sobre mí",
+    "en": "About me"
   },
   "shell_projects": {
     "es": "Proyectos",
@@ -1012,8 +1012,8 @@
     "en": "GitHub repository"
   },
   "teaching_pages_i_led_the_voting_systems_experiment": {
-    "es": "Dirigí el experimento sobre sistemas de votación con más de 700 participantes en la Gala Cotec de 2024.",
-    "en": "I led the voting systems experiment with over 700 participants at the 2024 Cotec Gala."
+    "es": "Para mostrar cómo las reglas pueden cambiar el resultado de una votación, dirigí un experimento en la Gala Cotec de 2024. Participaron más de 700 asistentes. Aquí puedes probar las dos reglas con nueve votos ficticios.",
+    "en": "To demonstrate how voting rules can change an outcome, I led an experiment at the 2024 Cotec Gala with over 700 participants. You can try both rules here with nine fictional votes."
   },
   "teaching_pages_in_a_single_round_the_candidate": {
     "es": "En una sola vuelta gana la candidatura con más votos. En la segunda vuelta, los votantes de la tercera opción eligen entre las dos finalistas.",

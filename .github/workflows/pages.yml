@@ -63,9 +63,11 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
-          for lang in es en; do
+          for lang in es en sonar lab; do
             path=""
             if [ "$lang" = en ]; then path="en/"; fi
+            if [ "$lang" = sonar ]; then path="projects/sonar/"; fi
+            if [ "$lang" = lab ]; then path="lab/decisiones/"; fi
             npx --yes --package=node@24 --package=lighthouse@13.9.0 lighthouse "http://127.0.0.1:8765/$path" --chrome-flags="--headless --disable-gpu" --quiet --only-categories=performance --output=json --output-path="$RUNNER_TEMP/$lang.json"
             python tools/lighthouse_budget.py "$RUNNER_TEMP/$lang.json"
           done

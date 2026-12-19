@@ -1,23 +1,15 @@
 {
   "headline": {
-    "es": "¿Funciona el cambio que propones?",
-    "en": "Will your proposed change work?"
+    "es": "Experimentos para entender cómo decidimos",
+    "en": "Experiments to understand how we make decisions"
   },
   "intro": {
-    "es": "Diseño experimentos y analizo datos para que los equipos de producto y consultoría sepan qué funciona antes de extender un cambio.",
-    "en": "I design experiments and analyse data to help product teams and technology consultancies decide what to roll out."
-  },
-  "city": {
-    "es": "Sevilla · Disponible para trabajar en remoto · Incorporación y viajes a convenir",
-    "en": "Seville, Spain · Open to remote work · Start date and travel by agreement"
+    "es": "Investigo cómo influyen los incentivos y las relaciones sociales en nuestras decisiones. Diseño estudios con instituciones, oriento a estudiantes y colaboro con otros investigadores.",
+    "en": "I study how incentives and social ties shape our decisions. I design studies with organisations, supervise students and work with other researchers."
   },
   "contact": {
     "es": "Contactar",
     "en": "Get in touch"
-  },
-  "offer": {
-    "es": "Busco un puesto en ciencia de datos, experimentación o consultoría tecnológica. También acepto proyectos puntuales de diseño experimental y análisis de datos.",
-    "en": "I’m looking for a role in data science, experimentation or technology consulting. I also take on short projects in experimental design and data analysis."
   },
   "cv": {
     "es": "Descargar CV profesional",
@@ -86,12 +78,8 @@
     "en": "Native Spanish speaker. I regularly use English in research and teaching."
   },
   "expertise": {
-    "es": "Economista experimental, doctor y profesor de Estadística en la Universidad de Sevilla. Me interesa trabajar como científico de datos o especialista en experimentación en una consultora tecnológica.",
-    "en": "Experimental economist and Assistant Professor teaching statistics at the University of Seville. I am interested in roles as a data scientist or experimentation specialist in technology consulting."
-  },
-  "logos": {
-    "es": "Universidad de Sevilla · Universidad Loyola Andalucía · Universidad Pablo de Olavide · FIUS · Fundación Cotec",
-    "en": "University of Seville · Universidad Loyola Andalucía · Universidad Pablo de Olavide · FIUS · Fundación Cotec"
+    "es": "Soy economista experimental y profesor de Estadística en la Universidad de Sevilla. Estudio cómo cambian nuestras decisiones cuando cambian los incentivos o la información que recibimos.",
+    "en": "I am an experimental economist and teach statistics at the University of Seville. I study how decisions change with incentives and the information people receive."
   },
   "research": {
     "private-solutions": {
@@ -134,7 +122,10 @@
     "publications/": "2026-12-19",
     "python/": "2026-12-19",
     "r/": "2026-12-19",
-    "teaching/": "2026-12-19"
+    "teaching/": "2026-12-19",
+    "servicios/": "2026-12-19",
+    "estudiantes/": "2026-12-19",
+    "colaborar/": "2026-12-19"
   },
   "cases": {
     "sonar": {
@@ -292,8 +283,8 @@
         "en": "40% more callbacks or 18 more per thousand?"
       },
       "text": {
-        "es": "Enviamos 2.000 candidaturas. De las mil que mencionaban voluntariado, 63 recibieron una llamada. De las otras mil, 45. La diferencia es de 1,8 puntos porcentuales. Si dividimos esas 18 llamadas adicionales entre las 45 del grupo de referencia, obtenemos un 40 % de aumento relativo. Para planificar cuántas entrevistas podría gestionar un equipo, empezaría por la diferencia absoluta y comprobaría si la tasa de partida se parece a la del estudio.",
-        "en": "We sent 2,000 applications. Of the thousand mentioning voluntary work, 63 received a callback. Of the other thousand, 45 did. That is a difference of 1.8 percentage points. Divide the 18 extra calls by the 45 in the comparison group and the relative increase is 40%. To estimate interview workload, I would start with the absolute difference and check whether the team’s own baseline is similar to the one in the study."
+        "es": "Enviamos 1.000 candidaturas con voluntariado y 1.000 sin él. Recibieron 63 y 45 llamadas, respectivamente. Son 18 más por cada mil, un aumento relativo del 40 %. Si contamos solo los currículos abiertos, el documento de trabajo recoge tasas del 14,4 % y del 10,1 %. El artículo resume el efecto en torno al 45 %. Para planificar entrevistas, conviene indicar siempre si contamos todas las solicitudes o solo las que se abrieron.",
+        "en": "We sent 1,000 applications mentioning voluntary work and 1,000 without it. They received 63 and 45 callbacks respectively. That is 18 extra per thousand, a 40% relative increase. Among applications opened, the working paper reports rates of 14.4% and 10.1%. The journal article summarises the effect as about 45%. When planning interviews, always specify whether you are counting all applications or only those opened."
       }
     }
   ]
