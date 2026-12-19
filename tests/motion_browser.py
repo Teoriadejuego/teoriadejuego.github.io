@@ -62,6 +62,19 @@ def exercise(browser,width,prefix):
         visible=[n for n in visible_indices() if n]
         assert i in visible,(scene,visible)
         expect_running(*visible)
+    # A strip hidden behind the sticky header must not keep the previous scene running.
+    if width == 390:
+        scroll('[data-scene=teenslab]')
+        page.locator('[data-scene=private-solutions]').evaluate("""el=>{
+          const header=document.querySelector('.site-header');
+          const top=getComputedStyle(header).position==='sticky'?Math.ceil(header.getBoundingClientRect().height):0;
+          const r=el.getBoundingClientRect();
+          scrollBy({top:r.bottom-top-r.height*.12,behavior:'instant'});
+        }""")
+        page.wait_for_timeout(175)
+        visible=[n for n in visible_indices() if n]
+        assert 3 not in visible and 4 in visible,visible
+        expect_running(*visible)
     page.evaluate('simulateHidden(true)')
     expect_running()
     page.evaluate('simulateHidden(false)')
