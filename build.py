@@ -20,6 +20,7 @@ DATASETS={}
 PUBS=[]; PROJECTS=[]; SOFTWARE=[]; WORKING=[]; RESOURCES=[]
 PUB_BY_ID={}; PROJECT_BY_ID={}; HOME_RESEARCH=[]; HOME_PROJECTS=[]; pages=[]
 
+CONTACT_EMAIL='aalfonsoc@gmail.com'
 LINKEDIN='https://www.linkedin.com/in/aalfonsoc/'
 PORTFOLIO=json.loads((ROOT/'data/portfolio.json').read_text(encoding='utf8'))
 LABELS=json.loads((ROOT/'data/labels.json').read_text(encoding='utf8'))
@@ -41,7 +42,7 @@ def intent(name,lang):
  return [item[lang] for item in AUDIENCES[name]]
 
 def mailto(subject):
- return 'mailto:aalfonsoc@gmail.com?subject='+quote(subject,safe='')
+ return 'mailto:'+CONTACT_EMAIL+'?subject='+quote(subject,safe='')
 
 def services_pdf(current, lang):
  return link(rel(current, 'assets/servicios-'+lang+'.pdf'),message(lang,'factsheet'),'sheet-pdf')
@@ -115,7 +116,7 @@ def shell(lang,key,title,description,body,navkey='',extra_schema=None):
 
  person={'@type':'Person','@id':BASE+'/#antonio-alfonso','name':'Antonio Alfonso','alternateName':['Antonio Alfonso Costillo','Antonio Alfonso-Costillo','A. Alfonso'],'url':BASE+'/','image':BASE+'/assets/portrait.webp','jobTitle':word('shell_assistant_professor_and_researcher',lang),'worksFor':{'@type':'Organization','name':'Universidad de Sevilla'},'sameAs':[LINKEDIN,*RESEARCH_PROFILES.values(),'https://loyolabehlab.org/members/antonio-alfonso/','https://github.com/Teoriadejuego'],'knowsAbout':['Experimental economics','Data science','Experiment design','Network analysis','Data visualization']}
  person.update(alumniOf=[{'@type':'CollegeOrUniversity','name':school} for school in ('Universidad Pablo de Olavide','Universidad de Alicante','Universidad de Sevilla')],knowsLanguage=['es','en'],hasCredential=[{'@type':'EducationalOccupationalCredential','name':name} for name in ('Doctor en Administración y Dirección de Empresas (2022)','Acreditación ANECA a Profesor Titular de Universidad (2026)')])
- schema={'@context':'https://schema.org','@type':'ProfilePage' if key in ['', 'profile/'] else 'WebPage','url':canon,'name':title,'inLanguage':lang,'dateModified':DATE,'mainEntity':person if key in ['', 'profile/'] else {'@id':BASE+'/#antonio-alfonso'}}
+ schema={'@context':'https://schema.org','@type':'ProfilePage' if key in ['', 'profile/'] else 'WebPage','url':canon,'name':title,'inLanguage':lang,'dateModified':page_date(key),'mainEntity':person if key in ['', 'profile/'] else {'@id':BASE+'/#antonio-alfonso'}}
  if schema['@type']=='ProfilePage':
   if PROFILE_MODIFIED:schema['dateModified']=PROFILE_MODIFIED
   else:schema.pop('dateModified')
@@ -182,7 +183,7 @@ def shell(lang,key,title,description,body,navkey='',extra_schema=None):
 
 def contact(lang,current):
  paths=[intent(key,lang) for key in LANDINGS.values()]
- return view('contact',
+ return view('contact',email=CONTACT_EMAIL,
   bio_contact=' bio-contact' if current==route(lang,'profile/index.html') else '',
   title=message(lang,'mail_title'),
   requests=''.join(link(mailto(row[4]),row[3]) for row in paths),
@@ -670,7 +671,7 @@ def profile(lang):
   ('2018–2020','Universidad Pablo de Olavide',
    copy_for('timeline',lang))]
  timeline=''.join(f'<li><span>{year}</span><div><p><strong>{name}</strong></p><small>{role}</small></div></li>' for year,name,role in jobs)
- body=view('profile',
+ body=view('profile',email=CONTACT_EMAIL,
   expertise=copy_for('expertise', lang),
   i_design_experiments_and_write_code=word('profile_i_design_experiments_and_write_code', lang),
   cv=link(rel(c,'assets/cv-antonio-alfonso-'+lang+'.pdf'),message(lang,'cv')),
@@ -775,7 +776,7 @@ def privacy(lang):
   site_owner_and_email_enquiries=word('privacy_site_owner_and_email_enquiries', lang),
   antonio_alfonso_costillo_seville_spain_this=word('privacy_antonio_alfonso_costillo_seville_spain_this', lang),
   i_am_responsible_for_enquiries_sent=word('privacy_i_am_responsible_for_enquiries_sent', lang),
-  link_aalfonsoc_gmail_com=link('mailto:aalfonsoc@gmail.com', 'aalfonsoc@gmail.com'),
+  link_aalfonsoc_gmail_com=link('mailto:'+CONTACT_EMAIL, CONTACT_EMAIL),
   i_use_your_address_and_message=word('privacy_i_use_your_address_and_message', lang),
   you_may_email_me_to_request=word('privacy_you_may_email_me_to_request', lang),
   link_agencia_espa_ola_de_protecci_n_de_datos=link('https://www.aepd.es/', 'Agencia Española de Protección de Datos'),
@@ -789,7 +790,7 @@ def privacy(lang):
   scientific_findings_belong_to_their_author=word('privacy_scientific_findings_belong_to_their_author', lang),
   the_homepage_animations_illustrate_research_themes=word('privacy_the_homepage_animations_illustrate_research_themes', lang),
   shell_contact=word('shell_contact', lang),
-  link_aalfonsoc_gmail_com_2=link('mailto:aalfonsoc@gmail.com', 'aalfonsoc@gmail.com'))
+  link_aalfonsoc_gmail_com_2=link('mailto:'+CONTACT_EMAIL, CONTACT_EMAIL))
  shell(lang,'privacy/',word('privacy_privacy_and_credits_antonio_alfonso',lang),word('privacy_privacy_sources_and_credits_for_antonio',lang),body,navkey='privacy/')
 
 def activities(lang,current):
@@ -809,8 +810,11 @@ def dataset_directory(lang):
   deposit=AUDIENCES['deposits'][doi]
   short=AUDIENCES['dataset_names'][doi][lang]
   snippet=esc(f"{author} ({deposit['year']}). {title}. {deposit['publisher']}. https://doi.org/{doi}")
+  cite_label=esc(message(lang,'cite')+' · '+short,quote=True)
+  copy=word('publication_page_copy_reference',lang)
   rows.append(f'<tr><th scope="row">{link("https://doi.org/"+doi,short)}<small>{esc(doi)}</small></th>'
-              f'<td>{link(href,licence)}</td><td><details><summary>{message(lang,"cite")}</summary><p>{snippet}</p></details></td></tr>')
+              f'<td>{link(href,licence)}</td><td><details class="cite"><summary aria-label="{cite_label}">{message(lang,"cite")}</summary><p>{snippet}</p>'
+              f'<button type="button" class="copy-citation" hidden>{copy}</button><span role="status"></span></details></td></tr>')
  return ('<table class="data-index"><thead><tr>'+''.join('<th scope="col">'+message(lang,k)+'</th>' for k in ('label_doi','licence','cite'))+
          '</tr></thead><tbody>'+''.join(rows)+'</tbody></table>')
 
@@ -844,6 +848,11 @@ def audience_page(key,name,lang):
   secondary=services_pdf(current,lang)
  elif name=='students':
   guide=block('apply',para('apply_text')+para('mentoring')+para('opportunities'))
+  calendar_links=[
+   ('https://fceye.us.es/sites/fceye/files/contenido/estudios/trabajo-fin-grado/2026-27/Calendario_TFG_FCEYE_26-27.pdf','tfg_dates'),
+   ('https://fceye.us.es/estudios/trabajo-fin-de-grado','tfg_link'),
+   ('https://fceye.us.es/estudios/trabajo-fin-de-master','tfm_link')]
+  guide+='<div class="wrap"><details class="academic-calendar"><summary>'+msg('calendar')+'</summary>'+para('calendar_text')+'<div class="document-links">'+''.join(link(url,msg(label)) for url,label in calendar_links)+'</div></details></div>'
   guide+=block('course_title',para('course')+'<div class="document-links">'+go('teaching/',word('shell_teaching',lang))+go('r/','R')+go('python/','Python')+link(mailto(msg('tutorial')),msg('tutorial'))+'</div>')
   secondary=go('lab/decisiones/',word('home_play_in_the_lab',lang))
  else:
@@ -863,12 +872,18 @@ def information_pages(lang):
   body=f'<section class="section"><div class="wrap privacy"><h1>{heading}</h1><p class="lead">{summary}</p>{content}</div></section>'
   shell(lang,slug,heading+' | Antonio Alfonso',summary,body,slug)
  c=route(lang,'teaching/index.html')
+ def exercise_link(item):
+  title=esc(item['title'])
+  def language(name):
+   href=rel(c,route(lang,name.lower()+'/'))+'?exercise='+item['key']
+   return f'<a href="{href}" aria-label="{name} · {title}">{name}</a>'
+  return f'<li><span>{title}</span> {language("R")} {language("Python")}</li>'
  emit('teaching/',word('shell_teaching',lang),word('information_pages_explore_experimental_results_in_r_or',lang),
   view('teaching_2',
   button=button(c, lang, 'r/', word('information_pages_learn_with_r', lang)),
   button_2=button(c, lang, 'python/', word('information_pages_learn_with_python', lang), 'outline'),
   information_pages_five_exercises_with_published_data=word('information_pages_five_exercises_with_published_data', lang),
-  information_pages_choose_the_same_exercise_in_either=word('information_pages_choose_the_same_exercise_in_either', lang))+''.join(f"""<li><span>{esc(item['title'])}</span> {link(rel(c,route(lang,'r/'))+'?exercise='+item['key'],'R')} {link(rel(c,route(lang,'python/'))+'?exercise='+item['key'],'Python')}</li>""" for item in exercises('r',tr,PUB_BY_ID))+view('teaching',
+  information_pages_choose_the_same_exercise_in_either=word('information_pages_choose_the_same_exercise_in_either', lang))+''.join(exercise_link(item) for item in exercises('r',tr,PUB_BY_ID))+view('teaching',
   activities=activities(lang,c),
   supervision=link(rel(c,route(lang,'estudiantes/')),intent('students',lang)[3]),
   course=message(lang,'course'),
@@ -925,7 +940,7 @@ def render(output, content, site_url):
  WORKING=content['working-papers']; RESOURCES=content['resources']
  PUB_BY_ID={p['id']:p for p in PUBS}; PROJECT_BY_ID={p['id']:p for p in PROJECTS}
  HOME_RESEARCH=content['site']['home_publications']; HOME_PROJECTS=content['site']['home_projects']; pages=[]
- copy_assets(ROOT,OUT)
+ asset_map=copy_assets(ROOT,OUT)
  legacy_redirects()
  for lang in ['es','en']:
   information_pages(lang);rss(lang)
@@ -967,6 +982,13 @@ def render(output, content, site_url):
   base_9=BASE,
   base_10=BASE,
   base_11=BASE),encoding='utf8',newline='\n')
+
+ # Keep PDF, media and article links stable. Only local code and fonts change names.
+ for page in OUT.rglob('*.html'):
+  html=page.read_text(encoding='utf8')
+  for source,dest in asset_map.items():
+   html=html.replace('/assets/'+source+'"','/assets/'+dest+'"').replace('"assets/'+source+'"','"assets/'+dest+'"')
+  page.write_text(html,encoding='utf8',newline='\n')
 
 
 def main():

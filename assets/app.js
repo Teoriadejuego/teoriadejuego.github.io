@@ -85,8 +85,11 @@ if(lab){
  [n,delta,noise].forEach(el=>el.addEventListener('input',()=>{update();syncLab()}));document.querySelector('#lab-reset')?.addEventListener('click',()=>{for(const [el,,fallback] of controls)el.value=String(fallback);update();syncLab();n.focus()});window.addEventListener('popstate',()=>{readLab();update();syncLab()});window.addEventListener('hashchange',syncLab);readLab();update();syncLab();
 }
 
-document.querySelectorAll('[data-copy-email]').forEach(button=>button.addEventListener('click',async()=>{
+document.querySelectorAll('[data-copy-email]').forEach(button=>{
+ button.hidden=false;
+ button.addEventListener('click',async()=>{
  const en=document.documentElement.lang==='en',status=button.nextElementSibling;
  try{await navigator.clipboard.writeText(button.dataset.copyEmail);status.textContent=en?'Email address copied.':'Correo copiado.'}
  catch{status.textContent=en?'Select the email address above and copy it with your browser.':'Selecciona la dirección de arriba y cópiala con tu navegador.'}
-}));
+ });
+});

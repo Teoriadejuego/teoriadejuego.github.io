@@ -238,8 +238,8 @@
       "en": "The teacher updates the results in a private Shiny panel. A public JavaScript dashboard reads the latest release so students can compare group results in their browser."
     },
     "evidence": {
-      "es": "El repositorio documenta las reglas de clasificación y el tratamiento de grupos pequeños. El panel público permite consultar la última actualización.",
-      "en": "The repository documents the classification rules and how small groups are handled. The public dashboard displays the latest published results."
+      "es": "El panel docente incluye 12 diapositivas. Al publicar, se ocultan los recuentos inferiores a cinco y las celdas que permitirían deducirlos. El panel del alumnado solo recibe resultados agregados.",
+      "en": "The teaching dashboard includes 12 slides. Publication suppresses counts below five and related cells that could reveal them. The student dashboard receives only aggregate results."
     },
     "value": {
       "es": "Separar la publicación de la consulta permite compartir resultados con varios equipos y mantener los registros individuales bajo control.",

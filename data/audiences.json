@@ -752,5 +752,25 @@
       "es": "The Risk of Numbers",
       "en": "The Risk of Numbers"
     }
+  },
+  "calendar": {
+    "es": "Calendario y trámites en la Universidad de Sevilla",
+    "en": "University of Seville deadlines and procedures"
+  },
+  "calendar_text": {
+    "es": "En la Facultad de Ciencias Económicas y Empresariales, el plazo ordinario para solicitar departamento y área de TFG en 2026/27 fue del 1 al 15 de septiembre de 2026. Para ampliación de matrícula, el plazo va del 11 de enero al 19 de febrero de 2027. El centro realiza la asignación oficial. Para el TFM, consulta el calendario de tu máster.",
+    "en": "At the Faculty of Economics and Business, the regular application period for a dissertation department and subject area in 2026/27 ran from 1 to 15 September 2026. For students adding the dissertation to their enrolment, the window runs from 11 January to 19 February 2027. The faculty makes the formal allocation. For a master’s dissertation, check your programme’s timetable."
+  },
+  "tfg_dates": {
+    "es": "Calendario de TFG 2026/27 · PDF",
+    "en": "Undergraduate timetable 2026/27 · PDF"
+  },
+  "tfg_link": {
+    "es": "Trámites de TFG",
+    "en": "Undergraduate procedures"
+  },
+  "tfm_link": {
+    "es": "Trámites de TFM",
+    "en": "Master’s procedures"
   }
 }

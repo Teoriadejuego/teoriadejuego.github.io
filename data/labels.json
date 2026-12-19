@@ -580,8 +580,8 @@
     "en": "Get in touch"
   },
   "profile_i_built_a_dashboard_in_r": {
-    "es": "En RIHM separé la publicación de resultados en Shiny de la consulta en Quarto. La clase puede comparar su reparto con una referencia internacional sin mostrar decisiones individuales.",
-    "en": "In RIHM I separated publishing in Shiny from viewing in Quarto. A class can compare its allocation with an international benchmark without exposing individual choices."
+    "es": "En RIHM desarrollé un panel privado en Shiny y otro en JavaScript para la clase. El alumnado compara su grupo con una referencia internacional. Se ocultan los recuentos inferiores a cinco.",
+    "en": "For RIHM I built a private Shiny dashboard and a JavaScript dashboard for students. Classes can compare their group with an international benchmark. Counts below five are withheld."
   },
   "profile_i_design_experiments_and_write_code": {
     "es": "Trabajo con aulas y organizaciones porque una idea que funciona en el laboratorio puede cambiar al llevarla a otro entorno. Combino diseño experimental y programación para comprobar cuándo se mantiene el resultado.",
@@ -720,16 +720,16 @@
     "en": "Cotec on our study of cooperation under climate risk"
   },
   "projects_page_decisions_education_networks_and_teenagers_spanish": {
-    "es": "Participé en el proyecto. Decisiones, educación, redes y adolescentes. Ministerio de Ciencia e Innovación, PID2021-126892NB-I00.",
-    "en": "Project contributor. Decisions, education, networks and teenagers. Spanish Ministry of Science and Innovation, PID2021-126892NB-I00."
+    "es": "Investigador del equipo. Decisiones, educación, redes y adolescentes. Ministerio de Ciencia e Innovación, PID2021-126892NB-I00.",
+    "en": "Research team member. Decisions, education, networks and teenagers. Spanish Ministry of Science and Innovation, PID2021-126892NB-I00."
   },
   "projects_page_economic_experiments_outside_the_lab_spanish": {
-    "es": "Participé en el proyecto. Experimentos económicos fuera del laboratorio. Ministerio de Ciencia, PGC2018-093506-B-I00.",
-    "en": "Project contributor. Economic experiments outside the lab. Spanish Ministry of Science, PGC2018-093506-B-I00."
+    "es": "Investigador del equipo. Experimentos económicos fuera del laboratorio. Ministerio de Ciencia, PGC2018-093506-B-I00.",
+    "en": "Research team member. Economic experiments outside the lab. Spanish Ministry of Science, PGC2018-093506-B-I00."
   },
   "projects_page_environmental_awareness_and_rebound_effects_eu": {
-    "es": "Participé en el proyecto. Conciencia ambiental y efecto rebote. EU-LAC-2022-166.",
-    "en": "Project contributor. Environmental awareness and rebound effects. EU-LAC-2022-166."
+    "es": "Investigador del equipo. Conciencia ambiental y efecto rebote. EU-LAC-2022-166.",
+    "en": "Research team member. Environmental awareness and rebound effects. EU-LAC-2022-166."
   },
   "projects_page_how_does_context_change_a_decision": {
     "es": "¿Cómo cambia una decisión cuando cambia el contexto? Explora una red, prueba un experimento o compara dos reglas de votación.",

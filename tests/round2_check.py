@@ -94,6 +94,12 @@ with sync_playwright() as p:
  contact_url=urlsplit(page.locator('.contact-link').get_attribute('href'))
  assert (contact_url.scheme, contact_url.path)==('mailto', 'aalfonsoc@gmail.com')
  assert parse_qs(contact_url.query).get('subject')
+ page.goto(BASE+'colaborar/',wait_until='networkidle')
+ page.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>{window.copied=value}}})")
+ assert page.locator('.data-index .copy-citation').count()==8
+ page.locator('.data-index summary').first.click()
+ page.locator('.data-index .copy-citation').first.click()
+ assert page.evaluate('window.copied')==page.locator('.data-index details p').first.inner_text()
  page.goto(BASE+'lab/',wait_until='networkidle')
  for selector,value in [('#sample','20'),('#noise','8'),('#effect','5')]:
   page.locator(selector).fill(value);page.locator(selector).dispatch_event('input')

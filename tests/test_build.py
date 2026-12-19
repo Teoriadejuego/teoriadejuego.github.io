@@ -116,6 +116,27 @@ class IsolatedBuildTests(unittest.TestCase):
         self.assertEqual(first["content_digest"], second["content_digest"])
         self.assertEqual(tree_bytes(self.root / "public"), before)
 
+    def test_versioned_resources_follow_content_and_dependencies(self):
+        self.successful_build()
+        def mapped():
+            paths = {}
+            for file in (self.root / 'public/assets').iterdir():
+                if file.suffix in {'.js', '.css', '.woff2'}:
+                    stem, fingerprint, ext = file.name.rsplit('.', 2)
+                    self.assertEqual(fingerprint, hashlib.sha256(file.read_bytes()).hexdigest()[:12])
+                    paths[stem+'.'+ext] = file
+            return paths
+        before = mapped()
+        self.assertIn(before['dm-sans.woff2'].name, before['style.css'].read_text(encoding='utf8'))
+        worker = self.root / 'assets/lesson-worker.js'
+        worker.write_bytes(worker.read_bytes() + b'\n// fixture\n')
+        self.successful_build()
+        after = mapped()
+        self.assertEqual({key for key in before if before[key] != after[key]}, {'lessons.js', 'lesson-worker.js'})
+        self.assertIn(after['lesson-worker.js'].name, after['lessons.js'].read_text(encoding='utf8'))
+        for slug in ('r', 'python'):
+            self.assertIn(after['lessons.js'].name, (self.root/'public'/slug/'index.html').read_text(encoding='utf8'))
+
     def test_source_text_newlines_do_not_change_artifact_digest(self):
         first = self.successful_build()
         before = tree_bytes(self.root / "public")

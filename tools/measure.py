@@ -170,7 +170,8 @@ def main():
                    "Stable DOM/storage/request counts do not prove absence of JavaScript heap leaks."],
     }
     try:
-        for route in ("index.html", "publications/index.html", "lab/index.html", "assets/app.js"):
+        require(len(list((PUBLIC / "assets").glob("app.*.js"))) == 1, "Missing or ambiguous app bundle")
+        for route in ("index.html", "publications/index.html", "lab/index.html"):
             require((PUBLIC / route).is_file(), "Required build input is missing: " + route)
         report["public"] = inventory(PUBLIC)
         report["assets"] = inventory(PUBLIC / "assets")

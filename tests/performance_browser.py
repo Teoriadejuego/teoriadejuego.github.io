@@ -18,12 +18,12 @@ def measure(browser, width, path):
         def delayed_app(route):
             page.wait_for_timeout(500)
             route.continue_()
-        page.route("**/app.js", delayed_app)
+        page.route("**/app.*.js", delayed_app)
     if path == 'projects/sonar/':
         def delayed_studio(route):
             page.wait_for_timeout(350)
             route.continue_()
-        page.route("**/project-studio.js", delayed_studio)
+        page.route("**/project-studio.*.js", delayed_studio)
     page.goto(os.environ['TEST_BASE_URL'].rstrip('/')+'/'+path,wait_until='networkidle')
     page.evaluate('document.fonts.ready')
     data=page.evaluate("""()=>({...window.metrics,bytes:

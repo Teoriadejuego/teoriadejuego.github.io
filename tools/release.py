@@ -199,32 +199,55 @@ def expected_paths(content):
         paths.add('en/'+en+'/index.html')
     paths.add('en/lab/decisions/index.html')
     paths.update(route + 'index.html' for route in LEGACY_ROUTES)
-    paths.update('assets/' + name for name in ASSETS)
+    names = asset_names(ROOT)
+    paths.update('assets/' + names.get(name, name) for name in ASSETS)
     paths.update('downloads/' + p['id'] + '.bib' for p in content['publications'])
     paths.update({'feed.xml','en/feed.xml','downloads/publications.bib', '404.html', 'sitemap.xml', 'robots.txt', '.nojekyll', 'release.json'})
     return paths
 
 
-def copy_assets(root, output):
+def asset_names(root, output=None):
+    """Fingerprint the actual shipped code and fonts, resolving dependencies first."""
     source = root / 'assets'
     if linklike(source) or source.resolve().parent != root.resolve():
         raise ReleaseError('ASSET_PATH: source assets must be an ordinary repository directory')
     if {p.name for p in source.iterdir()} != set(ASSETS):
         raise ReleaseError('ASSET_INVENTORY: update the reviewed asset allowlist before adding or removing assets')
-    target = output / 'assets'
-    target.mkdir()
-    for name in ASSETS:
+    names = {}
+    if output is not None:
+        target = output / 'assets'
+        target.mkdir()
+    # CSS refers to the fonts and lessons.js creates a relative worker URL.
+    dependencies = {'style.css': ('dm-sans.woff2', 'instrument-serif.woff2'),
+                    'lessons.js': ('lesson-worker.js',)}
+    for name in sorted(ASSETS, key=lambda n: n in dependencies):
         path = source / name
         if linklike(path) or not path.is_file():
             raise ReleaseError('ASSET_PATH: only ordinary approved files can be copied')
+        versioned = path.suffix in {'.css', '.js', '.woff2'}
+        if not versioned and output is None:
+            continue
         if path.suffix in TEXT_SUFFIXES:
-            text=path.read_text(encoding='utf8')
-            if path.suffix=='.css':
-                text=re.sub(r'/\*.*?\*/','',text,flags=re.S)
-                text=re.sub(r'\s*([{};,])\s*',r'\1',text).strip()
-            (target / name).write_text(text, encoding='utf8', newline='\n')
+            text = path.read_text(encoding='utf8')
+            if path.suffix == '.css':
+                text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+                text = re.sub(r'\s*([{};,])\s*', r'\1', text).strip()
+            for dep in dependencies.get(name, ()):
+                if dep not in text:
+                    raise ReleaseError('ASSET_DEPENDENCY: check relative asset references')
+                text = text.replace(dep, names[dep])
+            payload = text.encode('utf8')
         else:
-            shutil.copyfile(path, target / name)
+            payload = path.read_bytes()
+        if versioned:
+            names[name] = f'{path.stem}.{digest(payload)[:12]}{path.suffix}'
+        if output is not None:
+            (target / names.get(name, name)).write_bytes(payload)
+    return names
+
+
+def copy_assets(root, output):
+    return asset_names(root, output)
 
 
 def inspect_tree(output, content, include_manifest=True):

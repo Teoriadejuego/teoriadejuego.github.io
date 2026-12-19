@@ -30,6 +30,8 @@ python tools/release.py verify
 python -m http.server 8000 --directory public
 ```
 
+The build names scripts, stylesheets and fonts after their content. Changes to a font or teaching worker also update the file that loads it. Published PDF and media links remain stable.
+
 ## Verification
 
 ```sh
@@ -54,4 +56,5 @@ El contenido profesional y las fechas por página se editan en el catálogo bili
 - Weekly checks flag missing research links independently of deployment.
 - Before a release, review the public file inventory, run the tests and check the local loading budgets. Enable the repository guard in a new clone with `git config --local core.hooksPath .githooks`.
 - Every quarter, review roles, publications, data links and CVs in both languages.
+- Before each academic year, check the supervision calendar and links against the faculty’s undergraduate and master’s pages.
 - After changing page headings, run `python tools/render_social.py` with Pillow and Playwright installed, then rebuild. Social images are only fetched by link preview clients.
