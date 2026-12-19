@@ -12,6 +12,13 @@
 .challenge-workbench {display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(16px,2.4vw,36px);align-items:stretch}
 .task-sheet,.lab-chart {padding:clamp(18px,2.5vw,32px);min-width:0}
 .task-sheet {border-radius:16px;background:white}
+/* Until the first task loads, keep the chart below the mobile viewport. */
+@media screen and (scripting:enabled) and (max-width:680px){
+ .task-sheet:has(#task-title:empty){min-height:38rem}
+}
+@media (scripting:none){
+ .decision-lab .challenge-workbench,.decision-lab .task-library,.decision-lab .lab-jump{display:none}
+}
 .task-sheet h2,.lab-chart h2,.task-library h2 {margin:8px 0 13px;font-weight:500;line-height:1.1;font-size:var(--type-heading)}
 .task-sheet #brief,.lab-outcome {font-size:var(--type-lead);line-height:1.5;max-width:60ch}
 .lab-chart {background:var(--deep-green);color:#fff;border-radius:16px}
