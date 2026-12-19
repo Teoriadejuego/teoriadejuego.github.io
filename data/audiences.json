@@ -772,5 +772,19 @@
   "tfm_link": {
     "es": "Trámites de TFM",
     "en": "Master’s procedures"
-  }
+  },
+  "calendar_links": [
+    [
+      "https://fceye.us.es/sites/fceye/files/contenido/estudios/trabajo-fin-grado/2026-27/Calendario_TFG_FCEYE_26-27.pdf",
+      "tfg_dates"
+    ],
+    [
+      "https://fceye.us.es/estudios/trabajo-fin-de-grado",
+      "tfg_link"
+    ],
+    [
+      "https://fceye.us.es/estudios/trabajo-fin-de-master",
+      "tfm_link"
+    ]
+  ]
 }

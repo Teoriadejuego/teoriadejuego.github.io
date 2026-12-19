@@ -8,7 +8,9 @@ from urllib.request import Request, urlopen
 DATA = Path(__file__).resolve().parents[1] / 'data'
 
 def links():
-    for path in ('publications','working-papers','resources','projects','software'):
+    for url, _ in json.loads((DATA/'audiences.json').read_text(encoding='utf8'))['calendar_links']:
+        yield url
+    for path in ('publications','working-papers','resources','projects','software','datasets'):
         for item in json.loads((DATA/(path+'.json')).read_text(encoding='utf8')):
             if item.get('doi'):
                 yield 'https://doi.org/'+item['doi']
@@ -32,6 +34,16 @@ def check(url):
             return 'missing',url
     except (OSError,URLError):
         pass
+    # Publishers may restrict automated downloads even when the DOI is registered.
+    if url.startswith('https://doi.org/'):
+        doi=url.split('doi.org/',1)[1]
+        try:
+            request=Request('https://api.crossref.org/works/'+doi, headers={'User-Agent':'AntonioAlfonso.org link checker'})
+            with urlopen(request,timeout=12) as response:
+                if json.load(response)['message']['DOI'].lower()==doi.lower():
+                    return 'registered-only',url
+        except (OSError,URLError,KeyError,ValueError,TypeError):
+            pass
     return 'review',url
 
 if __name__=='__main__':

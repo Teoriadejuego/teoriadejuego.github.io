@@ -848,10 +848,7 @@ def audience_page(key,name,lang):
   secondary=services_pdf(current,lang)
  elif name=='students':
   guide=block('apply',para('apply_text')+para('mentoring')+para('opportunities'))
-  calendar_links=[
-   ('https://fceye.us.es/sites/fceye/files/contenido/estudios/trabajo-fin-grado/2026-27/Calendario_TFG_FCEYE_26-27.pdf','tfg_dates'),
-   ('https://fceye.us.es/estudios/trabajo-fin-de-grado','tfg_link'),
-   ('https://fceye.us.es/estudios/trabajo-fin-de-master','tfm_link')]
+  calendar_links=AUDIENCES['calendar_links']
   guide+='<div class="wrap"><details class="academic-calendar"><summary>'+msg('calendar')+'</summary>'+para('calendar_text')+'<div class="document-links">'+''.join(link(url,msg(label)) for url,label in calendar_links)+'</div></details></div>'
   guide+=block('course_title',para('course')+'<div class="document-links">'+go('teaching/',word('shell_teaching',lang))+go('r/','R')+go('python/','Python')+link(mailto(msg('tutorial')),msg('tutorial'))+'</div>')
   secondary=go('lab/decisiones/',word('home_play_in_the_lab',lang))

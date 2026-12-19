@@ -137,6 +137,12 @@ with sync_playwright() as p:
  assert BASE not in page.locator('.print-source').inner_text()
  page.screenshot(path=str(ROOT/'qa/profile-print-r2.png'),full_page=True)
  page.emulate_media(media='screen')
+ future=browser.new_page()
+ future.clock.set_fixed_time("2031-02-01T12:00:00Z")
+ future.goto(BASE)
+ assert future.locator('[data-copyright-year]').inner_text()=='2031'
+ assert '2031' not in future.locator('.footer-signature p').last.inner_text()
+ future.close()
  context=browser.new_context(java_script_enabled=False);nojs=context.new_page()
  nojs.goto(BASE+'publications/',wait_until='networkidle')
  assert not nojs.locator('.filters').is_visible()

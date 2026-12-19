@@ -32,6 +32,10 @@ python -m http.server 8000 --directory public
 
 The build names scripts, stylesheets and fonts after their content. Changes to a font or teaching worker also update the file that loads it. Published PDF and media links remain stable.
 
+## Reuse
+
+Each research dataset has its own [licence and suggested citation](https://antonioalfonso.org/en/collaborate/). The fonts include their original [DM Sans](assets/dmsans-OFL.txt) and [Instrument Serif](assets/instrumentserif-OFL.txt) licence notices. For questions about the site code, photographs or teaching materials, [contact Antonio](https://antonioalfonso.org/en/#contact).
+
 ## Verification
 
 ```sh

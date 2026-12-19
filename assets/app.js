@@ -1,3 +1,6 @@
+// Do not change the editorial date when the calendar year turns.
+const copyrightYear=document.querySelector('[data-copyright-year]');
+if(copyrightYear) copyrightYear.textContent=String(Math.max(Number(copyrightYear.textContent),new Date().getFullYear()));
 const missing=document.querySelector('#missing-en');
 if(missing && location.pathname.includes('/en/')){
  document.documentElement.lang='en';
